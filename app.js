@@ -4,7 +4,7 @@
 
   var PIXEL_ID = "1674580934172708";
   // Paste the Apps Script Web App URL (ends in /exec) here. Until then the form shows an error and no lead is lost silently.
-  var ENDPOINT = "APPS_SCRIPT_URL";
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbwVrxb8k0Pk0BfeHOAKYK994Irin5qOS4f9D9-pLjeyL6Ei82uFF0j-FympiFnXIes/exec";
   var CONSENT_KEY = "mulyak_ads_consent";
   var NOTICE_VERSION = "dt-2026-11-30";
 
