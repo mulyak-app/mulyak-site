@@ -90,29 +90,29 @@
             <div class="icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6"/><path d="M3 8h18"/><path d="M16 19l2 2 4-4"/></svg>
             </div>
-            <h3 data-i18n="feat_sms_t">Automatic SMS and UPI entry</h3>
-            <p data-i18n="feat_sms_b">Bank and UPI SMS can become entries on your phone. They are never uploaded. On Android this needs your permission; iPhone uses Shortcuts.</p>
+            <h3 data-i18n="feat_sms_t">Expenses added from bank SMS</h3>
+            <p data-i18n="feat_sms_b">When your bank or UPI sends an SMS, Mulyak adds the expense for you. Nothing is uploaded and no bank login is needed.</p>
           </article>
           <article class="feat" id="feat-privacy">
             <div class="icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
             </div>
             <h3 data-i18n="feat_priv_t">Private, offline, no sign-up</h3>
-            <p data-i18n="feat_priv_b">No bank login and no sign-up to start. Your books stay on your phone behind a PIN and work without internet. Backups and sync, when you turn them on, are end-to-end encrypted.</p>
+            <p data-i18n="feat_priv_b">Your records stay on your phone behind a PIN and work without internet. No account needed to start.</p>
           </article>
           <article class="feat" id="feat-voice">
             <div class="icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
             </div>
-            <h3 data-i18n="feat_voice_t">Add spends by voice, in Hindi or Hinglish</h3>
-            <p data-i18n="feat_voice_b">Say “chai 20” or “ration 520 UPI se” and Mulyak fills in the amount, category and account. You check and save. English, Hindi and Hinglish first, more Indian languages later.</p>
+            <h3 data-i18n="feat_voice_t">Add expenses by speaking</h3>
+            <p data-i18n="feat_voice_b">Just say “chai 20” or “ration 520 UPI se” in English, Hindi or Hinglish. Check it and save.</p>
           </article>
           <article class="feat" id="feat-safe">
             <div class="icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/><path d="M3 21h18"/></svg>
             </div>
             <h3 data-i18n="feat_safe_t">Safe to spend today</h3>
-            <p data-i18n="feat_safe_b">A 30-day forecast, worked out on your phone, shows how much you can spend each day until salary, after bills, card dues and your emergency fund.</p>
+            <p data-i18n="feat_safe_b">Mulyak tells you how much you can spend each day until your next salary, after your bills are covered.</p>
           </article>
         </div>
       </div>
@@ -153,13 +153,13 @@
             </div>
             <input type="hidden" name="audience" value="personal">
             <div class="field">
-              <span class="lab" data-i18n="label_feat">Which features do you want? (pick any)</span>
+              <span class="lab" data-i18n="label_feat">Which of these would you use? (tick all that apply)</span>
               <div class="choice">
-                <label><input type="checkbox" name="features" value="sms"> <span data-i18n="feat_sms_t">Automatic SMS and UPI entry</span></label>
-                <label><input type="checkbox" name="features" value="privacy"> <span data-i18n="feat_priv_t">Private, offline, no sign-up</span></label>
-                <label><input type="checkbox" name="features" value="voice"> <span data-i18n="feat_voice_t">Add spends by voice, in Hindi or Hinglish</span></label>
-                <label><input type="checkbox" name="features" value="safe"> <span data-i18n="feat_safe_t">Safe to spend today</span></label>
-                <label><input type="checkbox" name="features" value="efund"> <span data-i18n="feat_efund_t">Emergency fund you can lock with a PIN</span></label>
+                <label><input type="checkbox" name="features" value="sms"> <span class="opt"><strong data-i18n="form_sms_t">Expenses added automatically from bank SMS</strong><small data-i18n="form_sms_d">When your bank or UPI sends an SMS, the expense is added for you. No bank login needed.</small></span></label>
+                <label><input type="checkbox" name="features" value="privacy"> <span class="opt"><strong data-i18n="form_privacy_t">Private and offline, no sign-up</strong><small data-i18n="form_privacy_d">Your records stay on your phone behind a PIN and work without internet.</small></span></label>
+                <label><input type="checkbox" name="features" value="voice"> <span class="opt"><strong data-i18n="form_voice_t">Add expenses by speaking</strong><small data-i18n="form_voice_d">Say “chai 20” or “ration 520 by UPI” in English, Hindi or Hinglish.</small></span></label>
+                <label><input type="checkbox" name="features" value="safe"> <span class="opt"><strong data-i18n="form_safe_t">How much I can safely spend today</strong><small data-i18n="form_safe_d">See a daily amount you can spend until salary, after bills and EMIs.</small></span></label>
+                <label><input type="checkbox" name="features" value="efund"> <span class="opt"><strong data-i18n="form_efund_t">A locked emergency fund</strong><small data-i18n="form_efund_d">Keep money aside for emergencies, locked with a PIN, with alerts if you dip into it.</small></span></label>
               </div>
             </div>
             <div class="field">
