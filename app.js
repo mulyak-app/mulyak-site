@@ -273,7 +273,7 @@
     btn.disabled = true;
 
     if (!ENDPOINT || ENDPOINT === "APPS_SCRIPT_URL") { showError(t.err_net); btn.disabled = false; return; }
-    delete data.fbp; delete data.fbc;
+    if (data.ads_consent) { data.ua = navigator.userAgent; } else { delete data.fbp; delete data.fbc; }
     fetch(ENDPOINT, {
       method: "POST",
       // text/plain keeps this a "simple" request (no CORS preflight), which Apps Script needs.
