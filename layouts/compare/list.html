@@ -1,38 +1,20 @@
 {{/*
-  Comparison matrix. Columns are cards: side by side from 880px up, stacked below that
-  so a 360px screen never scrolls sideways. Competitor claims come only from front matter.
+  /compare/ matrix page. The glance header is the scan; the body still holds the short answer,
+  the compare-matrix shortcode (badges plus Notes) and the sources list.
+  Cards sit side by side from 880px and stack below that, same breakpoint as the header.
 */}}
 {{- define "main" -}}
 <div class="section">
   <div class="wrap">
     {{- partial "breadcrumbs.html" . -}}
     <h1>{{ .Title }}</h1>
-    <p class="lede">Side-by-side facts from public sources. A cell says Not stated when the source does not say.</p>
-    {{- $pages := .RegularPages.ByWeight -}}
-    {{- $mulyak := dict -}}
-    {{- if gt (len $pages) 0 -}}
-      {{- with index $pages 0 -}}
-        {{- with .Params.mulyak -}}
-          {{- $mulyak = . -}}
-        {{- end -}}
-      {{- end -}}
-    {{- end -}}
-    <div class="matrix">
-      <article class="matrix-card">
-        <h2>Mulyak</h2>
-        <p class="note">The app is not in the stores yet.</p>
-        {{- partial "compare-dl.html" (dict "rows" hugo.Data.compare_rows.rows "vals" $mulyak) -}}
-      </article>
-      {{- range $pages -}}
-      <article class="matrix-card">
-        <h2><a href="{{ .RelPermalink }}">{{ .Params.competitor.name }}</a></h2>
-        {{- partial "compare-dl.html" (dict "rows" hugo.Data.compare_rows.rows "vals" .Params.competitor) -}}
-      </article>
-      {{- end -}}
+    {{- partial "last-checked.html" . -}}
+    {{- partial "compare-sprite.html" . -}}
+    {{- partial "compare-glance.html" . -}}
+    <div class="prose">
+      {{ .Content }}
     </div>
-    {{- if eq (len $pages) 0 -}}
-    <p class="empty">No comparisons published yet.</p>
-    {{- end -}}
+    <p class="cta-row"><a class="btn" href="{{ partial "waitlist-href.html" (dict "page" . "source" "compare" "medium" "page") }}">{{ i18n "hero_cta" }}</a></p>
   </div>
 </div>
 {{- end -}}

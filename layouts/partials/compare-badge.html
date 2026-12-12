@@ -1,0 +1,27 @@
+{{/*
+  Crisp status badge. The mark is decorative (aria-hidden); the short label is the accessible name.
+  yes = green tick, no = muted cross, planned = amber pill, partial = blue pill,
+  unstated = em dash, info = date only (the source row, which is not a yes/no claim).
+*/}}
+{{- $status := printf "%v" .status -}}
+{{- $short := printf "%v" .short -}}
+{{- $ok := slice "yes" "no" "planned" "partial" "unstated" "info" -}}
+{{- if or (not .status) (not (in $ok $status)) (eq $short "") (eq $short "<nil>") -}}
+  {{- errorf "compare-badge: bad status %q label %q" $status $short -}}
+{{- end -}}
+<span class="cmp-badge cmp-badge-{{ $status }}">
+  {{- if eq $status "yes" -}}
+  <svg class="cmp-mark" width="14" height="14" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="#cmp-ico-yes"/></svg>
+  {{- else if eq $status "no" -}}
+  <svg class="cmp-mark" width="14" height="14" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="#cmp-ico-no"/></svg>
+  {{- else if or (eq $status "planned") (eq $status "partial") -}}
+  <svg class="cmp-mark" width="14" height="14" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="#cmp-ico-dot"/></svg>
+  {{- else if eq $status "unstated" -}}
+  <span class="cmp-dash" aria-hidden="true">—</span>
+  {{- else if eq $status "info" -}}
+  <svg class="cmp-mark" width="14" height="14" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="#cmp-ico-source"/></svg>
+  {{- else -}}
+  {{- errorf "compare-badge: unhandled status %q" $status -}}
+  {{- end -}}
+  <span class="cmp-badge-text">{{ $short }}</span>
+</span>

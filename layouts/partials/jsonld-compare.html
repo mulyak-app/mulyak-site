@@ -1,6 +1,8 @@
 {{/*
-  Comparison JSON-LD. FAQPage is added only for questions that are also rendered.
-  An empty faqs list produces no FAQ block and no FAQ section on the page.
+  Comparison JSON-LD. BreadcrumbList always; FAQPage only on head-to-head pages.
+  The FAQ comes from front matter "faq" (q, a). Marketing's Markdown body shows the same text
+  under its "Questions" h3 headings, so every FAQPage question is visible on the page.
+  /compare/ has no faq list, so it gets no FAQPage.
 */}}
 {{- $crumbs := partial "crumb-data.html" . -}}
 {{- $elements := slice -}}
@@ -15,12 +17,12 @@
 {{- $graph := slice (dict "@type" "BreadcrumbList" "itemListElement" $elements) -}}
 {{- if eq .Kind "page" -}}
   {{- $questions := slice -}}
-  {{- range .Params.faqs -}}
-    {{- if and .question .answer -}}
+  {{- range .Params.faq -}}
+    {{- if and .q .a -}}
       {{- $questions = $questions | append (dict
         "@type" "Question"
-        "name" .question
-        "acceptedAnswer" (dict "@type" "Answer" "text" .answer)
+        "name" .q
+        "acceptedAnswer" (dict "@type" "Answer" "text" .a)
       ) -}}
     {{- end -}}
   {{- end -}}

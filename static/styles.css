@@ -220,18 +220,142 @@ html:has(body.has-banner){scroll-padding-bottom:calc(var(--banner-height, 180px)
 .sources li{background:var(--ink-0);border:1px solid var(--ink-100);border-radius:var(--radius-md);padding:12px 14px;overflow-wrap:anywhere}
 .sources .checked{display:inline;margin:0}
 
-@media(max-width:879px){
-  .vs thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .vs,.vs tbody,.vs tr,.vs th,.vs td{display:block;width:auto}
-  .vs{table-layout:auto}
-  .vs tr{background:var(--ink-0);border:1px solid var(--ink-100);border-radius:var(--radius-md);margin:0 0 12px;padding:12px 14px}
-  .vs th,.vs td{border:0;padding:0}
-  .vs th[scope="row"]{font-weight:700;margin-bottom:8px}
-  .vs td+td{margin-top:8px}
-  .vs-k{display:block;font-weight:600;font-size:13px;color:var(--ink-500)}
-}
+/* Comparison table stacks in the badge block at the end of this file,
+   using the same 880px breakpoint as the header so a phone never scrolls sideways. */
 
 @media(min-width:880px){
   .matrix{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}
   .who{grid-template-columns:1fr 1fr}
+}
+
+/* Batch 2 PR 2 content. Same :root tokens only; nothing above is changed. */
+.byline{color:var(--ink-600);font-size:14px;font-weight:600;margin:0 0 4px}
+.prose h3{font-size:18px;line-height:1.3;margin:20px 0 6px}
+.prose a{overflow-wrap:anywhere}
+/* Markdown tables in articles: the wrapper (layouts/_markup/render-table.html) scrolls inside the column, never the page. */
+.table-scroll{max-width:100%;overflow-x:auto;margin:0 0 16px;border:1px solid var(--ink-100);border-radius:var(--radius-md)}
+.table-scroll:focus-visible{outline:3px solid var(--mari-500);outline-offset:2px}
+.table-scroll table{border-collapse:collapse;min-width:480px;width:100%}
+.table-scroll th,.table-scroll td{border-bottom:1px solid var(--ink-100);padding:10px 12px;text-align:left;vertical-align:top;color:var(--ink-600)}
+.table-scroll th{color:var(--ink-900);font-size:14px}
+/* Sources list sits under the article body; the headline spacing matches .prose h2. */
+.prose + h2{margin:28px 0 8px}
+.prose .vs-wrap{margin:0 0 16px}
+
+/* Comparison scan. Badge colors point at the palette above.
+   Text on the amber pill is --ink-900, not --mari-500, so the label stays readable.
+   The cross uses --ink-600 (muted), not --red-700, so "not required" does not look like an error. */
+:root{
+  --cmp-yes-bg:var(--green-50);
+  --cmp-yes-fg:var(--green-700);
+  --cmp-no-bg:var(--ink-50);
+  --cmp-no-fg:var(--ink-600);
+  --cmp-planned-bg:var(--mari-50);
+  --cmp-planned-fg:var(--ink-900);
+  --cmp-partial-bg:var(--indigo-50);
+  --cmp-partial-fg:var(--indigo-700);
+  --cmp-unstated-bg:var(--ink-0);
+  --cmp-unstated-fg:var(--ink-600);
+  --cmp-info-bg:var(--ink-25);
+  --cmp-info-fg:var(--ink-600);
+}
+
+/* Sprite is referenced with <use> and must stay in the DOM, but it is not a visible graphic.
+   pointer-events keeps the zero-size box from covering a link. */
+.cmp-sprite{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+
+/* Feature icon sits beside the row name. 18px matches the requested scan size. */
+.cmp-ico{width:18px;height:18px;flex:0 0 18px;color:var(--indigo-700)}
+.row-label{display:flex;align-items:center;gap:8px;min-width:0;color:var(--ink-900);font-weight:700}
+.row-label span{min-width:0}
+
+/* Status pill. The SVG mark is hidden from assistive tech; the text is the name.
+   flex-wrap and max-width keep a long label inside a narrow card instead of stretching the page. */
+.cmp-badge{display:inline-flex;align-items:center;gap:4px;max-width:100%;flex-wrap:wrap;padding:3px 8px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.3;border:1px solid transparent}
+.cmp-mark{width:14px;height:14px;flex:0 0 14px}
+.cmp-badge-text{min-width:0}
+.cmp-dash{font-weight:700;line-height:1}
+/* Label is --ink-900. --green-700 on --green-50 is ~4.4:1, short of 4.5 for small text,
+   and still above 3:1 for the tick, so only the mark uses the green. */
+.cmp-badge-yes{background:var(--cmp-yes-bg);color:var(--ink-900)}
+.cmp-badge-yes .cmp-mark{color:var(--cmp-yes-fg)}
+.cmp-badge-no{background:var(--cmp-no-bg);color:var(--cmp-no-fg)}
+.cmp-badge-planned{background:var(--cmp-planned-bg);color:var(--cmp-planned-fg)}
+.cmp-badge-partial{background:var(--cmp-partial-bg);color:var(--cmp-partial-fg)}
+.cmp-badge-unstated{background:var(--cmp-unstated-bg);color:var(--cmp-unstated-fg);border-color:var(--ink-100)}
+.cmp-badge-info{background:var(--cmp-info-bg);color:var(--cmp-info-fg);border-color:var(--ink-100)}
+
+/* "Waitlist" on the Mulyak header only. It repeats the not-in-stores fact. It is not a winner badge.
+   White on --indigo-600 matches the primary button, so the chip stays readable. */
+.col-badge{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:var(--indigo-600);color:var(--ink-0);font-size:11px;font-weight:700;line-height:1.4;letter-spacing:.02em}
+.col-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+
+/* At a glance. Equal bars: the indigo one marks Mulyak, it does not score the apps. */
+.glance{background:var(--ink-0);border:1px solid var(--ink-100);border-radius:var(--radius-lg);padding:16px;margin:0 0 24px;box-shadow:var(--shadow);container-type:inline-size;container-name:glance}
+.glance-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 14px}
+.glance-art{width:auto;height:40px;flex:0 0 auto;color:var(--indigo-600)}
+.glance-art .bar-a{fill:currentColor}
+.glance-art .bar-b{fill:var(--ink-100)}
+.glance-copy{min-width:0;flex:1 1 180px}
+.glance h2{margin:0;font-size:22px;line-height:1.25}
+.glance-lead{margin:4px 0 0;color:var(--ink-600);font-size:14px}
+.glance-grid{display:grid;gap:12px;min-width:0}
+.glance-card{min-width:0;background:var(--ink-25);border:1px solid var(--ink-100);border-radius:var(--radius-md);padding:12px}
+.glance-card h3,.matrix-card h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-size:18px;line-height:1.3}
+.glance-card h3 a,.matrix-card h3 a{color:inherit;text-decoration:none}
+.glance-card h3 a:hover,.matrix-card h3 a:hover{color:var(--indigo-700)}
+.glance-card h3 a:focus-visible,.matrix-card h3 a:focus-visible{outline:3px solid var(--mari-500);outline-offset:2px}
+.glance-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.glance-list li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.glance-list .row-label{flex:1 1 140px;font-size:13px;font-weight:600;color:var(--ink-600)}
+
+/* Two cards from a tablet-width column; four only once each card can hold a badge. */
+@container glance (width >= 640px){
+  .glance-grid.cols-2,.glance-grid.cols-4{grid-template-columns:1fr 1fr}
+}
+@container glance (width >= 960px){
+  .glance-grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* Mulyak column: tint plus a top accent so it is the first place the eye goes. */
+.matrix-card.is-mulyak,.glance-card.is-mulyak{background:var(--indigo-50);border-color:var(--ink-100);border-top:3px solid var(--indigo-600)}
+.matrix-card{min-width:0}
+.facts div{min-width:0}
+.facts dd{min-width:0}
+.vs-v{display:flex;min-width:0;max-width:100%}
+.vs td.is-mulyak,.vs th.is-mulyak{background:var(--indigo-50)}
+.vs thead th.is-mulyak{box-shadow:inset 0 3px 0 var(--indigo-600)}
+
+/* Notes hold the original sentences. URLs wrap instead of widening the page. */
+.cmp-notes{margin:8px 0 8px}
+.cmp-notes-lead{margin:0 0 12px}
+.note-block{min-width:0;background:var(--ink-0);border:1px solid var(--ink-100);border-radius:var(--radius-md);padding:12px 14px;margin:0 0 10px}
+.note-block h3{margin:0 0 8px;font-size:16px}
+.note-block dl{margin:0;display:grid;gap:8px}
+.note-block dt{font-size:13px;font-weight:700;color:var(--ink-900)}
+.note-block dt.is-mulyak-label{color:var(--indigo-700)}
+.note-block dd,.row-caveat,.note-src{margin:0;font-size:14px;color:var(--ink-600);overflow-wrap:anywhere}
+.row-caveat,.note-src{margin-top:8px}
+
+/* Stack the two-app table into cards below the header breakpoint.
+   thead is display:none so the column names are not read twice; .vs-k names each value.
+   The Mulyak value keeps the tint and the top accent inside the card. */
+@media(max-width:879px){
+  .vs thead{display:none}
+  .vs,.vs tbody,.vs tr,.vs th,.vs td{display:block;width:auto}
+  .vs{table-layout:auto}
+  .vs tr{background:var(--ink-0);border:1px solid var(--ink-100);border-radius:var(--radius-md);margin:0 0 12px;padding:12px 14px}
+  .vs th,.vs td{border:0;padding:0;background:transparent}
+  .vs th[scope="row"]{margin-bottom:8px}
+  .vs td+td{margin-top:8px}
+  .vs-k{display:block;font-weight:600;font-size:13px;color:var(--ink-600);margin-bottom:4px}
+  .vs td.is-mulyak{background:var(--indigo-50);border-radius:var(--radius-sm);box-shadow:inset 0 3px 0 var(--indigo-600);padding:8px 10px}
+}
+
+/* Caption names the table for screen readers. The visible heading is already on the page. */
+.vs-caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Forced colors: keep the badge and the Mulyak column visible when the palette is replaced. */
+@media(forced-colors:active){
+  .cmp-badge,.matrix-card.is-mulyak,.glance-card.is-mulyak,.vs td.is-mulyak{border:1px solid CanvasText;forced-color-adjust:auto}
 }

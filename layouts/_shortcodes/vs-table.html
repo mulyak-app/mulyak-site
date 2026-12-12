@@ -1,0 +1,36 @@
+{{/*
+  Mulyak vs one competitor. Cells are badges; compare-notes.html prints the full sentences
+  immediately below, including row notes and competitorSource. The Mulyak column is tinted
+  on the desktop table and on the stacked phone cards. Source dates use the info badge,
+  not a tick, because a date is not a yes/no claim.
+*/}}
+{{- $page := .Page -}}
+{{- $name := $page.Params.competitor.name -}}
+<div class="vs-wrap">
+  <table class="vs">
+    <caption class="vs-caption">{{ $name }} compared with Mulyak. The Notes section has the full wording.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Feature</th>
+        <th scope="col" class="is-mulyak"><span class="col-head">Mulyak <span class="col-badge">Waitlist</span></span></th>
+        <th scope="col">{{ $name }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $row := $page.Params.rows -}}
+      <tr>
+        <th scope="row"><span class="row-label">{{ partial "compare-icon.html" $row.icon }}<span>{{ $row.label }}</span></span></th>
+        <td class="is-mulyak">
+          <span class="vs-k"><span class="col-head">Mulyak <span class="col-badge">Waitlist</span></span></span>
+          <span class="vs-v">{{ partial "compare-badge-for.html" (dict "row" $row "key" "mulyak") }}</span>
+        </td>
+        <td>
+          <span class="vs-k">{{ $name }}</span>
+          <span class="vs-v">{{ partial "compare-badge-for.html" (dict "row" $row "key" "competitor") }}</span>
+        </td>
+      </tr>
+      {{- end -}}
+    </tbody>
+  </table>
+</div>
+{{- partial "compare-notes.html" $page -}}

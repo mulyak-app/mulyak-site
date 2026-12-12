@@ -75,3 +75,8 @@ meta_description: "Mulyak is a private personal expense app for India. Bank SMS 
 og_image_alt: "Mulyak — the expense app that needs no bank login"
 schema_org: "Mulyak is a planned private personal expense app for India. Mulyak is not a bank and does not give financial advice."
 schema_app: "Mulyak is a private personal expense app for India. Bank and UPI SMS become entries on your phone with no bank login, spends can be added by voice in Hindi or Hinglish, and it shows what is safe to spend. The app is not in the stores yet. This page is a free waitlist."
+
+# Batch 2 blog and comparison chrome (labels only; article and comparison copy lives in content/).
+last_checked: "Last checked"
+byline: "By {{ . }}"
+sources_h: "Sources"

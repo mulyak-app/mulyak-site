@@ -1,0 +1,23 @@
+{{/*
+  Sources list for a page. Reads front matter "sources". Each item has a url plus a name and a date.
+  Name key is title (blog), label (head-to-head) or app (matrix); date key is checked or last_checked.
+  Only http(s) URLs become links. Nothing is added that the front matter does not say.
+*/}}
+{{- with .Params.sources -}}
+<ul class="sources">
+  {{- range . -}}
+  {{- $url := printf "%v" .url -}}
+  {{- $name := .title | default .label -}}
+  {{- if and (not $name) .app -}}{{- $name = printf "%s: %s" .app $url -}}{{- end -}}
+  {{- $when := .checked | default .last_checked -}}
+  <li>
+    {{- if or (hasPrefix $url "https://") (hasPrefix $url "http://") -}}
+    <a href="{{ $url }}">{{ $name | default $url }}</a>
+    {{- else -}}
+    {{ $name | default "Not stated" }}
+    {{- end -}}
+    {{- with $when }} <span class="checked">{{ i18n "last_checked" }} {{ . }}</span>{{ end -}}
+  </li>
+  {{- end -}}
+</ul>
+{{- end -}}

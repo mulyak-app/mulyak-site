@@ -1,4 +1,9 @@
-{{/* Article graph: BlogPosting plus the same breadcrumb trail the page shows. */}}
+{{/*
+  Article graph: BlogPosting, the same breadcrumb trail the page shows, and FAQPage.
+  FAQPage comes from front matter "faq" (q, a); the article body repeats those exact questions and answers
+  under "Short answers", so the markup never describes content a reader cannot see.
+  The author is the byline in front matter ("Mulyak team"), typed as an Organization like the publisher.
+*/}}
 {{- $crumbs := partial "crumb-data.html" . -}}
 {{- $elements := slice -}}
 {{- range $i, $c := $crumbs -}}
@@ -15,7 +20,7 @@
   "datePublished" (.Date.UTC.Format "2006-01-02")
   "dateModified" (.Lastmod.UTC.Format "2006-01-02")
   "inLanguage" .Language.Locale
-  "author" (dict "@type" "Organization" "name" "Mulyak")
+  "author" (dict "@type" "Organization" "name" (.Params.author | default "Mulyak"))
   "publisher" (dict "@type" "Organization" "name" "Mulyak")
   "url" .Permalink
 -}}
@@ -23,6 +28,20 @@
   {{- $posting = merge $posting (dict "description" .) -}}
 {{- end -}}
 {{- $crumbsLD := dict "@type" "BreadcrumbList" "itemListElement" $elements -}}
+{{- $graph := slice $posting $crumbsLD -}}
+{{- $questions := slice -}}
+{{- range .Params.faq -}}
+  {{- if and .q .a -}}
+    {{- $questions = $questions | append (dict
+      "@type" "Question"
+      "name" .q
+      "acceptedAnswer" (dict "@type" "Answer" "text" .a)
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt (len $questions) 0 -}}
+  {{- $graph = $graph | append (dict "@type" "FAQPage" "mainEntity" $questions) -}}
+{{- end -}}
 <script type="application/ld+json">
-{{- dict "@context" "https://schema.org" "@graph" (slice $posting $crumbsLD) | jsonify (dict "indent" "  ") | safeJS -}}
+{{- dict "@context" "https://schema.org" "@graph" $graph | jsonify (dict "indent" "  ") | safeJS -}}
 </script>

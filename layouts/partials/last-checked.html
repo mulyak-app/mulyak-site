@@ -1,7 +1,10 @@
-{{/* Visible "Last checked" line. Empty front matter says "Not stated" rather than a guessed date. */}}
+{{/*
+  Visible "Last checked" line. Empty front matter says "Not stated" rather than a guessed date.
+  The label comes from i18n so Hindi pages read in Hindi. Month names follow the page language.
+*/}}
 {{- with .Params.last_checked -}}
   {{- $t := time.AsTime . -}}
-<p class="checked">Last checked <time datetime="{{ $t.Format "2006-01-02" }}">{{ $t.Format "2 January 2006" }}</time></p>
+<p class="checked">{{ i18n "last_checked" }} <time datetime="{{ $t.Format "2006-01-02" }}">{{ time.Format "2 January 2006" $t }}</time></p>
 {{- else -}}
-<p class="checked">Last checked Not stated</p>
+<p class="checked">{{ i18n "last_checked" }} Not stated</p>
 {{- end -}}

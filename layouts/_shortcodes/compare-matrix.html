@@ -1,0 +1,30 @@
+{{/*
+  All-apps matrix on /compare/.
+  Each cell is a status badge. The fact-checked sentence stays in front matter and is printed
+  underneath by compare-notes.html, so the scan stays short without dropping a claim.
+  Mulyak's card is tinted so the eye lands there first. There is no winner badge and no competitor logo.
+*/}}
+{{- $page := .Page -}}
+<div class="matrix">
+  {{- range $app := $page.Params.apps -}}
+  <article class="matrix-card{{ if eq $app.key "mulyak" }} is-mulyak{{ end }}">
+    <h3>
+      {{- if $app.headToHead -}}
+      <a href="{{ $app.headToHead }}">{{ $app.name }}</a>
+      {{- else -}}
+      {{ $app.name }}
+      {{- end -}}
+      {{- if eq $app.key "mulyak" }}<span class="col-badge">Waitlist</span>{{ end -}}
+    </h3>
+    <dl class="facts">
+      {{- range $row := $page.Params.rows -}}
+      <div>
+        <dt class="row-label">{{ partial "compare-icon.html" $row.icon }}<span>{{ $row.label }}</span></dt>
+        <dd>{{ partial "compare-badge-for.html" (dict "row" $row "key" $app.key) }}</dd>
+      </div>
+      {{- end -}}
+    </dl>
+  </article>
+  {{- end -}}
+</div>
+{{- partial "compare-notes.html" $page -}}
