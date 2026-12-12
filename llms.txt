@@ -1,0 +1,20 @@
+# Mulyak
+
+> Mulyak is a planned private personal expense app for India. Bank and UPI SMS become entries with no bank login, spends can be added by voice in Hindi or Hinglish, and it shows what is safe to spend. The app is not in the stores yet; https://www.mulyak.com/ is a free waitlist.
+
+## Key facts
+- No bank login is needed, and Mulyak never asks for a UPI PIN or an OTP.
+- Bank and UPI SMS are read on the phone, with the user's permission on Android. Only amount, payee and date are kept, on the phone. iPhone uses Shortcuts instead.
+- Records stay on the phone behind a PIN and work offline. No account is needed to start.
+- Features being tested: expenses added from bank SMS, private and offline use, adding expenses by speaking, safe to spend today, and a locked emergency fund.
+- Languages: English and Hindi on the website; voice entry in English, Hindi or Hinglish.
+- Not a bank. Mulyak does not hold or move money.
+- Numbers and screens shown on the website are examples.
+
+## Pages
+- [Waitlist home](https://www.mulyak.com/): what Mulyak is, the features being tested, the waitlist form and the FAQ.
+- [Privacy notice](https://www.mulyak.com/privacy.html): how waitlist data, the Meta Pixel and WhatsApp messages are handled (English, with a Hindi section).
+
+## Contact
+- Support and Grievance Officer: support@mulyak.com
+- Instagram: https://www.instagram.com/mulyak.app/

@@ -1,4 +1,5 @@
-/* Mulyak waitlist. Static site on GitHub Pages; leads go to a Google Apps Script web app that appends to a private Sheet. */
+/* Mulyak waitlist. Static site on GitHub Pages; leads go to a Google Apps Script web app that appends to a private Sheet.
+   Batch 1: the footer disclaimer translates with the language toggle, and the consent banner's real height is written to --banner-height so the footer can scroll clear of it. */
 (function () {
   "use strict";
 
@@ -76,6 +77,8 @@
       faq_q4: "क्या आप मेरे SMS अपलोड करते हैं?",
       faq_a4: "नहीं। बैंक और UPI SMS आपके फ़ोन पर, Android पर आपकी अनुमति से पढ़े जाते हैं। केवल राशि, पेई और तारीख फ़ोन पर रहती है। iPhone पर Shortcuts से काम होता है।",
       foot_line: "© 2026 मुल्यक (कंपनी का नाम तय होना बाकी) · डेटा भारत में रखने की योजना · इस पेज की सभी संख्याएँ और स्क्रीन उदाहरण हैं।",
+      /* U7: Hindi for the English disclaimer in the footer. The legal-entity placeholder above is unchanged. */
+      foot_disclaimer: "मुल्यक बैंक नहीं है और वित्तीय सलाह नहीं देता।",
       foot_grievance: "शिकायत अधिकारी: निरव धोलिया · support@mulyak.com",
       link_privacy: "गोपनीयता सूचना",
       consent_t: "हम अपने विज्ञापन मापने के लिए Meta Pixel का इस्तेमाल केवल आपकी सहमति पर करते हैं। यह वैकल्पिक है, और वेटलिस्ट से अलग है। आप मना करके भी साइन अप कर सकते हैं।",
@@ -97,6 +100,9 @@
   var lang = "en";
   var pixelReady = false;
   var eventId = null;
+  /* Original English HTML for each data-i18n node. English strings live in the page, not in I18N.en, so the toggle can return to them after Hindi — including the new disclaimer. */
+  var englishSource = {};
+  var lastBannerHeight = -1;
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -115,17 +121,24 @@
     };
   }
 
+  function rememberEnglish() {
+    $all("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (!Object.prototype.hasOwnProperty.call(englishSource, key)) {
+        englishSource[key] = el.innerHTML;
+      }
+    });
+  }
+
   function applyLang(next) {
     lang = next === "hi" ? "hi" : "en";
     document.documentElement.lang = lang;
-    document.title = lang === "hi" ? "मुल्यक — वेटलिस्ट में जुड़ें" : "Mulyak — join the waitlist";
+    /* Batch 1 approved English title. The Hindi title is unchanged. */
+    document.title = lang === "hi" ? "मुल्यक — वेटलिस्ट में जुड़ें" : "Mulyak — expense app for India with no bank login";
     $all("[data-i18n]").forEach(function (el) {
       var key = el.getAttribute("data-i18n");
       var val = I18N[lang][key];
-      if (val == null && lang !== "en") {
-        /* leave existing English in the markup */
-        return;
-      }
+      if (val == null && lang === "en") val = englishSource[key];
       if (val == null) return;
       if (val.indexOf("<a ") !== -1) el.innerHTML = val;
       else el.textContent = val;
@@ -134,6 +147,20 @@
       b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
     });
     try { localStorage.setItem("mulyak_lang", lang); } catch (e) {}
+    /* Hindi consent copy is taller, so remeasure whenever the language changes. */
+    syncBannerOffset();
+  }
+
+  /* U2: write the visible banner's rendered height to --banner-height. Called on load, resize, and language switch. Hidden state leaves the variable at 0 and body.has-banner is removed by the consent handlers. */
+  function syncBannerOffset() {
+    var banner = $("#consent-banner");
+    var height = 0;
+    if (banner && !banner.hidden && document.body.classList.contains("has-banner")) {
+      height = Math.ceil(banner.getBoundingClientRect().height);
+    }
+    if (height === lastBannerHeight) return;
+    lastBannerHeight = height;
+    document.documentElement.style.setProperty("--banner-height", height + "px");
   }
 
   function uid() {
@@ -155,6 +182,7 @@
     }
     if (value === "granted") enablePixel();
     else if (window.fbq) window.fbq("consent", "revoke");
+    syncBannerOffset();
   }
 
   function showBannerIfNeeded() {
@@ -169,6 +197,7 @@
       banner.hidden = false;
       document.body.classList.add("has-banner");
     }
+    syncBannerOffset();
   }
 
   function enablePixel() {
@@ -297,8 +326,20 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    /* Capture English before prefill() may switch to Hindi from ?lang= or localStorage. */
+    rememberEnglish();
     prefill();
     showBannerIfNeeded();
+    syncBannerOffset();
+    window.addEventListener("resize", syncBannerOffset);
+    /* Fonts can change the banner's height after first paint. */
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { syncBannerOffset(); });
+    }
+    var banner = $("#consent-banner");
+    if (banner && window.ResizeObserver) {
+      new ResizeObserver(function () { syncBannerOffset(); }).observe(banner);
+    }
     $all(".lang button").forEach(function (b) {
       b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
     });
