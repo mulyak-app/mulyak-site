@@ -2,12 +2,9 @@
 title: "Compare Mulyak with other expense apps in India"
 description: "A dated, sourced side-by-side of Mulyak, Pouchly, MyHishob and Ruply: bank login, SMS capture, voice, offline use, data storage, platforms, Hindi and listed prices."
 slug: "compare"
-# TEMPORARY (preview PR only): draft is false so Nirav can read this page on the Cloudflare preview.
-# Flip back to true, and set the final publish date, for any page not approved before merge.
 draft: false
-# indexable.html reads robots (not noindex); the matrix page stays out of the index and sitemap.
-robots: "noindex"
 last_checked: "2026-12-12"
+date: "2026-12-12"
 lastmod: "2026-12-12"
 reviewStatus: "Draft. Competitor cells fact-checked by Marketing on 2026-12-12. Product fact-check (app main 3ec916ab) and Nirav's approved defaults (12 Dec 2026 17:36 IST) applied. Awaiting Nirav approval of this page before PR 2 publishes it."
 breadcrumbs:

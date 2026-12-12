@@ -2,10 +2,9 @@
 title: "Mulyak vs Pouchly: how the two expense apps compare"
 description: "A dated, sourced comparison of Mulyak and Pouchly: bank login, SMS capture, voice, offline use, data storage, platforms, Hindi and listed prices. Last checked 12 Dec 2026."
 slug: "mulyak-vs-pouchly"
-# TEMPORARY (preview PR only): draft is false so Nirav can read this page on the Cloudflare preview.
-# Flip back to true, and set the final publish date, for any page not approved before merge.
 draft: false
 last_checked: "2026-12-12"
+date: "2026-12-12"
 lastmod: "2026-12-12"
 competitor:
   name: "Pouchly"

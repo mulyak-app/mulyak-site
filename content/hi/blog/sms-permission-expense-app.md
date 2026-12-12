@@ -6,9 +6,7 @@ translationKey: "blog-sms-permission-expense-app"
 date: "2026-12-12"
 lastmod: "2026-12-12"
 last_checked: "2026-12-12"
-# TEMPORARY (preview PR only): draft is false so Nirav can read this page on the Cloudflare preview.
-# Flip back to true, and set the final publish date, for any page not approved before merge.
-draft: false
+draft: true
 author: "Mulyak team"
 schemaType: "BlogPosting"
 inLanguage: "hi-IN"

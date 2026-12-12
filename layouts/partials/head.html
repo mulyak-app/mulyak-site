@@ -49,12 +49,21 @@
 <link rel="alternate" hreflang="en-IN" href="https://www.mulyak.com/" />
 <link rel="alternate" hreflang="hi-IN" href="https://www.mulyak.com/hi/" />
 <link rel="alternate" hreflang="x-default" href="https://www.mulyak.com/" />
-{{- else if .IsTranslated }}
-  {{- range .AllTranslations }}
+{{- else }}
+  {{- /* Alternate links only for indexable translations. A Hindi section whose articles are still drafts stays noindex, so /blog/ must not advertise /hi/blog/. One language alone is not a pair, so it gets no hreflang. */ -}}
+  {{- $alts := slice -}}
+  {{- range .AllTranslations -}}
+    {{- if partial "indexable.html" . -}}
+      {{- $alts = $alts | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if gt (len $alts) 1 -}}
+    {{- range $alts }}
 <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}" />
-  {{- end }}
-  {{- range where .AllTranslations "Lang" "en" }}
+    {{- end }}
+    {{- range where $alts "Lang" "en" }}
 <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}" />
+    {{- end }}
   {{- end }}
 {{- end }}
 <meta http-equiv="Content-Security-Policy" content="{{ site.Params.csp }}">
