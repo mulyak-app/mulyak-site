@@ -1,0 +1,26 @@
+{{/*
+  Shared footer. The English legal-entity placeholder is the Batch 1 string, unchanged.
+  Hindi uses the approved foot_line / foot_disclaimer strings. Privacy and 404 stay English.
+*/}}
+{{- $home := "/" -}}
+{{- if and (eq .Lang "hi") (ne .Kind "404") -}}
+  {{- $home = "/hi/" -}}
+{{- end -}}
+{{- if .IsHome -}}
+  {{- $home = "#top" -}}
+{{- end }}
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="{{ $home }}"><img src="/img/logo.svg" width="28" height="28" alt=""> Mulyak</a>
+      <p>{{ i18n "foot_line" }}</p>
+      <p>{{ i18n "foot_disclaimer" }}</p>
+      <p>{{ i18n "foot_grievance" }}</p>
+    </div>
+    <nav>
+      <a href="/privacy.html">{{ i18n "link_privacy" }}</a>
+      <a href="mailto:support@mulyak.com">support@mulyak.com</a>
+      <a href="mailto:hello@mulyak.com">hello@mulyak.com</a>
+    </nav>
+  </div>
+</footer>

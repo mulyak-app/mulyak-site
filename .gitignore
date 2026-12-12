@@ -1,0 +1,7 @@
+# Hugo writes the site here. Cloudflare Pages publishes this directory; it is not source.
+/public/
+# Hugo module and image cache.
+/resources/
+.hugo_build.lock
+# Local draft preview (`hugo -D -d` somewhere else). Never commit a draft build.
+/tmp-drafts/

@@ -1,0 +1,80 @@
+# Hugo site for www.mulyak.com (Cloudflare Pages).
+# Toolchain pin: Hugo Extended 0.172.1. Build with `hugo --minify`. Output directory: public/
+# See README.md for the Cloudflare Pages settings (HUGO_VERSION, build command, output dir).
+# Root keys stay above the tables. In TOML, a key after a [table] belongs to that table.
+
+baseURL = "https://www.mulyak.com/"
+title = "Mulyak"
+
+# English is the default language and is served at /. Hindi is a real /hi/ section.
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+# Without this, Hugo would also publish /en/ as a redirect back to /.
+disableDefaultLanguageRedirect = true
+
+# static/robots.txt is the Batch 1 file, copied byte for byte. Do not let Hugo generate another.
+enableRobotsTXT = false
+
+# No RSS and no tag pages. "sitemap" drops the extra /en/ and /hi/ sitemap files.
+# layouts/sitemap.xml still publishes the single /sitemap.xml urlset.
+disableKinds = ["rss", "taxonomy", "term", "sitemap"]
+
+# Dates in front matter are calendar dates. UTC keeps sitemap lastmod on that same day.
+timeZone = "UTC"
+
+# Keep root-absolute URLs (/styles.css, /hi/) so nested paths such as /foo/bar still load assets.
+canonifyURLs = false
+relativeURLs = false
+# Directory URLs (/blog/, /hi/) except where front matter sets a file URL such as /privacy.html.
+uglyURLs = false
+
+# A normal build must not keep draft HTML left behind by an earlier `hugo -D`.
+[build.cleanDestinationDir]
+  enable = true
+
+# The home page emits HTML and the one sitemap. Everything else is HTML only.
+[outputs]
+  home = ["HTML", "SITEMAP"]
+  section = ["HTML"]
+  page = ["HTML"]
+
+[params]
+  # One CSP for every HTML page.
+  # Adds the Cloudflare Web Analytics hosts on top of the Batch 1 Meta Pixel and Apps Script rules.
+  # No unsafe-inline: the language redirect is an external script, not an inline one.
+  csp = "default-src 'self'; script-src 'self' https://connect.facebook.net https://static.cloudflareinsights.com https://cloudflareinsights.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.facebook.com https://connect.facebook.net https://static.cloudflareinsights.com https://cloudflareinsights.com; img-src 'self' data: https://www.facebook.com; style-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'"
+
+[markup.goldmark.extensions]
+  # Leave punctuation alone so article text is not rewritten into smart quotes.
+  typographer = false
+
+[markup.goldmark.renderer]
+  # Blog and comparison bodies are Markdown. Raw HTML in Markdown stays off.
+  unsafe = false
+
+[languages.en]
+  label = "English"
+  contentDir = "content/en"
+  # hreflang value. The <html lang> attribute stays "en" (Batch 1), not this locale.
+  locale = "en-IN"
+  weight = 1
+  title = "Mulyak"
+
+[languages.hi]
+  label = "हिन्दी"
+  contentDir = "content/hi"
+  locale = "hi-IN"
+  weight = 2
+  title = "मुल्यक"
+
+# Per-language outputs are easy to miss: without this, Hugo also writes /hi/sitemap.xml.
+# The root /sitemap.xml comes from layouts/sitemap.xml. disableKinds "sitemap" drops /en/sitemap.xml.
+[languages.en.outputs]
+  home = ["HTML", "SITEMAP"]
+  section = ["HTML"]
+  page = ["HTML"]
+
+[languages.hi.outputs]
+  home = ["HTML"]
+  section = ["HTML"]
+  page = ["HTML"]

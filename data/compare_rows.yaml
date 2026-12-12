@@ -1,0 +1,22 @@
+# Row order for /compare/ and each /compare/mulyak-vs-<app>/ page.
+# Labels are the Batch 2 matrix. Values live in the comparison front matter.
+# A blank value renders as "Not stated". Price stays blank unless it is publicly listed.
+rows:
+  - id: bank_login
+    label: "Bank login required"
+  - id: sms_or_alert
+    label: "SMS or alert capture"
+  - id: manual_entry
+    label: "Manual entry"
+  - id: voice_entry
+    label: "Voice entry & languages"
+  - id: offline
+    label: "Offline use"
+  - id: data_storage
+    label: "Data storage claims"
+  - id: platforms
+    label: "Platforms"
+  - id: hindi_support
+    label: "Hindi support"
+  - id: price
+    label: "Price"

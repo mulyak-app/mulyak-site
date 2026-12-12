@@ -1,0 +1,17 @@
+{{/*
+  One article. The Markdown body should open with the answer, then short h2 sections.
+  One waitlist link carries the article slug so the sheet can see which post sent the lead.
+*/}}
+{{- define "main" -}}
+<article class="section">
+  <div class="wrap wrap-narrow">
+    {{- partial "breadcrumbs.html" . -}}
+    <h1>{{ .Title }}</h1>
+    {{- partial "last-checked.html" . -}}
+    <div class="prose">
+      {{ .Content }}
+    </div>
+    <p class="cta-row"><a class="btn" href="{{ partial "waitlist-href.html" (dict "page" . "source" "blog" "medium" "article") }}">{{ i18n "hero_cta" }}</a></p>
+  </div>
+</article>
+{{- end -}}

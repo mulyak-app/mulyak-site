@@ -1,0 +1,11 @@
+{{/*
+  Waitlist URL for a blog article or comparison page.
+  Expects a dict: page, source, medium.
+  Hash stays after the query so #waitlist still scrolls to the form.
+*/}}
+{{- $p := .page -}}
+{{- $base := "/" -}}
+{{- if eq $p.Lang "hi" -}}
+  {{- $base = "/hi/" -}}
+{{- end -}}
+{{- return printf "%s?utm_source=%s&utm_medium=%s&utm_campaign=%s#waitlist" $base .source .medium $p.Slug -}}

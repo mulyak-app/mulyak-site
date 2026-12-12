@@ -1,0 +1,6 @@
+{{/* Comparison cell. An empty field is "Not stated" so the template never fills in a claim. */}}
+{{- $s := "" -}}
+{{- with . -}}
+  {{- $s = printf "%v" . -}}
+{{- end -}}
+{{- if or (eq $s "") (eq $s "<nil>") -}}Not stated{{- else -}}{{ $s }}{{- end -}}

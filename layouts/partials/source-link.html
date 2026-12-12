@@ -1,0 +1,8 @@
+{{/* Source URL cell. Only http(s) links become anchors. Anything else, including blank, is "Not stated". */}}
+{{- $s := "" -}}
+{{- with . -}}
+  {{- $s = printf "%v" . -}}
+{{- end -}}
+{{- if or (hasPrefix $s "https://") (hasPrefix $s "http://") -}}
+<a href="{{ $s }}">{{ $s }}</a>
+{{- else -}}Not stated{{- end -}}

@@ -1,0 +1,27 @@
+{{/*
+  Blog index for /blog/ and /hi/blog/.
+  With no published articles the head partial marks the page noindex and the sitemap skips it.
+  The first published article flips both, because indexable.html counts RegularPages.
+*/}}
+{{- define "main" -}}
+<div class="section">
+  <div class="wrap wrap-narrow">
+    {{- partial "breadcrumbs.html" . -}}
+    <h1>{{ .Title }}</h1>
+    {{- $posts := .RegularPages.ByDate.Reverse -}}
+    {{- if eq (len $posts) 0 -}}
+    <p class="empty">No articles yet.</p>
+    {{- else -}}
+    <div class="post-list">
+      {{- range $posts -}}
+      <article class="matrix-card">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{- with .Description -}}<p>{{ . }}</p>{{- end -}}
+        {{- partial "last-checked.html" . -}}
+      </article>
+      {{- end -}}
+    </div>
+    {{- end -}}
+  </div>
+</div>
+{{- end -}}

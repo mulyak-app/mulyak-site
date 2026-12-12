@@ -1,0 +1,97 @@
+{{/*
+  Shared <head>. Root-absolute asset URLs so /hi/ and unknown nested paths still load CSS and the logo.
+  apple-touch-icon is omitted on purpose: Design has not supplied img/apple-touch-icon.png yet. Do not generate one.
+*/}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $desc := "" -}}
+{{- if .IsHome -}}
+  {{- $desc = i18n "meta_description" -}}
+{{- else -}}
+  {{- $desc = .Description -}}
+{{- end -}}
+{{- $canon := .Permalink -}}
+{{- if .IsHome -}}
+  {{- if eq .Lang "hi" -}}
+    {{- $canon = "https://www.mulyak.com/hi/" -}}
+  {{- else -}}
+    {{- $canon = "https://www.mulyak.com/" -}}
+  {{- end -}}
+{{- else if eq .Layout "privacy" -}}
+  {{- $canon = "https://www.mulyak.com/privacy.html" -}}
+{{- end -}}
+{{- $ogTitle := .Title -}}
+{{- with .Params.og_title -}}
+  {{- $ogTitle = . -}}
+{{- end -}}
+{{- if eq .Kind "404" -}}
+<title>Page not found — Mulyak</title>
+{{- else -}}
+<title>{{ .Title }}</title>
+{{- end -}}
+{{- with $desc }}
+<meta name="description" content="{{ . }}">
+{{- end }}
+{{- /* Empty blog/compare sections are noindex until a real page exists. The 404 is always noindex. */ -}}
+{{- if or (eq .Kind "404") (not (partial "indexable.html" .)) }}
+<meta name="robots" content="noindex">
+{{- end }}
+<meta name="theme-color" content="#3F37C9">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Mukta-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/Mukta-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+{{/* Redirects /?lang=hi before the English body is parsed. See static/lang-redirect.js. */}}
+<script src="/lang-redirect.js"></script>
+{{- if ne .Kind "404" }}
+<link rel="canonical" href="{{ $canon }}">
+{{- if .IsHome }}
+<link rel="alternate" hreflang="en-IN" href="https://www.mulyak.com/" />
+<link rel="alternate" hreflang="hi-IN" href="https://www.mulyak.com/hi/" />
+<link rel="alternate" hreflang="x-default" href="https://www.mulyak.com/" />
+{{- else if .IsTranslated }}
+  {{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}" />
+  {{- end }}
+  {{- range where .AllTranslations "Lang" "en" }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}" />
+  {{- end }}
+{{- end }}
+<meta http-equiv="Content-Security-Policy" content="{{ site.Params.csp }}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{{- $ogType := "website" -}}
+{{- if and (eq .Section "blog") (eq .Kind "page") -}}
+  {{- $ogType = "article" -}}
+{{- end }}
+<meta property="og:type" content="{{ $ogType }}">
+<meta property="og:site_name" content="Mulyak">
+<meta property="og:url" content="{{ $canon }}">
+<meta property="og:title" content="{{ $ogTitle }}">
+{{- with $desc }}
+<meta property="og:description" content="{{ . }}">
+{{- end }}
+<meta property="og:image" content="https://www.mulyak.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{{- /* Privacy notice matched Batch 1, which had no og:image:alt. Home uses the approved alt string. */ -}}
+{{- $alt := "" -}}
+{{- if .IsHome -}}
+  {{- $alt = i18n "og_image_alt" -}}
+{{- else if ne .Layout "privacy" -}}
+  {{- $alt = .Title -}}
+{{- end -}}
+{{- with $alt }}
+<meta property="og:image:alt" content="{{ . }}">
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $ogTitle }}">
+{{- with $desc }}
+<meta name="twitter:description" content="{{ . }}">
+{{- end }}
+<meta name="twitter:image" content="https://www.mulyak.com/img/og.png">
+{{- partial "jsonld.html" . -}}
+{{- else }}
+{{/* 404: same CSP as the rest of the site, no canonical and no social tags. */}}
+<meta http-equiv="Content-Security-Policy" content="{{ site.Params.csp }}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{{- end }}

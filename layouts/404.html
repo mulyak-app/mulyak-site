@@ -1,0 +1,13 @@
+{{/*
+  Branded 404. Root-absolute URLs in the shared partials keep CSS and the logo working
+  on nested misses such as /foo/bar. noindex is set in head.html because Kind is 404.
+*/}}
+{{- define "main" -}}
+<div class="section">
+  <div class="wrap wrap-narrow">
+    <h1>Page not found</h1>
+    <p class="lede">This page doesn't exist. Go back to the Mulyak waitlist.</p>
+    <a class="btn" href="/">Back to the waitlist</a>
+  </div>
+</div>
+{{- end -}}

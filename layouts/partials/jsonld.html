@@ -1,0 +1,11 @@
+{{/*
+  JSON-LD dispatcher. Home keeps the Batch 1 graph. Articles add BlogPosting.
+  Comparison pages add BreadcrumbList, and FAQPage only when a FAQ is visible.
+*/}}
+{{- if .IsHome -}}
+  {{- partial "jsonld-home.html" . -}}
+{{- else if and (eq .Section "blog") (eq .Kind "page") -}}
+  {{- partial "jsonld-article.html" . -}}
+{{- else if eq .Section "compare" -}}
+  {{- partial "jsonld-compare.html" . -}}
+{{- end -}}

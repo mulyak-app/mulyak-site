@@ -1,0 +1,72 @@
+{{/*
+  Home JSON-LD. FAQ question and answer text is the same i18n copy as the visible FAQ.
+  SoftwareApplication has no offers, price, rating, review, or downloadUrl: the app is not in stores.
+  The organization @id stays on the English origin so both languages describe one organization.
+*/}}
+{{- $pageURL := "https://www.mulyak.com/" -}}
+{{- $siteID := "https://www.mulyak.com/#website" -}}
+{{- $appID := "https://www.mulyak.com/#app" -}}
+{{- $faqID := "https://www.mulyak.com/#faq" -}}
+{{- $langs := slice "en" "hi" -}}
+{{- if eq .Lang "hi" -}}
+  {{- $pageURL = "https://www.mulyak.com/hi/" -}}
+  {{- $siteID = "https://www.mulyak.com/hi/#website" -}}
+  {{- $appID = "https://www.mulyak.com/hi/#app" -}}
+  {{- $faqID = "https://www.mulyak.com/hi/#faq" -}}
+  {{- $langs = slice "hi" "en" -}}
+{{- end -}}
+{{- $orgID := "https://www.mulyak.com/#organization" -}}
+{{- $questions := slice -}}
+{{- range $n := slice 1 2 3 4 -}}
+  {{- $questions = $questions | append (dict
+    "@type" "Question"
+    "name" (i18n (printf "faq_q%d" $n))
+    "acceptedAnswer" (dict "@type" "Answer" "text" (i18n (printf "faq_a%d" $n)))
+  ) -}}
+{{- end -}}
+{{- $org := dict
+  "@type" "Organization"
+  "@id" $orgID
+  "name" "Mulyak"
+  "url" "https://www.mulyak.com/"
+  "email" "support@mulyak.com"
+  "logo" "https://www.mulyak.com/img/logo.svg"
+  "description" (i18n "schema_org")
+  "areaServed" "IN"
+  "contactPoint" (dict
+    "@type" "ContactPoint"
+    "contactType" "Grievance Officer"
+    "name" "Nirav Dholiya"
+    "email" "support@mulyak.com"
+  )
+-}}
+{{- $website := dict
+  "@type" "WebSite"
+  "@id" $siteID
+  "name" "Mulyak"
+  "url" $pageURL
+  "description" (i18n "meta_description")
+  "inLanguage" $langs
+  "publisher" (dict "@id" $orgID)
+-}}
+{{- $app := dict
+  "@type" "SoftwareApplication"
+  "@id" $appID
+  "name" "Mulyak"
+  "applicationCategory" "FinanceApplication"
+  "operatingSystem" "Android, iOS"
+  "url" $pageURL
+  "description" (i18n "schema_app")
+  "isPartOf" (dict "@id" $siteID)
+  "publisher" (dict "@id" $orgID)
+-}}
+{{- $faq := dict
+  "@type" "FAQPage"
+  "@id" $faqID
+  "url" (printf "%s#faq" $pageURL)
+  "isPartOf" (dict "@id" $siteID)
+  "mainEntity" $questions
+-}}
+<script type="application/ld+json">
+{{- dict "@context" "https://schema.org" "@graph" (slice $org $website $app $faq) | jsonify (dict "indent" "  ") | safeJS -}}
+</script>

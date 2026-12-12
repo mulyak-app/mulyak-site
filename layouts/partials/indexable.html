@@ -1,0 +1,18 @@
+{{/*
+  Returns true when this page may be indexed and listed in /sitemap.xml.
+  Blog and compare section roots stay noindex until at least one non-draft page exists.
+  Drafts never reach this check: Hugo omits them unless the build used -D.
+*/}}
+{{- $ok := true -}}
+{{- if not (in (slice "home" "section" "page") .Kind) -}}
+  {{- $ok = false -}}
+{{- end -}}
+{{- if eq (.Params.robots | default "") "noindex" -}}
+  {{- $ok = false -}}
+{{- end -}}
+{{- if and (in (slice "blog" "compare") .Section) (eq .Kind "section") -}}
+  {{- if eq (len .RegularPages) 0 -}}
+    {{- $ok = false -}}
+  {{- end -}}
+{{- end -}}
+{{- return $ok -}}

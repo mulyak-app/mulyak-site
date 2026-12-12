@@ -1,0 +1,44 @@
+{{/*
+  Site header. Language choice is a pair of links, not the old JS toggle.
+  The waitlist control stays in the header below 880px (styles.css, .nav .btn).
+*/}}
+{{- $enHref := "/" -}}
+{{- $hiHref := "/hi/" -}}
+{{- $home := "/" -}}
+{{- if eq .Lang "hi" -}}
+  {{- $home = "/hi/" -}}
+{{- end -}}
+{{- if ne .Kind "404" -}}
+  {{- range .AllTranslations -}}
+    {{- if eq .Lang "en" -}}
+      {{- $enHref = .RelPermalink -}}
+    {{- else if eq .Lang "hi" -}}
+      {{- $hiHref = .RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $brand := $home -}}
+{{- $cta := printf "%s#form" $home -}}
+{{- if .IsHome -}}
+  {{- $brand = "#top" -}}
+  {{- $cta = "#form" -}}
+{{- end -}}
+{{- if .IsHome -}}
+<a class="skip" href="#form">Skip to waitlist form</a>
+{{- else -}}
+<a class="skip" href="#content">Skip to content</a>
+{{- end }}
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="{{ $brand }}">
+      <img src="/img/logo.svg" width="32" height="32" alt="">
+      <span>Mulyak</span>
+    </a>
+    <div class="nav-spacer"></div>
+    <div class="lang" role="group" aria-label="Language">
+      <a href="{{ $enHref }}" hreflang="en" lang="en"{{ if and (eq .Lang "en") (ne .Kind "404") }} aria-current="page"{{ end }}>EN</a>
+      <a href="{{ $hiHref }}" hreflang="hi" lang="hi"{{ if and (eq .Lang "hi") (ne .Kind "404") }} aria-current="page"{{ end }}>हिन्दी</a>
+    </div>
+    <a class="btn" href="{{ $cta }}">{{ i18n "nav_cta" }}</a>
+  </div>
+</header>

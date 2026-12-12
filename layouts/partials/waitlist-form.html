@@ -1,0 +1,61 @@
+{{/*
+  Waitlist form. Posts from app.js to the existing Apps Script endpoint.
+  Language is not a field the visitor edits: app.js records "en" or "hi" from <html lang>.
+  #form is the nav target. #waitlist is the target used by blog and comparison links.
+*/}}
+<section class="form-sec" id="form">
+  <div class="wrap">
+    <div class="form-card" id="form-card">
+      <h2>{{ i18n "form_title" }}</h2>
+      <p class="sub">{{ i18n "form_sub" }}</p>
+      <p class="error" id="form-error" role="alert"></p>
+      <form id="waitlist" action="#" method="post" novalidate>
+        <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off">
+        <div class="field">
+          <label for="name">{{ i18n "label_name" }}</label>
+          <input id="name" name="name" type="text" autocomplete="name" required maxlength="80">
+        </div>
+        <div class="field">
+          <label for="whatsapp">{{ i18n "label_wa" }}</label>
+          <span class="hint">{{ i18n "hint_wa" }}</span>
+          <div class="phone-line">
+            <span class="pref">+91</span>
+            <input id="whatsapp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" required pattern="[6-9][0-9]{9}" maxlength="10" placeholder="98XXXXXXXX">
+          </div>
+        </div>
+        <input type="hidden" name="audience" value="personal">
+        <div class="field">
+          <span class="lab">{{ i18n "label_feat" }}</span>
+          <div class="choice">
+            <label><input type="checkbox" name="features" value="sms"> <span class="opt"><strong>{{ i18n "form_sms_t" }}</strong><small>{{ i18n "form_sms_d" }}</small></span></label>
+            <label><input type="checkbox" name="features" value="privacy"> <span class="opt"><strong>{{ i18n "form_privacy_t" }}</strong><small>{{ i18n "form_privacy_d" }}</small></span></label>
+            <label><input type="checkbox" name="features" value="voice"> <span class="opt"><strong>{{ i18n "form_voice_t" }}</strong><small>{{ i18n "form_voice_d" }}</small></span></label>
+            <label><input type="checkbox" name="features" value="safe"> <span class="opt"><strong>{{ i18n "form_safe_t" }}</strong><small>{{ i18n "form_safe_d" }}</small></span></label>
+            <label><input type="checkbox" name="features" value="efund"> <span class="opt"><strong>{{ i18n "form_efund_t" }}</strong><small>{{ i18n "form_efund_d" }}</small></span></label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lab" id="wtp-label">{{ i18n "label_wtp" }}</span>
+          <span class="hint">{{ i18n "hint_wtp" }}</span>
+          <div class="choice cols-3" role="radiogroup" aria-labelledby="wtp-label">
+            <label><input type="radio" name="wtp" value="free" required> <span>{{ i18n "wtp_free" }}</span></label>
+            <label><input type="radio" name="wtp" value="49"> <span>₹49 / mo</span></label>
+            <label><input type="radio" name="wtp" value="99"> <span>₹99 / mo</span></label>
+          </div>
+        </div>
+        <div class="field optin">
+          <label>
+            <input type="checkbox" name="whatsapp_opt_in" value="yes" id="wa-optin">
+            <span>{{ i18n "optin_wa" }}</span>
+          </label>
+        </div>
+        <p class="legal">{{ i18n "form_legal" | safeHTML }}</p>
+        <button class="btn" type="submit">{{ i18n "form_cta" }}</button>
+      </form>
+      <div class="thanks" id="thanks">
+        <h2>{{ i18n "thanks_t" }}</h2>
+        <p>{{ i18n "thanks_b" }}</p>
+      </div>
+    </div>
+  </div>
+</section>

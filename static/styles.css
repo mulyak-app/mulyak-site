@@ -168,3 +168,70 @@ html:has(body.has-banner){scroll-padding-bottom:calc(var(--banner-height, 180px)
   .banner-inner{grid-template-columns:1fr auto;align-items:center}
   .foot{grid-template-columns:1fr 1fr}
 }
+
+/* Batch 2. Language links replace the old EN / हिन्दी buttons and use the same pill.
+   Blog and comparison styles sit below and only use the tokens already in :root.
+   Nothing above this line is changed, so the waitlist, privacy notice, and 404 keep their layout. */
+.lang a{appearance:none;border:0;background:transparent;padding:6px 12px;min-height:40px;cursor:pointer;color:var(--ink-600);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.lang a[aria-current="page"]{background:var(--indigo-600);color:#fff}
+.lang a:hover{color:var(--ink-600)}
+.lang a[aria-current="page"]:hover{background:var(--indigo-600);color:#fff}
+.lang a:focus-visible{outline:3px solid var(--mari-500);outline-offset:2px}
+@media(max-width:879px){
+  .lang a{padding:6px 8px}
+}
+
+.crumbs{margin:0 0 16px}
+.crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:6px;list-style:none;margin:0;padding:0;font-size:14px}
+.crumbs li{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.crumbs li+li::before{content:"/" / "";color:var(--ink-500)}
+.crumbs a{color:var(--ink-600);text-decoration:none;overflow-wrap:anywhere}
+.crumbs a:hover{color:var(--indigo-700)}
+.crumbs a[aria-current="page"]{color:var(--ink-900);font-weight:600}
+
+.prose>:first-child{margin-top:0}
+.prose p{color:var(--ink-600);margin:0 0 16px}
+.prose h2{margin:28px 0 8px}
+.prose ul,.prose ol{margin:0 0 16px;padding-left:1.2em;color:var(--ink-600)}
+.checked{color:var(--ink-500);font-size:14px;margin:0 0 16px}
+.checked time{font-weight:600;color:var(--ink-600)}
+.empty{color:var(--ink-600)}
+.note{color:var(--ink-500);font-size:14px;margin:0 0 12px}
+.cta-row{margin:28px 0 0}
+.post-list,.who,.matrix{display:grid;gap:16px}
+
+.matrix-card{background:var(--ink-0);border:1px solid var(--ink-100);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow)}
+.matrix-card h2,.matrix-card h3{font-size:18px;line-height:1.3;margin:0 0 8px}
+.matrix-card h2 a{color:inherit;text-decoration:none}
+.matrix-card h2 a:hover{color:var(--indigo-700)}
+.matrix-card p{overflow-wrap:anywhere}
+.facts{display:grid;gap:10px;margin:12px 0 0}
+.facts div{display:grid;gap:2px}
+.facts dt{font-size:13px;font-weight:600;color:var(--ink-500)}
+.facts dd{margin:0;overflow-wrap:anywhere}
+
+/* Two-app table. From 880px down it becomes stacked cards so 360px does not scroll sideways. */
+.vs-wrap{position:relative;max-width:100%}
+.vs{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed}
+.vs th,.vs td{border-bottom:1px solid var(--ink-100);padding:12px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.vs thead th{font-size:14px}
+.vs-k{display:none}
+.sources{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sources li{background:var(--ink-0);border:1px solid var(--ink-100);border-radius:var(--radius-md);padding:12px 14px;overflow-wrap:anywhere}
+.sources .checked{display:inline;margin:0}
+
+@media(max-width:879px){
+  .vs thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .vs,.vs tbody,.vs tr,.vs th,.vs td{display:block;width:auto}
+  .vs{table-layout:auto}
+  .vs tr{background:var(--ink-0);border:1px solid var(--ink-100);border-radius:var(--radius-md);margin:0 0 12px;padding:12px 14px}
+  .vs th,.vs td{border:0;padding:0}
+  .vs th[scope="row"]{font-weight:700;margin-bottom:8px}
+  .vs td+td{margin-top:8px}
+  .vs-k{display:block;font-weight:600;font-size:13px;color:var(--ink-500)}
+}
+
+@media(min-width:880px){
+  .matrix{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}
+  .who{grid-template-columns:1fr 1fr}
+}
