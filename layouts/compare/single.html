@@ -1,9 +1,7 @@
 {{/*
-  Head-to-head page for one competitor. Marketing's fact-checked Markdown body is the page:
-  short answer, the side-by-side table (vs-table shortcode, fed by front matter rows),
-  who should pick which, questions and sources.
-  Visible questions are the "###" headings in the body; the same text sits in front matter "faq"
-  and feeds the FAQPage JSON-LD (partials/jsonld-compare.html), so markup and page always match.
+  Head-to-head page. Glance is the scan header; vs-table is the badge table plus Notes.
+  Visible questions stay in the Markdown body and match FAQPage JSON-LD word for word.
+  The "not in the stores yet" line stays above the graphic so that fact is not only a badge.
 */}}
 {{- define "main" -}}
 <div class="section">
@@ -12,6 +10,8 @@
     <h1>{{ .Title }}</h1>
     {{- partial "last-checked.html" . -}}
     <p class="note">The app is not in the stores yet.</p>
+    {{- partial "compare-sprite.html" . -}}
+    {{- partial "compare-glance.html" . -}}
     <div class="prose">
       {{ .Content }}
     </div>

@@ -1,0 +1,53 @@
+{{/*
+  One inline SVG sprite for comparison icons. Pages reuse each symbol with <use>,
+  so there is no external image, no competitor logo, and nothing for the CSP to block.
+  Hindi is not in the sprite: text inside <symbol> does not paint reliably through <use>.
+*/}}
+<svg class="cmp-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="cmp-ico-stores" viewBox="0 0 18 18">
+    <path d="M3 7.5 9 3l6 4.5V15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M7 16v-4h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="cmp-ico-bank" viewBox="0 0 18 18">
+    <path d="M2.5 7.5 9 3l6.5 4.5M3.5 15.5h11M4.5 7.5v8M9 7.5v8M13.5 7.5v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="cmp-ico-sms" viewBox="0 0 18 18">
+    <path d="M3.5 3.5h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H8l-3 2.5V12.5h-1.5a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="cmp-ico-manual" viewBox="0 0 18 18">
+    <path d="M11 3.5 14.5 7 6.5 15H3v-3.5L11 3.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="cmp-ico-voice" viewBox="0 0 18 18">
+    <path d="M9 2.5a2.2 2.2 0 0 1 2.2 2.2v4.1a2.2 2.2 0 0 1-4.4 0V4.7A2.2 2.2 0 0 1 9 2.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M5 8.2a4 4 0 0 0 8 0M9 12.2v3.3M6.5 15.5h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="cmp-ico-offline" viewBox="0 0 18 18">
+    <rect x="5" y="2.5" width="8" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M8 13.5h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="cmp-ico-storage" viewBox="0 0 18 18">
+    <rect x="4" y="8" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M6.5 8V6a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="cmp-ico-platforms" viewBox="0 0 18 18">
+    <rect x="2" y="3.5" width="8" height="11" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="11" y="6.5" width="5" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="cmp-ico-price" viewBox="0 0 18 18">
+    <path d="M3 8.2 8.2 3H15v6.8L9.8 15 3 8.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="12" cy="6" r="0.9" fill="currentColor"/>
+  </symbol>
+  <symbol id="cmp-ico-source" viewBox="0 0 18 18">
+    <path d="M5 2.5h5.5L14.5 6.5V15.5H5v-13Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M10.5 2.5V6.5H14.5M7 10h5M7 12.5h3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="cmp-ico-yes" viewBox="0 0 18 18">
+    <path d="M3.5 9.2 7.2 13 14.5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="cmp-ico-no" viewBox="0 0 18 18">
+    <path d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="cmp-ico-dot" viewBox="0 0 18 18">
+    <circle cx="9" cy="9" r="3.2" fill="currentColor"/>
+  </symbol>
+</svg>

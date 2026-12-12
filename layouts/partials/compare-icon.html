@@ -1,0 +1,17 @@
+{{/*
+  18px feature icon beside a comparison row label.
+  Decorative only: aria-hidden, and the label text next to it is the accessible name.
+  Unknown names fail the build so a new row cannot ship with a blank icon.
+*/}}
+{{- $id := printf "%v" . -}}
+{{- $known := slice "stores" "bank" "sms" "manual" "voice" "offline" "storage" "platforms" "hindi" "price" "source" -}}
+{{- if not (in $known $id) -}}
+  {{- errorf "compare-icon: unknown icon %q" $id -}}
+{{- end -}}
+{{- if eq $id "hindi" -}}
+<svg class="cmp-ico" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+  <text x="9" y="13.5" text-anchor="middle" font-size="12" font-family="Mukta, sans-serif" fill="currentColor">अ</text>
+</svg>
+{{- else -}}
+<svg class="cmp-ico" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="#cmp-ico-{{ $id }}"/></svg>
+{{- end -}}

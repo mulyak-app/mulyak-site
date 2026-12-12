@@ -1,0 +1,12 @@
+{{/*
+  Reads keyStatus and keyShort from one front-matter row and renders compare-badge.html.
+  The original sentence stays on the row under its own key and is not shortened here.
+*/}}
+{{- $key := .key -}}
+{{- $row := .row -}}
+{{- $status := index $row (printf "%sStatus" $key) -}}
+{{- $short := index $row (printf "%sShort" $key) -}}
+{{- if or (not $status) (not $short) -}}
+  {{- errorf "compare-badge-for: missing %sStatus/%sShort on %q" $key $key $row.label -}}
+{{- end -}}
+{{- partial "compare-badge.html" (dict "status" $status "short" $short) -}}

@@ -1,0 +1,79 @@
+{{/*
+  "At a glance" header. Shows only rows flagged glance: true (bank login, SMS, platforms, price).
+  Bars are equal height on purpose: the indigo bar marks Mulyak's column, it is not a score.
+  No competitor logos and no best/winner chip. The Waitlist chip repeats a fact already on the page.
+*/}}
+{{- $page := . -}}
+{{- $rows := slice -}}
+{{- range $page.Params.rows -}}
+  {{- if .glance -}}
+    {{- $rows = $rows | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- if ne (len $rows) 4 -}}
+  {{- errorf "compare-glance: expected 4 glance rows on %s, got %d" $page.File.Path (len $rows) -}}
+{{- end -}}
+{{- $many := $page.Params.apps -}}
+<section class="glance" aria-labelledby="glance-title">
+  <div class="glance-head">
+    {{- if $many -}}
+    <svg class="glance-art" width="64" height="40" viewBox="0 0 64 40" aria-hidden="true" focusable="false">
+      <rect class="bar-a" x="2" y="8" width="12" height="24" rx="3"/>
+      <rect class="bar-b" x="18" y="8" width="12" height="24" rx="3"/>
+      <rect class="bar-b" x="34" y="8" width="12" height="24" rx="3"/>
+      <rect class="bar-b" x="50" y="8" width="12" height="24" rx="3"/>
+    </svg>
+    {{- else -}}
+    <svg class="glance-art" width="36" height="40" viewBox="0 0 32 40" aria-hidden="true" focusable="false">
+      <rect class="bar-a" x="2" y="8" width="12" height="24" rx="3"/>
+      <rect class="bar-b" x="18" y="8" width="12" height="24" rx="3"/>
+    </svg>
+    {{- end -}}
+    <div class="glance-copy">
+      <h2 id="glance-title">At a glance</h2>
+      <p class="glance-lead">Bank login, SMS, platforms and listed price. The full wording is in Notes.</p>
+    </div>
+  </div>
+  <div class="glance-grid{{ if $many }} cols-4{{ else }} cols-2{{ end }}">
+    {{- if $many -}}
+      {{- range $app := $many -}}
+      <article class="glance-card{{ if eq $app.key "mulyak" }} is-mulyak{{ end }}">
+        <h3>
+          {{- if $app.headToHead -}}
+          <a href="{{ $app.headToHead }}">{{ $app.name }}</a>
+          {{- else -}}
+          {{ $app.name }}
+          {{- end -}}
+          {{- if eq $app.key "mulyak" }}<span class="col-badge">Waitlist</span>{{ end -}}
+        </h3>
+        <ul class="glance-list">
+          {{- range $row := $rows -}}
+          <li>
+            <span class="row-label">{{ partial "compare-icon.html" $row.icon }}<span>{{ $row.label }}</span></span>
+            {{- partial "compare-badge-for.html" (dict "row" $row "key" $app.key) -}}
+          </li>
+          {{- end -}}
+        </ul>
+      </article>
+      {{- end -}}
+    {{- else -}}
+      {{- $pairs := slice (dict "key" "mulyak" "name" "Mulyak" "mark" true) (dict "key" "competitor" "name" $page.Params.competitor.name "mark" false) -}}
+      {{- range $pair := $pairs -}}
+      <article class="glance-card{{ if $pair.mark }} is-mulyak{{ end }}">
+        <h3>
+          {{ $pair.name }}
+          {{- if $pair.mark }}<span class="col-badge">Waitlist</span>{{ end -}}
+        </h3>
+        <ul class="glance-list">
+          {{- range $row := $rows -}}
+          <li>
+            <span class="row-label">{{ partial "compare-icon.html" $row.icon }}<span>{{ $row.label }}</span></span>
+            {{- partial "compare-badge-for.html" (dict "row" $row "key" $pair.key) -}}
+          </li>
+          {{- end -}}
+        </ul>
+      </article>
+      {{- end -}}
+    {{- end -}}
+  </div>
+</section>

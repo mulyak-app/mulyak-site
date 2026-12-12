@@ -1,24 +1,30 @@
 {{/*
-  Shortcode: the all-apps matrix on /compare/.
-  Reads the page front matter: apps (key, name, headToHead) and rows (label plus one value per app key).
-  Cards stack below 880px and sit side by side above it (the .matrix grid in styles.css).
-  A blank cell renders as "Not stated"; the template never fills in a claim.
+  All-apps matrix on /compare/.
+  Each cell is a status badge. The fact-checked sentence stays in front matter and is printed
+  underneath by compare-notes.html, so the scan stays short without dropping a claim.
+  Mulyak's card is tinted so the eye lands there first. There is no winner badge and no competitor logo.
 */}}
 {{- $page := .Page -}}
-{{- $rows := $page.Params.rows -}}
 <div class="matrix">
-  {{- range $page.Params.apps -}}
-  {{- $app := . -}}
-  <article class="matrix-card">
-    <h2>{{ if $app.headToHead }}<a href="{{ $app.headToHead }}">{{ $app.name }}</a>{{ else }}{{ $app.name }}{{ end }}</h2>
+  {{- range $app := $page.Params.apps -}}
+  <article class="matrix-card{{ if eq $app.key "mulyak" }} is-mulyak{{ end }}">
+    <h3>
+      {{- if $app.headToHead -}}
+      <a href="{{ $app.headToHead }}">{{ $app.name }}</a>
+      {{- else -}}
+      {{ $app.name }}
+      {{- end -}}
+      {{- if eq $app.key "mulyak" }}<span class="col-badge">Waitlist</span>{{ end -}}
+    </h3>
     <dl class="facts">
-      {{- range $rows -}}
+      {{- range $row := $page.Params.rows -}}
       <div>
-        <dt>{{ .label }}</dt>
-        <dd>{{ partial "stated.html" (index . $app.key) }}</dd>
+        <dt class="row-label">{{ partial "compare-icon.html" $row.icon }}<span>{{ $row.label }}</span></dt>
+        <dd>{{ partial "compare-badge-for.html" (dict "row" $row "key" $app.key) }}</dd>
       </div>
       {{- end -}}
     </dl>
   </article>
   {{- end -}}
 </div>
+{{- partial "compare-notes.html" $page -}}

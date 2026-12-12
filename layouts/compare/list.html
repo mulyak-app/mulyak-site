@@ -1,7 +1,7 @@
 {{/*
-  /compare/ matrix page. The Markdown body (short answer, matrix, sources, trademark note) is the page.
-  The matrix itself comes from the compare-matrix shortcode inside the body, which reads the front matter rows.
-  Columns are cards: side by side from 880px up, stacked below that so a 360px screen never scrolls sideways.
+  /compare/ matrix page. The glance header is the scan; the body still holds the short answer,
+  the compare-matrix shortcode (badges plus Notes) and the sources list.
+  Cards sit side by side from 880px and stack below that, same breakpoint as the header.
 */}}
 {{- define "main" -}}
 <div class="section">
@@ -9,6 +9,8 @@
     {{- partial "breadcrumbs.html" . -}}
     <h1>{{ .Title }}</h1>
     {{- partial "last-checked.html" . -}}
+    {{- partial "compare-sprite.html" . -}}
+    {{- partial "compare-glance.html" . -}}
     <div class="prose">
       {{ .Content }}
     </div>

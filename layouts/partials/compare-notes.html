@@ -1,0 +1,46 @@
+{{/*
+  Notes directly under the scan table. Prints each fact-checked cell word for word,
+  plus any row note and competitorSource, so a short badge never replaces a caveat.
+  Nothing is added that the front matter does not already say.
+*/}}
+{{- $page := . -}}
+<section class="cmp-notes" aria-labelledby="cmp-notes-title">
+  <h2 id="cmp-notes-title">Notes</h2>
+  <p class="cmp-notes-lead">The badges are a short scan. These sentences are the fact-checked wording.</p>
+  {{- range $row := $page.Params.rows -}}
+  <article class="note-block">
+    <h3 class="row-label">{{ partial "compare-icon.html" $row.icon }}<span>{{ $row.label }}</span></h3>
+    <dl>
+      {{- if $page.Params.apps -}}
+        {{- range $app := $page.Params.apps -}}
+        {{- $text := index $row $app.key -}}
+        {{- if not $text -}}
+          {{- errorf "compare-notes: empty %s cell for %q" $app.key $row.label -}}
+        {{- end -}}
+        <div>
+          <dt{{ if eq $app.key "mulyak" }} class="is-mulyak-label"{{ end }}>{{ $app.name }}</dt>
+          <dd>{{ $text }}</dd>
+        </div>
+        {{- end -}}
+      {{- else -}}
+        {{- if not $row.mulyak -}}
+          {{- errorf "compare-notes: empty mulyak cell for %q" $row.label -}}
+        {{- end -}}
+        {{- if not $row.competitor -}}
+          {{- errorf "compare-notes: empty competitor cell for %q" $row.label -}}
+        {{- end -}}
+        <div>
+          <dt class="is-mulyak-label">Mulyak</dt>
+          <dd>{{ $row.mulyak }}</dd>
+        </div>
+        <div>
+          <dt>{{ $page.Params.competitor.name }}</dt>
+          <dd>{{ $row.competitor }}</dd>
+        </div>
+      {{- end -}}
+    </dl>
+    {{- with $row.note }}<p class="row-caveat">{{ . }}</p>{{ end -}}
+    {{- with $row.competitorSource }}<p class="note-src">Source: {{ . }}</p>{{ end -}}
+  </article>
+  {{- end -}}
+</section>
