@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mulyak — join the waitlist</title>
+  <!-- Batch 1 approved title. The meta description and canonical URL below are unchanged. app.js sets the Hindi title when the visitor switches language. -->
+  <title>Mulyak — expense app for India with no bank login</title>
   <meta name="description" content="Mulyak is a private personal expense app for India. Bank SMS become entries with no bank login, you can add spends by voice in Hindi or Hinglish, and it shows what is safe to spend. Join the free waitlist.">
   <meta name="theme-color" content="#3F37C9">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
@@ -16,13 +17,113 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mulyak">
   <meta property="og:url" content="https://www.mulyak.com/">
-  <meta property="og:title" content="Mulyak — a private money app for India. Join the waitlist">
+  <!-- og:title matches the approved document title. Twitter tags repeat the OG title, description and image so shares don't fall back to a different string. -->
+  <meta property="og:title" content="Mulyak — expense app for India with no bank login">
   <meta property="og:description" content="Mulyak is a private personal expense app for India. Bank SMS become entries with no bank login, you can add spends by voice in Hindi or Hinglish, and it shows what is safe to spend. Join the free waitlist.">
   <meta property="og:image" content="https://www.mulyak.com/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mulyak — the expense app that needs no bank login">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mulyak — expense app for India with no bank login">
+  <meta name="twitter:description" content="Mulyak is a private personal expense app for India. Bank SMS become entries with no bank login, you can add spends by voice in Hindi or Hinglish, and it shows what is safe to spend. Join the free waitlist.">
+  <meta name="twitter:image" content="https://www.mulyak.com/img/og.png">
   <!-- Meta Pixel 1674580934172708 loads from app.js only after the visitor taps Agree on the consent banner (DPDP). -->
+  <!-- Batch 1 structured data for search and answer engines. FAQ questions and answers are the visible English FAQ, word for word. SoftwareApplication has no offers, price, rating, review, or downloadUrl because the app is not in the stores yet and this page is only a waitlist. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.mulyak.com/#organization",
+        "name": "Mulyak",
+        "url": "https://www.mulyak.com/",
+        "email": "support@mulyak.com",
+        "logo": "https://www.mulyak.com/img/logo.svg",
+        "description": "Mulyak is a planned private personal expense app for India. Mulyak is not a bank and does not give financial advice.",
+        "areaServed": "IN",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "Grievance Officer",
+          "name": "Nirav Dholiya",
+          "email": "support@mulyak.com"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.mulyak.com/#website",
+        "name": "Mulyak",
+        "url": "https://www.mulyak.com/",
+        "description": "Mulyak is a private personal expense app for India. Bank SMS become entries with no bank login, you can add spends by voice in Hindi or Hinglish, and it shows what is safe to spend. Join the free waitlist.",
+        "inLanguage": [
+          "en",
+          "hi"
+        ],
+        "publisher": {
+          "@id": "https://www.mulyak.com/#organization"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://www.mulyak.com/#app",
+        "name": "Mulyak",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Android, iOS",
+        "url": "https://www.mulyak.com/",
+        "description": "Mulyak is a private personal expense app for India. Bank and UPI SMS become entries on your phone with no bank login, spends can be added by voice in Hindi or Hinglish, and it shows what is safe to spend. The app is not in the stores yet. This page is a free waitlist.",
+        "isPartOf": {
+          "@id": "https://www.mulyak.com/#website"
+        },
+        "publisher": {
+          "@id": "https://www.mulyak.com/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.mulyak.com/#faq",
+        "url": "https://www.mulyak.com/#faq",
+        "isPartOf": {
+          "@id": "https://www.mulyak.com/#website"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Mulyak available to download today?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not yet. This is a waitlist so we can learn which features matter before the app is in the stores."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will you message me on WhatsApp?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if you tick the WhatsApp box. You’ll get one short survey, and later a note when the app is ready. Reply STOP to opt out. You can join the waitlist without ticking the box."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Mulyak’s team see my money?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Entries are designed to stay on your phone and to sync end-to-end encrypted. We never ask for a UPI PIN or an OTP. We also do not ask for your bank login to start."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you upload my SMS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Bank and UPI SMS are read on your phone, with your permission on Android. Only amount, payee and date are kept, on the phone. iPhone uses Shortcuts instead."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="has-banner">
   <a class="skip" href="#form">Skip to waitlist form</a>
@@ -218,6 +319,8 @@
       <div>
         <a class="brand" href="#top"><img src="img/logo.svg" width="28" height="28" alt=""> Mulyak</a>
         <p data-i18n="foot_line">© 2026 Mulyak (legal entity name to be confirmed) · Data planned to be stored in India · All numbers and screens on this page are examples.</p>
+        <!-- U7 disclaimer. The legal-entity placeholder above stays until incorporation (U8). Hindi for this line is foot_disclaimer in app.js. -->
+        <p data-i18n="foot_disclaimer">Mulyak is not a bank and does not give financial advice.</p>
         <p data-i18n="foot_grievance">Grievance Officer: Nirav Dholiya · support@mulyak.com</p>
       </div>
       <nav>

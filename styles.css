@@ -17,7 +17,9 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-html,body{margin:0;padding:0;background:var(--ink-25);color:var(--ink-900);font-family:"Mukta",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0;background:var(--ink-25);color:var(--ink-900);font-family:"Mukta",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%;overflow-wrap:break-word}
+/* U3: privacy notice column. Replaces the inline max-width that used to sit on privacy.html. */
+.wrap-narrow{max-width:720px}
 img,svg{display:block;max-width:100%}
 a{color:var(--indigo-600)}
 a:hover{color:var(--indigo-700)}
@@ -40,7 +42,11 @@ button,input,select,textarea,label{font:inherit}
 .btn:focus-visible,.lang button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[type=checkbox]:focus-visible,[type=radio]:focus-visible{outline:3px solid var(--mari-500);outline-offset:2px}
 .btn-ghost{background:transparent;color:var(--ink-900);border:1px solid var(--ink-100)}
 .btn-ghost:hover{background:var(--ink-50);color:var(--ink-900)}
-.nav .btn{display:none}
+/* U1: the waitlist CTA used to be display:none below 880px, so phones had no header action.
+   Keep it visible, 48px tall, and on one line (nowrap) with the EN/हिन्दी toggle.
+   Do not clip the row with overflow:hidden — the compact rules below have to make it fit. */
+.nav .btn{display:inline-flex;white-space:nowrap;flex:0 0 auto}
+.lang{flex:0 0 auto}
 
 /* Hero */
 .hero{background:var(--indigo-50);padding:48px 0 56px}
@@ -129,16 +135,32 @@ footer{border-top:1px solid var(--ink-100);background:#fff;padding:32px 0 48px;c
 .foot nav{display:flex;flex-wrap:wrap;gap:12px 20px}
 .foot a{color:var(--ink-600)}
 
-/* Banner */
-.banner{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--ink-100);box-shadow:0 -8px 24px rgba(22,21,43,.08);padding:16px 0 20px}
+/* Banner
+   U2: padding-bottom used to be a fixed 140px, which was shorter than the banner
+   once the copy wrapped (especially in Hindi). app.js measures the banner and
+   sets --banner-height. 16px is a small buffer so the footer can sit fully above it.
+   scroll-padding keeps focused controls from hiding under the fixed bar.
+   The safe-area inset is inside the banner, so the measured height already includes it. */
+.banner{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--ink-100);box-shadow:0 -8px 24px rgba(22,21,43,.08);padding:16px 0 calc(20px + env(safe-area-inset-bottom, 0px))}
 .banner-inner{display:grid;gap:12px}
 .banner p{margin:0;font-size:14px;color:var(--ink-600)}
 .banner-actions{display:flex;flex-wrap:wrap;gap:8px}
-body.has-banner{padding-bottom:140px}
+body.has-banner{padding-bottom:calc(var(--banner-height, 180px) + 16px)}
+html:has(body.has-banner){scroll-padding-bottom:calc(var(--banner-height, 180px) + 16px)}
 .banner[hidden]{display:none}
 
+/* U1 compact header below 880px: brand, language toggle and Hindi CTA label
+   "वेटलिस्ट में जुड़ें" stay on one 48px-tall line at 360px without page overflow. */
+@media(max-width:879px){
+  .nav .wrap{width:min(var(--max),calc(100% - 16px))}
+  .nav-inner{gap:6px;height:64px;flex-wrap:nowrap}
+  .brand{gap:6px;font-size:15px}
+  .brand img{width:28px;height:28px}
+  .lang button{padding:6px 8px}
+  .nav .btn{padding:0 10px;font-size:13px;min-height:48px}
+}
+
 @media(min-width:880px){
-  .nav .btn{display:inline-flex}
   .hero{padding:72px 0 80px}
   .hero-grid{grid-template-columns:1fr 320px;gap:64px}
   .feats{grid-template-columns:1fr 1fr}
