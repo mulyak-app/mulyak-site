@@ -1,7 +1,50 @@
-# mulyak-site — www.mulyak.com waitlist (GitHub Pages)
+# mulyak-site — www.mulyak.com
 
-Static site: `index.html`, `privacy.html`, `app.js`, `styles.css`, `fonts/`, `img/`, `CNAME` (www.mulyak.com), `.nojekyll`.
+Hugo site for the Mulyak waitlist, published on Cloudflare Pages. English (`en-IN`) is served at `/`. Hindi (`hi-IN`) is a real page at `/hi/`.
 
-- Meta Pixel 1674580934172708 loads only after the visitor taps **Agree** on the consent banner (DPDP). `Lead` fires only after a successful submit, and only for visitors who agreed.
-- Leads are POSTed (text/plain JSON) to a Google Apps Script web app that appends rows to a private Google Sheet. Paste its `/exec` URL into `app.js` → `var ENDPOINT = "APPS_SCRIPT_URL";`. Script: `../mulyak-leads-apps-script/Code.gs`.
-- Canonical / OG tags point at https://www.mulyak.com.
+## Cloudflare Pages
+
+| Setting | Value |
+| --- | --- |
+| `HUGO_VERSION` | `0.172.1` |
+| Build command | `hugo --minify` |
+| Output directory | `public` |
+
+`HUGO_VERSION` is the Hugo Extended release this repo was built and checked with (`hugo_extended_0.172.1_linux-amd64`). Set that environment variable on the Pages project so the build uses this release.
+
+## What Hugo generates
+
+- `/` and `/hi/` — waitlist. Hindi text is in the HTML, not injected by JavaScript.
+- `/privacy.html` — the bilingual notice, at that exact URL.
+- `/blog/` and `/hi/blog/` — article templates. Empty sections are `noindex` and omitted from the sitemap until a non-draft article exists.
+- `/compare/` and `/compare/mulyak-vs-<app>/` — comparison templates. Same noindex rule while every comparison is a draft.
+- `/sitemap.xml` — only indexable URLs. Drafts, the 404, and empty blog/compare sections are left out.
+- `/404.html` — branded not-found page, `noindex`, root-absolute asset paths.
+
+`static/robots.txt` and `static/llms.txt` are copied through unchanged.
+
+## Content for later
+
+- Blog posts: `content/en/blog/` and `content/hi/blog/`. Pair translations with the same `translationKey`. Set `draft: false` to publish. The article opens with the answer, then short sections, and sets `last_checked`.
+- Comparisons: `content/en/compare/mulyak-vs-pouchly.md`, `mulyak-vs-myhishob.md`, and `mulyak-vs-ruply.md` are draft stubs. The front matter is the schema to fill in. Leave a field blank to render “Not stated”. Do not add ratings, store badges, or a price that is not publicly listed.
+
+`img/apple-touch-icon.png` is not linked. Design has not supplied the file, and this repo does not generate a stand-in.
+
+## Waitlist behavior
+
+- Meta Pixel `1674580934172708` loads only after **Agree** on the consent banner. `Lead` fires only after a successful submit, and only for visitors who agreed.
+- Leads are POSTed (`text/plain` JSON) to the Google Apps Script web app in `static/app.js` (`ENDPOINT`). The recorded language is `lang`: `en` on `/`, `hi` on `/hi/`.
+- `/?lang=hi` redirects to `/hi/` and keeps UTM parameters. The redirect is `static/lang-redirect.js` (the Content-Security-Policy does not allow inline scripts).
+- The consent banner writes its height to `--banner-height` so the footer can scroll clear of it.
+
+Local check:
+
+```sh
+hugo --minify
+```
+
+Draft blog and comparison pages stay out of `public/` unless you pass `-D`. Preview those into another directory, not the committed output:
+
+```sh
+hugo -D --minify -d /tmp/mulyak-draft
+```

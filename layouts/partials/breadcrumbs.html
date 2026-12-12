@@ -1,0 +1,11 @@
+{{/* Visible breadcrumb trail. The current page stays a link with aria-current, per the nav pattern. */}}
+{{- $items := partial "crumb-data.html" . -}}
+{{- if gt (len $items) 1 -}}
+<nav class="crumbs" aria-label="Breadcrumbs">
+  <ol>
+    {{- range $i, $c := $items -}}
+    <li><a href="{{ $c.path }}"{{ if eq (add $i 1) (len $items) }} aria-current="page"{{ end }}>{{ $c.name }}</a></li>
+    {{- end -}}
+  </ol>
+</nav>
+{{- end -}}

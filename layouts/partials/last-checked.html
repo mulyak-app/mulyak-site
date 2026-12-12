@@ -1,0 +1,7 @@
+{{/* Visible "Last checked" line. Empty front matter says "Not stated" rather than a guessed date. */}}
+{{- with .Params.last_checked -}}
+  {{- $t := time.AsTime . -}}
+<p class="checked">Last checked <time datetime="{{ $t.Format "2006-01-02" }}">{{ $t.Format "2 January 2006" }}</time></p>
+{{- else -}}
+<p class="checked">Last checked Not stated</p>
+{{- end -}}

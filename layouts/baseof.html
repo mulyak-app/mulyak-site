@@ -1,0 +1,21 @@
+{{/*
+  Page shell. The consent banner and app.js load only on the waitlist homes,
+  which are the pages that actually contain the form and the Pixel.
+*/}}
+<!DOCTYPE html>
+<html lang="{{ .Lang }}">
+<head>
+  {{- partial "head.html" . -}}
+</head>
+<body{{ if .IsHome }} class="has-banner"{{ end }}>
+  {{- partial "header.html" . -}}
+  <main {{ if .IsHome }}id="top"{{ else }}id="content"{{ end }}>
+    {{- block "main" . }}{{- end -}}
+  </main>
+  {{- partial "footer.html" . -}}
+  {{- if .IsHome -}}
+    {{- partial "consent-banner.html" . -}}
+    <script src="/app.js" defer></script>
+  {{- end -}}
+</body>
+</html>

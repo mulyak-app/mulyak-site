@@ -1,0 +1,34 @@
+{{/*
+  Breadcrumb items for blog and compare pages.
+  Names stay "Home", "Blog", and "Compare" — those are the labels in the Batch 2 spec.
+  Returns nothing on the waitlist, the privacy notice, and the 404.
+*/}}
+{{- $items := slice -}}
+{{- if eq .Section "blog" -}}
+  {{- $homePath := "/" -}}
+  {{- $homeAbs := "https://www.mulyak.com/" -}}
+  {{- $blogPath := "/blog/" -}}
+  {{- $blogAbs := "https://www.mulyak.com/blog/" -}}
+  {{- if eq .Lang "hi" -}}
+    {{- $homePath = "/hi/" -}}
+    {{- $homeAbs = "https://www.mulyak.com/hi/" -}}
+    {{- $blogPath = "/hi/blog/" -}}
+    {{- $blogAbs = "https://www.mulyak.com/hi/blog/" -}}
+  {{- end -}}
+  {{- $items = $items | append (dict "name" "Home" "path" $homePath "abs" $homeAbs) -}}
+  {{- if eq .Kind "section" -}}
+    {{- $items = $items | append (dict "name" "Blog" "path" .RelPermalink "abs" .Permalink) -}}
+  {{- else -}}
+    {{- $items = $items | append (dict "name" "Blog" "path" $blogPath "abs" $blogAbs) -}}
+    {{- $items = $items | append (dict "name" .Title "path" .RelPermalink "abs" .Permalink) -}}
+  {{- end -}}
+{{- else if eq .Section "compare" -}}
+  {{- $items = $items | append (dict "name" "Home" "path" "/" "abs" "https://www.mulyak.com/") -}}
+  {{- if eq .Kind "section" -}}
+    {{- $items = $items | append (dict "name" "Compare" "path" .RelPermalink "abs" .Permalink) -}}
+  {{- else -}}
+    {{- $items = $items | append (dict "name" "Compare" "path" "/compare/" "abs" "https://www.mulyak.com/compare/") -}}
+    {{- $items = $items | append (dict "name" .Title "path" .RelPermalink "abs" .Permalink) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $items -}}

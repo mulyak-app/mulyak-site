@@ -1,36 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mulyak — privacy notice for the waitlist</title>
-  <meta name="description" content="How Mulyak uses waitlist data, the Meta Pixel and WhatsApp messages.">
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="canonical" href="https://www.mulyak.com/privacy.html">
-  <!-- Batch 1: same Content-Security-Policy as the home page, plus the Open Graph and Twitter Card tags that were missing here. Title, description and canonical are unchanged. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.facebook.com https://connect.facebook.net; img-src 'self' data: https://www.facebook.com; style-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Mulyak">
-  <meta property="og:url" content="https://www.mulyak.com/privacy.html">
-  <meta property="og:title" content="Mulyak waitlist privacy notice">
-  <meta property="og:description" content="How Mulyak uses waitlist data, the Meta Pixel and WhatsApp messages.">
-  <meta property="og:image" content="https://www.mulyak.com/img/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mulyak waitlist privacy notice">
-  <meta name="twitter:description" content="How Mulyak uses waitlist data, the Meta Pixel and WhatsApp messages.">
-  <meta name="twitter:image" content="https://www.mulyak.com/img/og.png">
-</head>
-<body>
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="index.html"><img src="img/logo.svg" width="32" height="32" alt=""> Mulyak</a>
-    </div>
-  </header>
-  <main class="section">
+{{/*
+  Privacy notice. One bilingual page at /privacy.html (front matter url), not /privacy/.
+  Body copy is the Batch 1 notice. The shared footer supplies the disclaimer.
+*/}}
+{{- define "main" -}}
+<div class="section">
     <!-- U3: .wrap-narrow replaces the old inline max-width so this page has no inline styles. -->
     <div class="wrap wrap-narrow">
       <p class="eyebrow">Privacy notice · v1 · 30 November 2026</p>
@@ -63,24 +36,7 @@
       <!-- U5: the form no longer asks personal-or-shop, so that phrase is removed from this Hindi paragraph only. The rest of the notice is unchanged. -->
       <p>मुल्यक की वेटलिस्ट पर हम आपका नाम, WhatsApp नंबर, चुनी हुई सुविधाएँ, और एक रिसर्च सवाल (आप महीने में कितना देने को तैयार होंगे) रखते हैं। Meta Pixel तभी चलता है जब आप बैनर पर सहमत होते हैं। WhatsApp संदेश तभी जाते हैं जब आप वह बॉक्स चुनते हैं। STOP लिखकर या support@mulyak.com पर लिखकर सहमति वापस ले सकते हैं। शिकायत अधिकारी: निरव धोलिया, support@mulyak.com। कंपनी का कानूनी नाम और पता बाद में जोड़ा जाएगा।</p>
 
-      <p><a href="index.html">Back to the waitlist</a></p>
+      <p><a href="/">Back to the waitlist</a></p>
     </div>
-  </main>
-  <!-- U3/U7: same footer as the home page. The legal-entity placeholder stays until incorporation. This page has no language toggle, so the disclaimer stays in English here; Hindi is wired on the home page via app.js. -->
-  <footer>
-    <div class="wrap foot">
-      <div>
-        <a class="brand" href="index.html"><img src="img/logo.svg" width="28" height="28" alt=""> Mulyak</a>
-        <p>© 2026 Mulyak (legal entity name to be confirmed) · Data planned to be stored in India · All numbers and screens on this page are examples.</p>
-        <p>Mulyak is not a bank and does not give financial advice.</p>
-        <p>Grievance Officer: Nirav Dholiya · support@mulyak.com</p>
-      </div>
-      <nav>
-        <a href="privacy.html">Privacy notice</a>
-        <a href="mailto:support@mulyak.com">support@mulyak.com</a>
-        <a href="mailto:hello@mulyak.com">hello@mulyak.com</a>
-      </nav>
-    </div>
-  </footer>
-</body>
-</html>
+  </div>
+{{- end -}}

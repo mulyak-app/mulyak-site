@@ -1,0 +1,15 @@
+{{/*
+  Cookie / Meta Pixel consent. Shown until app.js records a choice.
+  app.js writes the real height to --banner-height; the CSS fallback covers the first paint.
+  The Pixel id 1674580934172708 is loaded only after Agree, from app.js, not from this markup.
+*/}}
+<div class="banner" id="consent-banner" role="dialog" aria-labelledby="consent-title">
+  <div class="wrap banner-inner">
+    <p id="consent-title">{{ i18n "consent_t" }}</p>
+    <div class="banner-actions">
+      <button class="btn" type="button" id="consent-accept">{{ i18n "consent_yes" }}</button>
+      <button class="btn btn-ghost" type="button" id="consent-reject">{{ i18n "consent_no" }}</button>
+      <a href="/privacy.html">{{ i18n "link_privacy" }}</a>
+    </div>
+  </div>
+</div>

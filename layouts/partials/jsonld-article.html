@@ -1,0 +1,28 @@
+{{/* Article graph: BlogPosting plus the same breadcrumb trail the page shows. */}}
+{{- $crumbs := partial "crumb-data.html" . -}}
+{{- $elements := slice -}}
+{{- range $i, $c := $crumbs -}}
+  {{- $elements = $elements | append (dict
+    "@type" "ListItem"
+    "position" (add $i 1)
+    "name" $c.name
+    "item" $c.abs
+  ) -}}
+{{- end -}}
+{{- $posting := dict
+  "@type" "BlogPosting"
+  "headline" .Title
+  "datePublished" (.Date.UTC.Format "2006-01-02")
+  "dateModified" (.Lastmod.UTC.Format "2006-01-02")
+  "inLanguage" .Language.Locale
+  "author" (dict "@type" "Organization" "name" "Mulyak")
+  "publisher" (dict "@type" "Organization" "name" "Mulyak")
+  "url" .Permalink
+-}}
+{{- with .Description -}}
+  {{- $posting = merge $posting (dict "description" .) -}}
+{{- end -}}
+{{- $crumbsLD := dict "@type" "BreadcrumbList" "itemListElement" $elements -}}
+<script type="application/ld+json">
+{{- dict "@context" "https://schema.org" "@graph" (slice $posting $crumbsLD) | jsonify (dict "indent" "  ") | safeJS -}}
+</script>

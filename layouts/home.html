@@ -1,0 +1,119 @@
+{{/*
+  Waitlist home for both languages. Hindi is rendered here at build time from i18n/hi.yaml,
+  so the text is in the HTML when JavaScript is off. The strings are the Batch 1 copy.
+*/}}
+{{- define "main" -}}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">{{ i18n "eyebrow" }}</p>
+      <h1>{{ i18n "hero_title" }}</h1>
+      <p class="lede">{{ i18n "hero_body" }}</p>
+      <a class="btn" href="#form">{{ i18n "hero_cta" }}</a>
+      <p class="hero-note">{{ i18n "hero_note" }}</p>
+    </div>
+    <div class="phone-wrap" aria-hidden="true">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="sb"><span>9:41</span><span>4G  82%</span></div>
+          <div class="ph-head">
+            <img class="coin" src="/img/logo.svg" alt="">
+            <b>Mulyak</b>
+            <span class="pill">{{ i18n "pill_offline" }}</span>
+          </div>
+          <div class="ph-card brand">
+            <p class="kicker">{{ i18n "mock_safe" }}</p>
+            <p class="amt">₹1,240</p>
+            <p class="muted">{{ i18n "mock_safe_sub" }}</p>
+          </div>
+          <div class="ph-card">
+            <p class="kicker">{{ i18n "mock_sms" }}</p>
+            <div class="row">
+              <span>{{ i18n "mock_shop" }}</span>
+              <span class="exp">₹250</span>
+            </div>
+            <p class="muted">{{ i18n "mock_sms_sub" }}</p>
+            <button class="confirm" type="button" tabindex="-1">{{ i18n "mock_confirm" }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <h2>{{ i18n "feat_title" }}</h2>
+    <p class="sub">{{ i18n "feat_sub" }}</p>
+    <div class="feats">
+      <article class="feat" id="feat-sms">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6"/><path d="M3 8h18"/><path d="M16 19l2 2 4-4"/></svg>
+        </div>
+        <h3>{{ i18n "feat_sms_t" }}</h3>
+        <p>{{ i18n "feat_sms_b" }}</p>
+      </article>
+      <article class="feat" id="feat-privacy">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </div>
+        <h3>{{ i18n "feat_priv_t" }}</h3>
+        <p>{{ i18n "feat_priv_b" }}</p>
+      </article>
+      <article class="feat" id="feat-voice">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+        </div>
+        <h3>{{ i18n "feat_voice_t" }}</h3>
+        <p>{{ i18n "feat_voice_b" }}</p>
+      </article>
+      <article class="feat" id="feat-safe">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/><path d="M3 21h18"/></svg>
+        </div>
+        <h3>{{ i18n "feat_safe_t" }}</h3>
+        <p>{{ i18n "feat_safe_b" }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <h2>{{ i18n "strip_title" }}</h2>
+    <p>{{ i18n "strip_body" }}</p>
+    <div class="pills">
+      <span>{{ i18n "pill_1" }}</span>
+      <span>{{ i18n "pill_2" }}</span>
+      <span>{{ i18n "pill_3" }}</span>
+      <span>{{ i18n "pill_4" }}</span>
+    </div>
+  </div>
+</section>
+
+{{- partial "waitlist-form.html" . -}}
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <h2>{{ i18n "faq_title" }}</h2>
+    <div class="faq">
+      <details>
+        <summary>{{ i18n "faq_q1" }}</summary>
+        <p>{{ i18n "faq_a1" }}</p>
+      </details>
+      <details>
+        <summary>{{ i18n "faq_q2" }}</summary>
+        <p>{{ i18n "faq_a2" }}</p>
+      </details>
+      <details>
+        <summary>{{ i18n "faq_q3" }}</summary>
+        <p>{{ i18n "faq_a3" }}</p>
+      </details>
+      <details>
+        <summary>{{ i18n "faq_q4" }}</summary>
+        <p>{{ i18n "faq_a4" }}</p>
+      </details>
+    </div>
+  </div>
+</section>
+{{- end -}}
