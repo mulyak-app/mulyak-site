@@ -235,3 +235,17 @@ html:has(body.has-banner){scroll-padding-bottom:calc(var(--banner-height, 180px)
   .matrix{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}
   .who{grid-template-columns:1fr 1fr}
 }
+
+/* Batch 2 PR 2 content. Same :root tokens only; nothing above is changed. */
+.byline{color:var(--ink-600);font-size:14px;font-weight:600;margin:0 0 4px}
+.prose h3{font-size:18px;line-height:1.3;margin:20px 0 6px}
+.prose a{overflow-wrap:anywhere}
+/* Markdown tables in articles: the wrapper (layouts/_markup/render-table.html) scrolls inside the column, never the page. */
+.table-scroll{max-width:100%;overflow-x:auto;margin:0 0 16px;border:1px solid var(--ink-100);border-radius:var(--radius-md)}
+.table-scroll:focus-visible{outline:3px solid var(--mari-500);outline-offset:2px}
+.table-scroll table{border-collapse:collapse;min-width:480px;width:100%}
+.table-scroll th,.table-scroll td{border-bottom:1px solid var(--ink-100);padding:10px 12px;text-align:left;vertical-align:top;color:var(--ink-600)}
+.table-scroll th{color:var(--ink-900);font-size:14px}
+/* Sources list sits under the article body; the headline spacing matches .prose h2. */
+.prose + h2{margin:28px 0 8px}
+.prose .vs-wrap{margin:0 0 16px}

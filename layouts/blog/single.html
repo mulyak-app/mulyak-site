@@ -1,16 +1,24 @@
 {{/*
-  One article. The Markdown body should open with the answer, then short h2 sections.
-  One waitlist link carries the article slug so the sheet can see which post sent the lead.
+  One article. The Markdown body opens with the answer, then short h2 sections; its "Short answers" h3 list is the visible FAQ.
+  That FAQ text is also front matter "faq", which feeds the FAQPage JSON-LD (partials/jsonld-article.html).
+  The byline and Sources list come from front matter. One waitlist link carries the article slug so the sheet can see which post sent the lead.
 */}}
 {{- define "main" -}}
 <article class="section">
   <div class="wrap wrap-narrow">
     {{- partial "breadcrumbs.html" . -}}
     <h1>{{ .Title }}</h1>
+    {{- with .Params.author }}
+    <p class="byline">{{ i18n "byline" . }}</p>
+    {{- end }}
     {{- partial "last-checked.html" . -}}
     <div class="prose">
       {{ .Content }}
     </div>
+    {{- with .Params.sources }}
+    <h2>{{ i18n "sources_h" }}</h2>
+    {{ partial "sources-list.html" $ }}
+    {{- end }}
     <p class="cta-row"><a class="btn" href="{{ partial "waitlist-href.html" (dict "page" . "source" "blog" "medium" "article") }}">{{ i18n "hero_cta" }}</a></p>
   </div>
 </article>

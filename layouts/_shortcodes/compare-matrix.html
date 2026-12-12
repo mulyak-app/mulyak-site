@@ -1,0 +1,24 @@
+{{/*
+  Shortcode: the all-apps matrix on /compare/.
+  Reads the page front matter: apps (key, name, headToHead) and rows (label plus one value per app key).
+  Cards stack below 880px and sit side by side above it (the .matrix grid in styles.css).
+  A blank cell renders as "Not stated"; the template never fills in a claim.
+*/}}
+{{- $page := .Page -}}
+{{- $rows := $page.Params.rows -}}
+<div class="matrix">
+  {{- range $page.Params.apps -}}
+  {{- $app := . -}}
+  <article class="matrix-card">
+    <h2>{{ if $app.headToHead }}<a href="{{ $app.headToHead }}">{{ $app.name }}</a>{{ else }}{{ $app.name }}{{ end }}</h2>
+    <dl class="facts">
+      {{- range $rows -}}
+      <div>
+        <dt>{{ .label }}</dt>
+        <dd>{{ partial "stated.html" (index . $app.key) }}</dd>
+      </div>
+      {{- end -}}
+    </dl>
+  </article>
+  {{- end -}}
+</div>

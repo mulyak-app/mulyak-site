@@ -1,6 +1,9 @@
 {{/*
-  Head-to-head page for one competitor. Blank cells render as "Not stated".
-  FAQPage JSON-LD is emitted only when this same list has a question and an answer.
+  Head-to-head page for one competitor. Marketing's fact-checked Markdown body is the page:
+  short answer, the side-by-side table (vs-table shortcode, fed by front matter rows),
+  who should pick which, questions and sources.
+  Visible questions are the "###" headings in the body; the same text sits in front matter "faq"
+  and feeds the FAQPage JSON-LD (partials/jsonld-compare.html), so markup and page always match.
 */}}
 {{- define "main" -}}
 <div class="section">
@@ -9,91 +12,10 @@
     <h1>{{ .Title }}</h1>
     {{- partial "last-checked.html" . -}}
     <p class="note">The app is not in the stores yet.</p>
-    {{- $name := .Params.competitor.name -}}
-    {{- $rows := hugo.Data.compare_rows.rows -}}
-    <div class="vs-wrap">
-      <table class="vs">
-        <thead>
-          <tr>
-            <th scope="col">Feature</th>
-            <th scope="col">Mulyak</th>
-            <th scope="col">{{ $name }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {{- range $rows -}}
-          <tr>
-            <th scope="row">{{ .label }}</th>
-            <td><span class="vs-k">Mulyak</span><span class="vs-v">{{ partial "stated.html" (index $.Params.mulyak .id) }}</span></td>
-            <td><span class="vs-k">{{ $name }}</span><span class="vs-v">{{ partial "stated.html" (index $.Params.competitor .id) }}</span></td>
-          </tr>
-          {{- end -}}
-          <tr>
-            <th scope="row">Source</th>
-            <td><span class="vs-k">Mulyak</span><span class="vs-v">{{ partial "source-link.html" (index $.Params.mulyak "source_url") }}</span></td>
-            <td><span class="vs-k">{{ $name }}</span><span class="vs-v">{{ partial "source-link.html" (index $.Params.competitor "source_url") }}</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Last checked</th>
-            <td><span class="vs-k">Mulyak</span><span class="vs-v">{{ partial "stated.html" (index $.Params.mulyak "last_checked") }}</span></td>
-            <td><span class="vs-k">{{ $name }}</span><span class="vs-v">{{ partial "stated.html" (index $.Params.competitor "last_checked") }}</span></td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="prose">
+      {{ .Content }}
     </div>
-
-    <h2>Who should pick which</h2>
-    <div class="who">
-      <article class="matrix-card">
-        <h3>Mulyak</h3>
-        <p>{{ partial "stated.html" .Params.who_mulyak }}</p>
-      </article>
-      <article class="matrix-card">
-        <h3>{{ $name }}</h3>
-        <p>{{ partial "stated.html" .Params.who_competitor }}</p>
-      </article>
-    </div>
-
-    {{- $visible := slice -}}
-    {{- range .Params.faqs -}}
-      {{- if and .question .answer -}}
-        {{- $visible = $visible | append . -}}
-      {{- end -}}
-    {{- end -}}
-    {{- if gt (len $visible) 0 -}}
-    <h2>Questions</h2>
-    <div class="faq">
-      {{- range $visible -}}
-      <details>
-        <summary>{{ .question }}</summary>
-        <p>{{ .answer }}</p>
-      </details>
-      {{- end -}}
-    </div>
-    {{- end -}}
-
-    <h2>Sources</h2>
-    {{- if .Params.sources -}}
-    <ul class="sources">
-      {{- range .Params.sources -}}
-      <li>
-        {{- if or (hasPrefix (printf "%v" .url) "https://") (hasPrefix (printf "%v" .url) "http://") -}}
-        <a href="{{ .url }}">{{ with .title }}{{ . }}{{ else }}{{ .url }}{{ end }}</a>
-        {{- else -}}
-        {{ with .title }}{{ . }}{{ else }}Not stated{{ end }}
-        {{- end -}}
-        {{- with .last_checked }} <span class="checked">Last checked {{ . }}</span>{{ end -}}
-      </li>
-      {{- end -}}
-    </ul>
-    {{- else -}}
-    <p>Not stated</p>
-    {{- end -}}
-
     <p class="cta-row"><a class="btn" href="{{ partial "waitlist-href.html" (dict "page" . "source" "compare" "medium" "page") }}">{{ i18n "hero_cta" }}</a></p>
-    {{- with .Content -}}
-    <div class="prose">{{ . }}</div>
-    {{- end -}}
   </div>
 </div>
 {{- end -}}

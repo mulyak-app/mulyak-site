@@ -1,0 +1,30 @@
+{{/*
+  Shortcode: the two-column Mulyak vs competitor table on /compare/mulyak-vs-<app>/.
+  Cells come from the page front matter rows (label, mulyak, competitor), so the wording lives in one place.
+  The "Source + last checked" row is skipped here: the Sources list and the Last checked line cover it.
+  Markup and classes are the existing .vs table, which becomes stacked cards below 880px (no sideways scroll).
+*/}}
+{{- $page := .Page -}}
+{{- $name := $page.Params.competitor.name -}}
+<div class="vs-wrap">
+  <table class="vs">
+    <thead>
+      <tr>
+        <th scope="col">Feature</th>
+        <th scope="col">Mulyak</th>
+        <th scope="col">{{ $name }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $page.Params.rows -}}
+      {{- if ne .label "Source + last checked" -}}
+      <tr>
+        <th scope="row">{{ .label }}</th>
+        <td><span class="vs-k">Mulyak</span><span class="vs-v">{{ partial "stated.html" .mulyak }}</span></td>
+        <td><span class="vs-k">{{ $name }}</span><span class="vs-v">{{ partial "stated.html" .competitor }}</span></td>
+      </tr>
+      {{- end -}}
+      {{- end -}}
+    </tbody>
+  </table>
+</div>

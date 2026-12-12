@@ -23,12 +23,12 @@ Hugo site for the Mulyak waitlist, published on Cloudflare Pages. English (`en-I
 
 `static/robots.txt` and `static/llms.txt` are copied through unchanged.
 
-## Content for later
+## Blog and comparison content
 
-- Blog posts: `content/en/blog/` and `content/hi/blog/`. Pair translations with the same `translationKey`. Set `draft: false` to publish. The article opens with the answer, then short sections, and sets `last_checked`.
-- Comparisons: `content/en/compare/mulyak-vs-pouchly.md`, `mulyak-vs-myhishob.md`, and `mulyak-vs-ruply.md` are draft stubs. The front matter is the schema to fill in. Leave a field blank to render “Not stated”. Do not add ratings, store badges, or a price that is not publicly listed.
-
-`img/apple-touch-icon.png` is not linked. Design has not supplied the file, and this repo does not generate a stand-in.
+- Blog posts: `content/en/blog/<slug>.md` and `content/hi/blog/<slug>.md`. Pair translations with the same `translationKey`. The body opens with the answer, then short sections, then a "Short answers" list of `###` questions. The same questions and answers are the front matter `faq` list (`q`, `a`), which feeds the FAQPage JSON-LD. Byline (`author`) and `sources` are rendered from front matter.
+- Comparisons: `content/en/compare/_index.md` (all-apps matrix) and `mulyak-vs-<app>.md`. Table cells live in front matter `rows`; the body places them with the `compare-matrix` and `vs-table` shortcodes. Do not add ratings, store badges, or a price that is not publicly listed.
+- `draft: false` publishes a page. `robots: "noindex"` keeps `/compare/` out of the index and the sitemap.
+- Breadcrumb labels (Home, Blog, Compare) come from `partials/crumb-data.html`; the `breadcrumbs` front matter in Marketing's drafts is not used.
 
 ## Waitlist behavior
 
