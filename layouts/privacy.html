@@ -1,41 +1,26 @@
 {{/*
-  Privacy notice. One bilingual page at /privacy.html (front matter url), not /privacy/.
-  Body copy is the Batch 1 notice. The shared footer supplies the disclaimer.
+  Shared legal document layout for the pre-incorporation beta pages:
+  content/en/privacy.md (full Privacy Policy, /privacy.html) and content/en/terms.md (Terms of Use, /terms.html).
+  Both keep a file URL in front matter (url: "/privacy.html", url: "/terms.html") rather than a
+  directory URL, so Cloudflare Pages serves /privacy and /terms directly (200) instead of a redirect.
+  The body is Markdown (goldmark unsafe=false), so tables go through _markup/render-table.html.
+  The shared footer supplies the grievance line. No inline styles (the CSP forbids them).
 */}}
 {{- define "main" -}}
 <div class="section">
-    <!-- U3: .wrap-narrow replaces the old inline max-width so this page has no inline styles. -->
+    <!-- .wrap-narrow keeps the legal column at 720px with no inline styles. -->
     <div class="wrap wrap-narrow">
-      <p class="eyebrow">Privacy notice · v1 · 30 November 2026</p>
-      <h1>Waitlist, ads measurement and WhatsApp</h1>
-      <p class="lede">This notice is for the Mulyak demand-test waitlist at mulyak.com. It is written in plain language under the Digital Personal Data Protection Act, 2023. A Hindi version follows the English. The legal entity and registered address are still being confirmed (they will be added when the company is incorporated).</p>
-
-      <h2>Who we are</h2>
-      <p>Mulyak is a planned private personal expense app for India. For questions, withdrawal of consent, or a complaint, write to Nirav Dholiya, Grievance Officer, at support@mulyak.com. You may also complain to the Data Protection Board of India when that route is available.</p>
-
-      <h2>What we collect, and why</h2>
-      <ul>
-        <li><strong>Waitlist:</strong> your name, WhatsApp number, which features you tick, and your answer to a research question on willingness to pay (free / ₹49 / ₹99 a month). That last question is research, not an offer or a price.</li>
-        <li><strong>Technical:</strong> the page URL, language, advertising UTM tags, and a time stamp, so we know which ad brought you here.</li>
-        <li><strong>Consent log:</strong> whether you agreed to ads measurement, whether you opted in to WhatsApp, the notice version, and the time.</li>
-        <li><strong>Meta Pixel, only if you agree:</strong> a browser identifier, the page you viewed, and a “Lead” event when the form succeeds. We do not send your name, phone number, amounts, SMS text, or bank details to Meta.</li>
-        <li><strong>Where the form data is kept:</strong> in a private Google Sheet in Mulyak’s Google account (Google acts as our processor). The website itself is hosted on GitHub Pages and does not store your answers.</li>
-      </ul>
-      <p>We do not ask for a password, UPI PIN, OTP, bank login, card number or government ID on this page. Joining the waitlist does not require you to agree to the Pixel.</p>
-
-      <h2>WhatsApp</h2>
-      <p>If you tick the WhatsApp box, Mulyak may send you one short survey and, later, a message when the app is ready. You can reply STOP at any time, or write to support@mulyak.com. If you leave the box unticked, we will not message you on WhatsApp.</p>
-
-      <h2>How long we keep it</h2>
-      <p>Waitlist data is kept until six months after public launch, then deleted for anyone who has not installed the app, unless a law requires us to keep a consent record longer. You can ask for deletion earlier.</p>
-
-      <h2>Your choices</h2>
-      <p>You can withdraw ads-measurement consent by clearing this site’s stored choice and tapping Reject if the banner is shown again, or by writing to us. You can withdraw WhatsApp consent by replying STOP. Withdrawal is as easy as giving consent. You can ask for a copy or correction of the waitlist data we hold about you.</p>
-
-      <h2>हिन्दी में सूचना</h2>
-      <!-- U5: the form no longer asks personal-or-shop, so that phrase is removed from this Hindi paragraph only. The rest of the notice is unchanged. -->
-      <p>मुल्यक की वेटलिस्ट पर हम आपका नाम, WhatsApp नंबर, चुनी हुई सुविधाएँ, और एक रिसर्च सवाल (आप महीने में कितना देने को तैयार होंगे) रखते हैं। Meta Pixel तभी चलता है जब आप बैनर पर सहमत होते हैं। WhatsApp संदेश तभी जाते हैं जब आप वह बॉक्स चुनते हैं। STOP लिखकर या support@mulyak.com पर लिखकर सहमति वापस ले सकते हैं। शिकायत अधिकारी: निरव धोलिया, support@mulyak.com। कंपनी का कानूनी नाम और पता बाद में जोड़ा जाएगा।</p>
-
+      {{- with .Params.eyebrow }}
+      <p class="eyebrow">{{ . }}</p>
+      {{- end }}
+      <h1>{{ .Title }}</h1>
+      {{/* Approved pre-incorporation beta notice (Nirav, 19 Dec 2026): shown at the top of both legal pages. */}}
+      <p class="lede">Pre-incorporation beta: Mulyak is currently operated by Nirav Dholiya, Surat, Gujarat, India. Incorporation of a private limited company is in progress; these documents will be updated with the company's details after incorporation.</p>
+      {{/* Date and lastmod come from front matter (2026-12-19), formatted as "19 December 2026". */}}
+      <p class="checked">Effective date: <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time> · Last updated: <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2 January 2006" }}</time></p>
+      <div class="prose">
+        {{ .Content }}
+      </div>
       <p><a href="/">Back to the waitlist</a></p>
     </div>
   </div>

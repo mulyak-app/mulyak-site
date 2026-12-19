@@ -13,8 +13,11 @@
   {{- end -}}
 {{- end -}}
 {{- range sort $all "Permalink" -}}
+  {{- /* Use the front matter canonical (the extensionless 200 URL, e.g. /privacy) when set, so the sitemap agrees with <link rel="canonical">. */ -}}
+  {{- $loc := .Permalink -}}
+  {{- with .Params.canonical -}}{{- $loc = . -}}{{- end -}}
   <url>
-    <loc>{{ .Permalink }}</loc>
+    <loc>{{ $loc }}</loc>
     {{- if not .Lastmod.IsZero }}
     <lastmod>{{ .Lastmod.UTC.Format "2006-01-02" }}</lastmod>
     {{- end }}

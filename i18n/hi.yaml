@@ -1,7 +1,8 @@
 # Hindi strings for /hi/.
 # Every value is the approved Batch 1 app.js copy. Nothing new was written.
 # meta_description and schema_* reuse those same sentences so JSON-LD matches the page.
-# form_legal links to /privacy.html (one bilingual notice, not a /hi/ URL).
+# form_legal links to /privacy.html (the legal pages are English only, not /hi/ URLs).
+# link_terms is the footer link to the Terms of Use (/terms).
 nav_cta: "वेटलिस्ट में जुड़ें"
 eyebrow: "जल्द आ रहा है · निजी खर्च-हिसाब ऐप"
 hero_title: "बैंक लॉगिन के बिना खर्च का पूरा हिसाब।"
@@ -68,6 +69,7 @@ foot_line: "© 2026 मुल्यक (कंपनी का नाम तय 
 foot_disclaimer: "मुल्यक बैंक नहीं है और वित्तीय सलाह नहीं देता।"
 foot_grievance: "शिकायत अधिकारी: निरव धोलिया · support@mulyak.com"
 link_privacy: "गोपनीयता सूचना"
+link_terms: "नियम और शर्तें"
 consent_t: "हम अपने विज्ञापन मापने के लिए Meta Pixel का इस्तेमाल केवल आपकी सहमति पर करते हैं। यह वैकल्पिक है, और वेटलिस्ट से अलग है। आप मना करके भी साइन अप कर सकते हैं।"
 consent_yes: "सहमत हूँ"
 consent_no: "मना करें"

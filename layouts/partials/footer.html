@@ -18,7 +18,9 @@
       <p>{{ i18n "foot_grievance" }}</p>
     </div>
     <nav>
-      <a href="/privacy.html">{{ i18n "link_privacy" }}</a>
+      {{/* Both legal pages are emitted as .html files (see front matter url); Cloudflare Pages serves them at /privacy and /terms. */}}
+      <a href="/privacy">{{ i18n "link_privacy" }}</a>
+      <a href="/terms">{{ i18n "link_terms" }}</a>
       <a href="mailto:support@mulyak.com">support@mulyak.com</a>
       <a href="mailto:hello@mulyak.com">hello@mulyak.com</a>
     </nav>

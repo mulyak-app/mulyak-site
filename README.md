@@ -15,7 +15,8 @@ Hugo site for the Mulyak waitlist, published on Cloudflare Pages. English (`en-I
 ## What Hugo generates
 
 - `/` and `/hi/` — waitlist. Hindi text is in the HTML, not injected by JavaScript.
-- `/privacy.html` — the bilingual notice, at that exact URL.
+- `/privacy.html` — the full Privacy Policy (pre-incorporation beta), at that exact URL. Cloudflare Pages serves it extensionless at `/privacy`; front matter `url` keeps it a file, not `/privacy/`.
+- `/terms.html` — the Terms of Use (pre-incorporation beta), at that exact URL. Served extensionless at `/terms`. Both legal pages share `layouts/privacy.html` and render their Markdown body into `.prose`.
 - `/blog/` and `/hi/blog/` — article templates. Empty sections are `noindex` and omitted from the sitemap until a non-draft article exists.
 - `/compare/` and `/compare/mulyak-vs-<app>/` — comparison templates. Same noindex rule while every comparison is a draft.
 - `/sitemap.xml` — only indexable URLs. Drafts, the 404, and empty blog/compare sections are left out.

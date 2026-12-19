@@ -1,6 +1,7 @@
 # English strings for the waitlist.
 # Visible copy is the Batch 1 home page, word for word.
-# form_legal links to /privacy.html so the same partial works on /hi/ too.
+# form_legal links to /privacy.html so the same partial works on /hi/ too (/privacy.html is emitted as a file and served at /privacy).
+# link_terms is the footer link to the Terms of Use (/terms).
 # schema_* strings are the Batch 1 JSON-LD descriptions (they are not all shown as body text).
 nav_cta: "Join waitlist"
 eyebrow: "Coming soon · Personal expense app"
@@ -68,6 +69,7 @@ foot_line: "© 2026 Mulyak (legal entity name to be confirmed) · Data planned t
 foot_disclaimer: "Mulyak is not a bank and does not give financial advice."
 foot_grievance: "Grievance Officer: Nirav Dholiya · support@mulyak.com"
 link_privacy: "Privacy notice"
+link_terms: "Terms of Use"
 consent_t: "We use the Meta Pixel to measure our ads, only if you agree. This is optional and separate from joining the waitlist. You can reject it and still sign up."
 consent_yes: "Agree"
 consent_no: "Reject"

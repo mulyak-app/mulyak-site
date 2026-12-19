@@ -17,8 +17,11 @@
   {{- else -}}
     {{- $canon = "https://www.mulyak.com/" -}}
   {{- end -}}
-{{- else if eq .Layout "privacy" -}}
-  {{- $canon = "https://www.mulyak.com/privacy.html" -}}
+{{- else -}}
+  {{- /* Legal pages set canonical to the extensionless 200 URL (/privacy, /terms). Other pages use .Permalink. */ -}}
+  {{- with .Params.canonical -}}
+    {{- $canon = . -}}
+  {{- end -}}
 {{- end -}}
 {{- $ogTitle := .Title -}}
 {{- with .Params.og_title -}}
