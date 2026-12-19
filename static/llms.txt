@@ -13,8 +13,9 @@
 
 ## Pages
 - [Waitlist home](https://www.mulyak.com/): what Mulyak is, the features being tested, the waitlist form and the FAQ.
-- [Privacy notice](https://www.mulyak.com/privacy.html): how waitlist data, the Meta Pixel and WhatsApp messages are handled (English, with a Hindi section).
+- [Privacy Policy](https://www.mulyak.com/privacy): the full Mulyak Privacy Policy for the Android app and the waitlist. It covers data kept on your phone, optional Google Drive backup encrypted on your phone before upload, retention, who receives data and where, and your rights under India's Digital Personal Data Protection Act, 2023. Pre-incorporation beta.
+- [Terms of Use](https://www.mulyak.com/terms): the Mulyak Terms of Use for the Android app: no account, data on your phone, auto-capture from notifications and SMS, voice entry, optional Google Drive backup, bill reminders, permissions, price, liability and governing law (India, courts at Surat). Pre-incorporation beta.
 
 ## Contact
-- Support and Grievance Officer: support@mulyak.com
+- Support and Grievance Officer: support@mulyak.com · WhatsApp +91 99096 64164
 - Instagram: https://www.instagram.com/mulyak.app/
