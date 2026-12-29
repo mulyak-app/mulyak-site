@@ -37,6 +37,8 @@
   align-items: baseline;
   gap: 4px 10px;
   min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .msg-banner-title {
   margin: 0;
@@ -44,6 +46,9 @@
   font-weight: 700;
   line-height: 1.4;
   color: #16152b;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .msg-banner-body {
   margin: 0;
@@ -51,12 +56,18 @@
   font-weight: 400;
   line-height: 1.4;
   color: #4a4866;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .msg-banner-actions {
   display: flex;
   align-items: center;
   gap: 8px;
   flex: 0 0 auto;
+}
+.msg-banner-actions:empty {
+  display: none;
 }
 .msg-banner-cta,
 .msg-popup-cta {
@@ -154,6 +165,8 @@
   margin: 0;
   flex: 1 1 auto;
   min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.25;
@@ -161,9 +174,16 @@
 }
 .msg-popup-body {
   margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-size: 15px;
   line-height: 1.45;
   color: #4a4866;
+}
+.msg-popup:focus,
+.msg-popup:focus-visible {
+  outline: none;
 }
 .msg-popup-cta {
   width: 100%;
@@ -174,21 +194,34 @@
 
 @media (max-width: 879px) {
   .msg-banner-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
     width: min(1120px, calc(100% - 32px));
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
+    gap: 10px 8px;
   }
   .msg-banner-main {
+    grid-column: 1;
+    grid-row: 1;
     align-items: flex-start;
+    min-width: 0;
   }
   .msg-banner-copy {
     flex-direction: column;
     gap: 2px;
     flex: 1 1 auto;
+    min-width: 0;
+  }
+  .msg-banner > .msg-banner-inner > .msg-close {
+    grid-column: 2;
+    grid-row: 1;
   }
   .msg-banner-actions {
+    grid-column: 1 / -1;
     padding-left: 32px;
+  }
+  .msg-banner-actions:empty {
+    display: none;
   }
   .msg-popup-root {
     padding: 24px;

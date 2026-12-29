@@ -27,6 +27,11 @@
   var popupReturnFocus = null;
   var popupKeyHandler = null;
   var consentWaitBound = false;
+  var visibleBanner = null;
+  var visiblePopup = null;
+  var expiryTimer = null;
+  var expiryWatchBound = false;
+  var MAX_TIMEOUT = 2147483647;
 
   function storageGet(key) {
     try {
@@ -61,7 +66,7 @@
   function apiBase() {
     var meta = document.querySelector('meta[name="mulyak-messages-api"]');
     var value = meta && meta.getAttribute("content") ? meta.getAttribute("content").trim() : "";
-    if (!/^https:\/\/[A-Za-z0-9.-]+(?::[0-9]+)?$/.test(value)) return "";
+    if (!/^https:\/\/[a-z0-9.-]+(?::[0-9]+)?$/.test(value)) return "";
     return value;
   }
 
@@ -354,6 +359,63 @@
     var banner = document.getElementById("mulyak-msg-banner");
     if (banner) banner.remove();
     closePopup(false);
+    visibleBanner = null;
+    visiblePopup = null;
+    if (expiryTimer) {
+      clearTimeout(expiryTimer);
+      expiryTimer = null;
+    }
+  }
+
+  function scheduleExpiry() {
+    if (expiryTimer) {
+      clearTimeout(expiryTimer);
+      expiryTimer = null;
+    }
+    var ends = [];
+    if (visibleBanner && visibleBanner.ends_at) {
+      var bannerEnd = Date.parse(visibleBanner.ends_at);
+      if (isFinite(bannerEnd)) ends.push(bannerEnd);
+    }
+    if (visiblePopup && visiblePopup.ends_at) {
+      var popupEnd = Date.parse(visiblePopup.ends_at);
+      if (isFinite(popupEnd)) ends.push(popupEnd);
+    }
+    if (!ends.length) return;
+    var delay = Math.min.apply(null, ends) - nowMs();
+    if (delay < 0) delay = 0;
+    if (delay > MAX_TIMEOUT) delay = MAX_TIMEOUT;
+    expiryTimer = setTimeout(recheckExpiry, delay);
+  }
+
+  function bindExpiryWatch() {
+    if (expiryWatchBound) return;
+    expiryWatchBound = true;
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") recheckExpiry();
+    });
+  }
+
+  function recheckExpiry() {
+    if (!feedCache || !feedUsable(feedCache)) return;
+    var ms = nowMs();
+    var bannerExpired = visibleBanner && !inWindow(visibleBanner, ms);
+    var popupExpired = visiblePopup && !inWindow(visiblePopup, ms);
+    if (!bannerExpired && !popupExpired) {
+      scheduleExpiry();
+      return;
+    }
+    /* Expiry hides the message. It is not a dismissal, so the id is not stored. */
+    if (bannerExpired) {
+      var banner = document.getElementById("mulyak-msg-banner");
+      if (banner) banner.remove();
+      visibleBanner = null;
+    }
+    if (popupExpired) {
+      closePopup(true);
+      visiblePopup = null;
+    }
+    showFromFeed(feedCache);
   }
 
   function queueEvent(feed, message, surface, eventName) {
@@ -509,10 +571,14 @@
       }
       var first = nodes[0];
       var last = nodes[nodes.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
+      var active = document.activeElement;
+      if (e.shiftKey && (active === first || active === dialog)) {
         e.preventDefault();
         last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
+      } else if (!e.shiftKey && (active === last || active === dialog)) {
+        e.preventDefault();
+        first.focus();
+      } else if (!dialog.contains(active)) {
         e.preventDefault();
         first.focus();
       }
@@ -554,11 +620,11 @@
     actions.className = "msg-banner-actions";
     var btn = firstButton(message);
     if (btn) actions.appendChild(makeCta(feed, message, "website_banner", btn, "msg-banner-cta"));
-    if (message.dismissible !== false) {
-      actions.appendChild(makeClose(feed, message, "website_banner"));
-    }
     inner.appendChild(main);
     inner.appendChild(actions);
+    if (message.dismissible !== false) {
+      inner.appendChild(makeClose(feed, message, "website_banner"));
+    }
     banner.appendChild(inner);
     if (header && header.parentNode) header.parentNode.insertBefore(banner, header.nextSibling);
     else document.body.insertBefore(banner, document.body.firstChild);
@@ -601,9 +667,12 @@
     if (surface === "website_banner") {
       var banner = document.getElementById("mulyak-msg-banner");
       if (banner) banner.remove();
+      visibleBanner = null;
     } else {
       closePopup(true);
+      visiblePopup = null;
     }
+    scheduleExpiry();
     sendCounters(apiBase(), feed);
   }
 
@@ -634,7 +703,8 @@
     title.textContent = loc.title || "";
     head.appendChild(icon);
     head.appendChild(title);
-    if (message.dismissible !== false) head.appendChild(makeClose(feed, message, "website_popup"));
+    /* Website pop-ups are always closable, even if the feed sets dismissible false. */
+    head.appendChild(makeClose(feed, message, "website_popup"));
 
     var body = document.createElement("p");
     body.className = "msg-popup-body";
@@ -644,19 +714,16 @@
     var btn = firstButton(message);
     if (btn) dialog.appendChild(makeCta(feed, message, "website_popup", btn, "msg-popup-cta"));
 
-    if (message.dismissible !== false) {
-      scrim.addEventListener("click", function () {
-        dismissMessage(feed, message, "website_popup");
-      });
-    }
+    scrim.addEventListener("click", function () {
+      dismissMessage(feed, message, "website_popup");
+    });
 
     rootEl.appendChild(scrim);
     rootEl.appendChild(dialog);
     document.body.appendChild(rootEl);
     document.body.classList.add("msg-popup-open");
     trapFocus(dialog);
-    var closeBtn = dialog.querySelector(".msg-close");
-    (closeBtn || dialog).focus();
+    dialog.focus();
   }
 
   function eligible(feed, surface, ms, day) {
@@ -693,11 +760,14 @@
     var bannerMsg = eligible(feed, "website_banner", ms, day);
     if (bannerMsg) {
       renderBanner(feed, bannerMsg);
+      visibleBanner = bannerMsg;
       if (recordShow(bannerMsg, "website_banner", day, ms)) {
         queueEvent(feed, bannerMsg, "website_banner", "shown");
       }
     }
     maybeShowPopup(feed);
+    bindExpiryWatch();
+    scheduleExpiry();
     sendCounters(apiBase(), feed);
   }
 
@@ -713,9 +783,12 @@
     var popupMsg = eligible(feed, "website_popup", ms, day);
     if (!popupMsg) return;
     renderPopup(feed, popupMsg);
+    visiblePopup = popupMsg;
     if (recordShow(popupMsg, "website_popup", day, ms)) {
       queueEvent(feed, popupMsg, "website_popup", "shown");
     }
+    bindExpiryWatch();
+    scheduleExpiry();
   }
 
   function bindConsentWait(feed) {
@@ -819,6 +892,7 @@
     clockOffset = 0;
     feedCache = null;
     consentWaitBound = false;
+    expiryWatchBound = false;
     memoryStore = {};
     removeExisting();
   }
@@ -828,7 +902,8 @@
     resetForTests: resetForTests,
     _chunkEvents: chunkEvents,
     _allowedUrl: allowedUrl,
-    _inQuietHours: inQuietHours
+    _inQuietHours: inQuietHours,
+    _recheckExpiry: recheckExpiry
   };
 
   if (!root.__MULYAK_MESSAGES_NO_AUTO__) {

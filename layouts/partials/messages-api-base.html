@@ -1,7 +1,7 @@
 {{/*
   Bare https origin for the website messages API, or empty when the client is off.
-  Accepts only scheme + host[:port] with no path, query, fragment, userinfo, or trailing slash.
-  Invalid values are treated as off so a bad override cannot change CSP or emit the client.
+  Accepts only https:// plus a hostname of [a-z0-9.-] and an optional port.
+  Wildcards, quotes, paths, and unparsable values are treated as off and never fail the build.
 */}}
 {{- $raw := "" -}}
 {{- with site.Params.messagesApiBase -}}
@@ -9,16 +9,7 @@
 {{- end -}}
 {{- $ok := false -}}
 {{- if $raw -}}
-  {{- $u := urls.Parse $raw -}}
-  {{- $host := $u.Host | default "" -}}
-  {{- $path := $u.Path | default "" -}}
-  {{- $query := $u.RawQuery | default "" -}}
-  {{- $frag := $u.Fragment | default "" -}}
-  {{- $user := "" -}}
-  {{- with $u.User -}}
-    {{- $user = printf "%s" . -}}
-  {{- end -}}
-  {{- if and (eq $u.Scheme "https") (ne $host "") (eq $path "") (eq $query "") (eq $frag "") (eq $user "") (not (strings.Contains $raw " ")) (not (strings.HasSuffix $raw "/")) (eq $raw (printf "https://%s" $host)) -}}
+  {{- if findRE `^https://[a-z0-9.-]+(:[0-9]+)?$` $raw -}}
     {{- $ok = true -}}
   {{- end -}}
 {{- end -}}

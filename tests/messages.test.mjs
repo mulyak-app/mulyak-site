@@ -390,12 +390,20 @@ describe("messages client", () => {
     assert.equal(dialog.getAttribute("aria-modal"), "true");
     const close = dialog.querySelector(".msg-close");
     assert.equal(close.getAttribute("aria-label"), "Dismiss");
-    assert.equal(dom.window.document.activeElement, close);
+    assert.equal(dialog.tabIndex, -1);
+    assert.equal(dom.window.document.activeElement, dialog);
 
-    const cta = dialog.querySelector(".msg-popup-cta");
-    cta.focus();
     const tab = new dom.window.KeyboardEvent("keydown", { key: "Tab", bubbles: true });
     dom.window.document.dispatchEvent(tab);
+    assert.equal(dom.window.document.activeElement, close);
+    const cta = dialog.querySelector(".msg-popup-cta");
+    cta.focus();
+    dom.window.document.dispatchEvent(tab);
+    assert.equal(dom.window.document.activeElement, close);
+    const shiftTab = new dom.window.KeyboardEvent("keydown", { key: "Tab", shiftKey: true, bubbles: true });
+    close.focus();
+    dom.window.document.dispatchEvent(shiftTab);
+    assert.equal(dom.window.document.activeElement, cta);
     close.click();
     assert.equal(dom.window.document.getElementById("mulyak-msg-popup-root"), null);
     assert.equal(dom.window.document.activeElement, opener);
@@ -435,5 +443,86 @@ describe("messages client", () => {
     const en = track(makeDom({ lang: "en", home: false }));
     await runClient(en, async () => jsonResponse(feedWith([hiOnly])));
     assert.equal(en.window.document.getElementById("mulyak-msg-banner"), null);
+  });
+
+  it("hides a message when ends_at passes while the page stays open, without dismissing it", async () => {
+    const ends = Date.now() + 2500;
+    const banner = baseMessage({
+      id: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeee15",
+      ends_at: iso(ends)
+    });
+    const bannerDom = track(makeDom({ home: false }));
+    await runClient(bannerDom, async () => jsonResponse(feedWith([banner])));
+    assert.ok(bannerDom.window.document.getElementById("mulyak-msg-banner"));
+    await new Promise((r) => setTimeout(r, 4500));
+    assert.equal(bannerDom.window.document.getElementById("mulyak-msg-banner"), null);
+    assert.equal(bannerDom.window.localStorage.getItem("mulyak_messages_dismissed"), null);
+
+    const popup = baseMessage({
+      id: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeee16",
+      surfaces: ["website_popup"],
+      ends_at: iso(Date.now() + 2500)
+    });
+    const popupDom = track(makeDom({ home: false }));
+    const opener = popupDom.window.document.createElement("button");
+    opener.id = "opener";
+    popupDom.window.document.body.appendChild(opener);
+    opener.focus();
+    await runClient(popupDom, async () => jsonResponse(feedWith([popup])));
+    assert.ok(popupDom.window.document.getElementById("mulyak-msg-popup-root"));
+    await new Promise((r) => setTimeout(r, 4500));
+    assert.equal(popupDom.window.document.getElementById("mulyak-msg-popup-root"), null);
+    assert.equal(popupDom.window.localStorage.getItem("mulyak_messages_dismissed"), null);
+    assert.equal(popupDom.window.document.activeElement, opener);
+  });
+
+  it("rechecks expiry on visibilitychange and clamps a far-future ends_at timer", async () => {
+    const far = baseMessage({
+      id: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeee17",
+      ends_at: iso(Date.now() + 40 * 24 * 60 * 60 * 1000)
+    });
+    const farDom = track(makeDom({ home: false }));
+    await runClient(farDom, async () => jsonResponse(feedWith([far])));
+    assert.ok(farDom.window.document.getElementById("mulyak-msg-banner"));
+
+    const soon = baseMessage({
+      id: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeee18",
+      ends_at: iso(Date.now() + 60_000)
+    });
+    const vis = track(makeDom({ home: false }));
+    await runClient(vis, async () => jsonResponse(feedWith([soon])));
+    assert.ok(vis.window.document.getElementById("mulyak-msg-banner"));
+    const RealDate = vis.window.Date;
+    const later = Date.now() + 120_000;
+    class FakeDate extends RealDate {
+      constructor(...args) { super(...(args.length ? args : [later])); }
+      static now() { return later; }
+    }
+    vis.window.Date = FakeDate;
+    Object.defineProperty(vis.window.document, "visibilityState", { configurable: true, get: () => "visible" });
+    vis.window.document.dispatchEvent(new vis.window.Event("visibilitychange"));
+    assert.equal(vis.window.document.getElementById("mulyak-msg-banner"), null);
+    assert.equal(vis.window.localStorage.getItem("mulyak_messages_dismissed"), null);
+  });
+
+  it("keeps a non-dismissible website pop-up closable", async () => {
+    const popup = baseMessage({
+      id: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeee19",
+      surfaces: ["website_popup"],
+      dismissible: false
+    });
+    const dom = track(makeDom({ home: false }));
+    await runClient(dom, async () => jsonResponse(feedWith([popup])));
+    const close = dom.window.document.querySelector(".msg-popup .msg-close");
+    assert.ok(close);
+    const esc = new dom.window.KeyboardEvent("keydown", { key: "Escape", bubbles: true });
+    dom.window.document.dispatchEvent(esc);
+    assert.equal(dom.window.document.getElementById("mulyak-msg-popup-root"), null);
+  });
+
+  it("rejects a non-strict messages API origin in the client", async () => {
+    const wild = track(makeDom({ api: "https://*.mulyak.com", home: false }));
+    const calls = await runClient(wild, async () => jsonResponse(feedWith([baseMessage()])));
+    assert.equal(calls.length, 0);
   });
 });

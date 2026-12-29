@@ -68,4 +68,15 @@ describe("hugo messages build", () => {
     assert.equal(cspOf(html), BASE_CSP);
     assert.equal(html.includes("messages.js"), false);
   });
+
+  it("treats wildcards, quotes, and unparsable origins as off without failing the build", () => {
+    for (const value of ["https://*.mulyak.com", 'https://x.com"', "https://x.com; script-src *", "https://API.example.mulyak.com"]) {
+      const dest = mkdtempSync(join(tmpdir(), "mulyak-origin-"));
+      hugo(dest, { HUGO_PARAMS_MESSAGESAPIBASE: value });
+      const html = readFileSync(join(dest, "index.html"), "utf8");
+      assert.equal(cspOf(html), BASE_CSP, value);
+      assert.equal(html.includes("mulyak-messages-api"), false, value);
+      assert.equal(html.includes("messages.js"), false, value);
+    }
+  });
 });
