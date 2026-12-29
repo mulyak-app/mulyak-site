@@ -13,9 +13,10 @@
 
 ## Pages
 - [Waitlist home](https://www.mulyak.com/): what Mulyak is, the features being tested, the waitlist form and the FAQ.
-- [Privacy Policy](https://www.mulyak.com/privacy): the full Mulyak Privacy Policy for the Android app and the waitlist. It covers data kept on your phone, optional Google Drive backup encrypted on your phone before upload, retention, who receives data and where, and your rights under India's Digital Personal Data Protection Act, 2023. Pre-incorporation beta.
-- [Terms of Use](https://www.mulyak.com/terms): the Mulyak Terms of Use for the Android app: no account, data on your phone, auto-capture from notifications and SMS, voice entry, optional Google Drive backup, bill reminders, permissions, price, liability and governing law (India, courts at Surat). Pre-incorporation beta.
+- [Privacy Policy](https://www.mulyak.com/privacy): the full Mulyak Privacy Policy for the Android app and the waitlist. It covers data kept on your phone, optional Google Drive backup encrypted on your phone before upload, retention, who receives data and where, and your rights under India's Digital Personal Data Protection Act, 2023. Mulyak is the product and brand name of Gidam Technologies Private Limited (CIN U62011GJ2026PTC187884).
+- [Terms of Use](https://www.mulyak.com/terms): the Mulyak Terms of Use for the Android app: no account, data on your phone, auto-capture from notifications and SMS, voice entry, optional Google Drive backup, bill reminders, permissions, price, liability and governing law (India, courts at Surat). Mulyak is the product and brand name of Gidam Technologies Private Limited (CIN U62011GJ2026PTC187884).
 
 ## Contact
+- Operator: Gidam Technologies Private Limited (CIN U62011GJ2026PTC187884), 47, Hariram Bapa Nagar Soc, Beside Surat Super Store, Varachha Road, Surat City, Surat - 395006, Gujarat, India
 - Support and Grievance Officer: support@mulyak.com · WhatsApp +91 99096 64164
 - Instagram: https://www.instagram.com/mulyak.app/

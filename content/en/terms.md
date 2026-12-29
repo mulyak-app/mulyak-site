@@ -1,5 +1,5 @@
 ---
-# Beta Terms of Use. Reuses the shared legal document layout (layouts/privacy.html) via layout "privacy".
+# Terms of Use. Reuses the shared legal document layout (layouts/privacy.html) via layout "privacy".
 # url forces public/terms.html instead of /terms/; Cloudflare Pages serves it extensionless at
 # /terms (200), and /terms.html 308-redirects there. canonical is the extensionless 200 URL used
 # in <link rel="canonical">, og:url and /sitemap.xml.
@@ -9,14 +9,14 @@ og_title: "Mulyak Terms of Use"
 layout: "privacy"
 url: "/terms.html"
 canonical: "https://www.mulyak.com/terms"
-eyebrow: "Terms of Use · Pre-incorporation beta"
-date: "2026-12-19"
-lastmod: "2026-12-19"
+eyebrow: "Terms of Use · Mulyak"
+date: "2026-12-29"
+lastmod: "2026-12-29"
 ---
 
 ## 1. Who we are, and your agreement
 
-Mulyak is provided by Nirav Dholiya, Surat, Gujarat, India, as a pre-incorporation beta; incorporation of a private limited company is in progress. "Mulyak", "we", "us" and "our" mean that operator. The Grievance Officer is Nirav Dholiya (section 17). These terms are an agreement between you and Mulyak for the Mulyak Android app. By downloading, installing or using it, you accept these terms; if not, do not use the app. Under-18s: see section 3. Our Privacy Policy at [https://www.mulyak.com/privacy](https://www.mulyak.com/privacy) explains personal data handling; both apply.
+Mulyak is the product and brand name of Gidam Technologies Private Limited, a private limited company incorporated in India (CIN U62011GJ2026PTC187884), with its registered office at 47, Hariram Bapa Nagar Soc, Beside Surat Super Store, Varachha Road, Surat City, Surat - 395006, Gujarat, India. "Mulyak", "we", "us" and "our" mean Gidam Technologies Private Limited. The Grievance Officer is Nirav Dholiya (section 17). These terms are an agreement between you and Mulyak for the Mulyak Android app. By downloading, installing or using it, you accept these terms; if not, do not use the app. Under-18s: see section 3. Our Privacy Policy at [https://www.mulyak.com/privacy](https://www.mulyak.com/privacy) explains personal data handling; both apply.
 
 ## 2. What Mulyak is, and what it is not
 
@@ -28,11 +28,11 @@ Mulyak is provided by Nirav Dholiya, Surat, Gujarat, India, as a pre-incorporati
 
 ## 3. Age, and eligibility
 
-You can use Mulyak only if you can legally agree to these terms. There is no minimum age to use Mulyak. For anyone under 18, ads, usage statistics and crash reports stay off. At launch, they are off for everyone. On first run we ask: "What is your age?" [18 or older] [Under 18]. Nothing is preselected; you can skip.
+You can use Mulyak only if you can legally agree to these terms. There is no minimum age to use Mulyak. For anyone under 18, ads, usage statistics and crash reports stay off. Usage statistics and crash reports are off for everyone at launch. On first run we ask: "What is your age?" [18 or older] [Under 18]. Nothing is preselected; you can skip.
 
 A profile is a child profile only if you answer "Under 18", or a parent or guardian set it up. Skipping does not make it a child profile; you can answer later in the Privacy centre. A child profile becomes an adult profile only by passing our verification check; a later age answer alone does not change it.
 
-In the first release, ads, usage statistics and crash reports are off for every user, whatever age you give. When the check applies, they stay off for a child profile unless it says adult, the note is valid, and you have agreed. A child profile cannot set up or restore a backup by hand (the nightly backup still runs). Parents and guardians may contact our Grievance Officer.
+Usage statistics and crash reports are off for every user at launch. Banner ads are optional, off by default, and shown only to a verified adult profile (18+) on a free plan that has explicitly agreed to ads; they are never shown in a child or under-18 profile. Ads, usage statistics and crash reports stay off for a child profile unless the age-check note says adult, the note is valid, and you have agreed. A child profile cannot set up or restore a backup by hand (the nightly backup still runs). Parents and guardians may contact our Grievance Officer.
 
 ## 4. No account. Your data is on your phone
 
@@ -93,9 +93,13 @@ We have no accounts and hold no ledger, so we cannot block you from the app itse
 
 ## 11. Ads, usage statistics and crash reports
 
-Mulyak has two optional switches, Usage statistics and Crash reports. Both start off. In the first release, ads, usage statistics and crash reports are off for every user, whatever age you give; we will tell you and ask first before turning any on.
+Mulyak has three optional choices, all off by default and separate: Banner ads, Usage statistics and Crash reports. Usage statistics and crash reports are off for everyone at launch; we will tell you and ask first before turning either on. Saying no is free, and you can withdraw any choice at any time with one tap in Settings > Privacy centre.
 
-If turned on later, they will be opt-in and separate. Saying no is free, and you can withdraw in one tap in Settings > Privacy centre. Usage statistics show which screens and features are used; crash reports show technical errors. Amounts, balances, merchants, notes, names, phone numbers and message text are never sent. Usage statistics are not for ads and are never sold. The app includes Google AdMob; if ads are shown, they are under Google's own terms.
+**Usage statistics and crash reports.** If turned on, usage statistics show which screens and features are used; crash reports show technical errors. Amounts, balances, merchants, notes, names, phone numbers and message text are never sent. Usage statistics are not for ads and are never sold.
+
+**Banner ads (Google AdMob).** Banner ads are optional and shown only on free plans, only on calm screens (Home, Reports and Settings), and never on money or capture screens, on paid plans, in shop books, or in child or under-18 profiles. They are shown only to verified adult profiles (18+) who explicitly agree to ads. No Google Mobile Ads SDK is initialised and no ad request is made before you agree. Refusing keeps Mulyak fully usable, without ads, and you can withdraw at any time in Settings > Privacy centre.
+
+Every ad request is strictly non-personalised (`npa=1`, `rdp=1`) and excludes sensitive categories (loans, payday loans, gambling, crypto). Mulyak never sends SMS text, notification text, amounts, balances, merchants, notes or ledger data to Google AdMob. When ads are enabled, Google's Mobile Ads SDK may collect and share your IP address (which may be used to estimate coarse or general location), device and advertising identifiers (such as the Android Advertising ID or app-scoped device identifiers), advertising data (ads shown and clicked), user product interactions (such as app launch and taps), and diagnostic and performance information (such as crash logs, app launch time, hang rate and energy usage) for non-personalised advertising, analytics and fraud prevention. Google handles this under its own terms; see [How Google uses information from sites or apps that use our services](https://policies.google.com/technologies/partner-sites) and the [Google Privacy Policy](https://policies.google.com/privacy).
 
 ## 12. Price
 
@@ -103,14 +107,14 @@ No paid plans are live in this version. Mulyak is free at launch. If we add paid
 
 ## 13. Intellectual property
 
-The Mulyak name, logo, app, design, graphics and software belong to Mulyak or its licensors. We give you a personal, non-transferable licence to use the app on your own device for your own record-keeping, while these terms apply. What you enter or create in Mulyak belongs to you; we receive no licence to it. If you send us an idea, we may use it without payment or duty to you.
+The Mulyak name, logo, app, design, graphics and software belong to Gidam Technologies Private Limited or its licensors. We give you a personal, non-transferable licence to use the app on your own device for your own record-keeping, while these terms apply. What you enter or create in Mulyak belongs to you; we receive no licence to it. If you send us an idea, we may use it without payment or duty to you.
 
 ## 14. Third-party services
 
 Some parts use services run by others, under their own terms:
-- **Google:** Google Drive (optional backup), Google sign-in (Drive only), Google AdMob (if ads are shown) and Google Firebase Crashlytics (crash reports, if turned on later). Google Play and your phone have their own terms too.
+- **Google:** Google Drive (optional backup), Google sign-in (Drive only), Google AdMob (banner ads, only if you agree as a verified adult on a free plan) and Google Firebase Crashlytics (crash reports, if turned on). Google Play and your phone have their own terms too.
 - **WhatsApp:** if you contact support on WhatsApp, that conversation is governed by WhatsApp's terms.
-- **PostHog:** usage statistics, if turned on later, go to PostHog Cloud in the EU.
+- **PostHog:** usage statistics, if turned on, go to PostHog Cloud in the EU.
 
 We are not responsible for third-party services or changes to their terms.
 
@@ -130,13 +134,13 @@ To the extent the law allows, Mulyak is not liable for indirect, incidental, spe
 
 ## 17. Grievance and contact
 
-Our Grievance Officer is **Nirav Dholiya, Grievance Officer**. Write to him at support@mulyak.com or on WhatsApp at +91 99096 64164. Written complaints may be sent by email or WhatsApp. Location: Surat, Gujarat, India. We reply within 30 days.
+Our Grievance Officer is **Nirav Dholiya, Grievance Officer, Gidam Technologies Private Limited** (CIN U62011GJ2026PTC187884), 47, Hariram Bapa Nagar Soc, Beside Surat Super Store, Varachha Road, Surat City, Surat - 395006, Gujarat, India. Write to him at support@mulyak.com or on WhatsApp at +91 99096 64164. Written complaints may be sent by email, WhatsApp, or post to the registered office. Location: Surat, Gujarat, India. We reply within 30 days.
 
 Support is the same WhatsApp number and email. In the app, Help & support offers "Report a problem", which fills in phone and app details without money data. Never send your ledger, PIN or backup password in a support message. Support messages are kept for 12 months, then deleted. For personal data questions or rights, see our Privacy Policy. You can also complain to the Data Protection Board of India when available.
 
 ## 18. Governing law and courts
 
-These terms are governed by the laws of India. The courts at Surat, Gujarat, India have exclusive jurisdiction over any dispute arising from these terms or the app. Nothing here takes away any right you have under Indian law.
+These terms are between you and Gidam Technologies Private Limited (Mulyak) and are governed by the laws of India. The courts at Surat, Gujarat, India have exclusive jurisdiction over any dispute arising from these terms or the app. Nothing here takes away any right you have under Indian law.
 
 ## 19. Changes to these terms
 
