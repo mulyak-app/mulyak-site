@@ -1,5 +1,5 @@
 ---
-# Full beta Privacy Policy. layout "privacy" selects the shared legal document layout
+# Full Privacy Policy. layout "privacy" selects the shared legal document layout
 # (layouts/privacy.html), which also renders content/en/terms.md.
 # url forces public/privacy.html instead of /privacy/; Cloudflare Pages serves it extensionless at
 # /privacy (200), and /privacy.html 308-redirects there. canonical is the extensionless 200 URL used
@@ -10,16 +10,16 @@ og_title: "Mulyak Privacy Policy"
 layout: "privacy"
 url: "/privacy.html"
 canonical: "https://www.mulyak.com/privacy"
-eyebrow: "Privacy Policy · Pre-incorporation beta"
-date: "2026-12-19"
-lastmod: "2026-12-19"
+eyebrow: "Privacy Policy · Mulyak"
+date: "2026-12-29"
+lastmod: "2026-12-29"
 ---
 
 ## 1. Who we are and what this policy covers
 
 Mulyak is an offline-first personal finance app made for India. An iPhone version is planned for later.
 
-**Who is responsible.** Mulyak is operated by Nirav Dholiya, Surat, Gujarat, India, as a pre-incorporation beta; incorporation of a private limited company is in progress. "Mulyak", "we" and "us" mean that operator. The founder and Grievance Officer is Nirav Dholiya (section 18).
+**Who is responsible.** Mulyak is the product and brand name of Gidam Technologies Private Limited, a private limited company incorporated in India (CIN U62011GJ2026PTC187884). Its registered office is 47, Hariram Bapa Nagar Soc, Beside Surat Super Store, Varachha Road, Surat City, Surat - 395006, Gujarat, India. "Mulyak", "we", "us" and "our" mean Gidam Technologies Private Limited. The Grievance Officer is Nirav Dholiya (section 18).
 
 **What this covers.** The Mulyak Android app (package `com.mulyak.app`) and the few things that leave your phone: our servers, your own Google Drive, and the services in section 14. Mulyak has no user accounts and no sign-in for the app itself. Google sign-in is used only for Google Drive backup (section 6).
 
@@ -32,10 +32,10 @@ Mulyak is an offline-first personal finance app made for India. An iPhone versio
 - **Your money data stays on your phone,** in an encrypted database. We cannot see it.
 - **Auto-capture is optional and on-device.** We read payment notifications from nine payment apps you pick, and bank SMS only where you allow it, and parse them on your phone. Our servers never receive that text.
 - **Google Drive backup is optional** and encrypted on your phone with your backup password before upload. If you forget the password, we cannot recover it.
-- **Ads, usage statistics and crash reports are off.** They are optional, off by default and off for everyone at launch.
+- **Ads, usage statistics and crash reports are off unless you agree.** All three are optional and off by default. Usage statistics and crash reports are off for everyone at launch. Banner ads are shown only to verified adult profiles (18+) who explicitly agree to them.
 - **We keep very little on our servers:** your consent record and an adult or child record (deleted 13 months after the install last contacts our server), both linked to a random install ID. We also receive the support messages you choose to send us.
 - **You are in control.** Change any choice in the Privacy centre, ask to see, correct or erase your data, or complain to our Grievance Officer or the Data Protection Board of India.
-- **Children are protected.** Ads, usage statistics and crash reports are never turned on for a child profile.
+- **Children are protected.** Ads, usage statistics and crash reports are never turned on for a child or under-18 profile.
 
 ## 3. What stays on your phone
 
@@ -99,19 +99,29 @@ Backup is optional and off until you tap "Turn on backup" and create a backup pa
 
 ## 8. Usage statistics, crash reports and ads
 
-**Optional and off by default.** Usage statistics and crash reports are two separate switches. Both start off. Saying no is free and loses no feature. You can withdraw either with one tap in Settings > Privacy centre.
+**Optional and off by default.** Usage statistics, crash reports and banner ads are three separate optional choices. All start off. Saying no is free and loses no feature. You can withdraw any of them at any time with one tap in Settings > Privacy centre.
 
-**Usage statistics.** If you turn them on, Mulyak sends PostHog Cloud (EU region, Frankfurt): which screens and features you use (counts and timings), app version, Android version, language, and a random usage ID. That ID is not tied to your name, phone or email and resets when you turn the switch off. We never send amounts, balances, merchants, notes, names, phone numbers, SMS or notification text, or anything you type. Usage statistics are not for ads and are never sold.
+**Usage statistics.** Usage statistics are off for everyone at launch. If you turn them on, Mulyak sends PostHog Cloud (EU region, Frankfurt): which screens and features you use (counts and timings), app version, Android version, language, and a random usage ID. That ID is not tied to your name, phone or email and resets when you turn the switch off. We never send amounts, balances, merchants, notes, names, phone numbers, SMS or notification text, or anything you type. Usage statistics are not for ads and are never sold.
 
-**Crash reports.** If you turn them on, Mulyak sends Google Firebase Crashlytics the error type and technical stack, app version and language. Message text is replaced with "redacted"; screen content is never captured.
+**Crash reports.** Crash reports are off for everyone at launch. If you turn them on, Mulyak sends Google Firebase Crashlytics the error type and technical stack, app version and language. Message text is replaced with "redacted"; screen content is never captured.
 
-**Retention.** Usage statistics are kept 12 months; crash reports 90 days.
+**Banner ads (Google AdMob).** Banner ads are optional and off by default. Ads are shown only on free plans, only on calm screens (Home, Reports and Settings), and never on money or capture screens, on paid plans, in shop books, or in child or under-18 profiles. They are shown only to verified adult profiles (18+) who explicitly agree to ads. No AdMob SDK is initialised and no ad request is made before you agree. If you refuse, Mulyak stays fully usable with no ads. You can withdraw your consent at any time in Settings > Privacy centre; from that moment no more ad requests are made. The app says: "Ads are separate: these switches do not control them. Banner ads come from Google AdMob under Google's own terms, only if you agree."
 
-**Withdrawal.** When you withdraw, nothing more is sent from that moment, and anything not yet sent is deleted. Usage statistics and crash reports already sent are deleted within 90 days of withdrawal.
+**What ad requests contain.** Every ad request is strictly non-personalised: the app sets `npa=1` (non-personalised ads) and `rdp=1` (restricted data processing). Ad requests exclude sensitive categories (loans, payday loans, gambling, crypto). Mulyak never sends SMS text, notification text, amounts, balances, merchants, notes or ledger data to Google AdMob, and the random install ID from section 9 is never sent to it.
 
-**Ads.** The app includes Google AdMob. If ads are shown, requests are non-personalised. The app says: "Ads are separate: if shown, they come from Google AdMob under Google's own terms, and these switches do not control them." No ad loads while ads are off or for a child profile.
+**What Google's Mobile Ads SDK may collect when ads are enabled.** With your consent, the Google Mobile Ads SDK in the app may collect and share the following with Google for non-personalised advertising, analytics and fraud prevention:
 
-**At launch, everything is off for everyone.** For the first release, ads, usage statistics and crash reports are off for every user, whatever age you give, even a verified adult. We will tell you and ask first before turning any on. Even then, they need your consent and, where the check applies, a valid note saying adult (section 10).
+- IP address, which may be used to estimate coarse or general location;
+- device and advertising identifiers, such as the Android Advertising ID or app-scoped device identifiers;
+- advertising data, such as ads shown and clicked;
+- user product interactions, such as app launch and taps;
+- diagnostic and performance information, such as crash logs, app launch time, hang rate and energy usage.
+
+Google handles this data under its own policies. See [How Google uses information from sites or apps that use our services](https://policies.google.com/technologies/partner-sites) and the [Google Privacy Policy](https://policies.google.com/privacy).
+
+**Retention.** Usage statistics are kept 12 months; crash reports 90 days. Ad data is held by Google under its own policies.
+
+**Withdrawal.** When you withdraw, nothing more is sent from that moment, and anything not yet sent is deleted. Usage statistics and crash reports already sent are deleted within 90 days of withdrawal. For ads, withdrawal stops all further ad requests and AdMob use from that moment.
 
 ## 9. Consent record and the random install ID
 
@@ -129,9 +139,9 @@ An under-18 or guardian-declared profile becomes adult only by passing the verif
 
 ### Approved notice 4.2
 
-The wording below is the approved notice text (final English, 14 Dec 2026), kept word for word except the last line: the grievance contact is now support@ instead of grievance@.
+The wording below is the approved notice text (final English, 14 Dec 2026), updated for the incorporated company's ad policy: banner ads are optional, off by default and shown only to verified adult profiles (18+) who agree, while usage statistics and crash reports stay off at launch. The grievance contact is support@ instead of grievance@.
 
-> **Age confirmation and the adult or child check.** In this version of Mulyak, ads, usage statistics and crash reports are off for everyone, whatever age you give. If we turn any of them on in a later version, we will tell you and ask first. When you first use Mulyak, we ask your age. We collect your answer now so that, if we introduce ads, usage statistics or crash reports later, they are never turned on for anyone under 18. Your answer is what you tell us; we do not check it against an ID. You can skip the question and answer it later in the Privacy centre. If you answer "Under 18", or a parent or guardian set up the profile, a later answer on its own does not change the profile to adult. To decide whether ads, usage statistics and crash reports may be turned on, the app sends our server a random install ID made by the app, whether the profile is adult or child, how that was stated, the platform and the app version. Our server keeps a record of this and sends back a signed note, which the app checks on your phone. Ads, usage statistics and crash reports can be on only if the note says adult and is still valid, and only if you have also agreed to them. If the note is missing, has expired, says child, or you did not answer "18 or older", they stay off. The note is valid for 72 hours, and the app checks again about once a day when online. If the phone is offline for more than 72 hours, they stay off until the app can check again. This record holds no name, phone number, ledger data or message text. We use the same random install ID for this record and for your consent record, so that we can respect your choices, keep a child's profile treated as a child, and answer a request about your data. We do not send this ID to the ad network or the analytics or crash services. We keep the adult or child record until 13 months after this install last contacted our server, and then delete it. The record of your age answer is kept with your consent record, for the life of the account plus 3 years. Questions or complaints: Nirav Dholiya, support@mulyak.com.
+> **Age confirmation and the adult or child check.** Usage statistics and crash reports are off for everyone at launch. Banner ads are optional, off by default and shown only to verified adult profiles (18+) who agree to them; ads are never shown in child or under-18 profiles. If we turn usage statistics or crash reports on for you, we will tell you and ask first. When you first use Mulyak, we ask your age. We collect your answer so that ads, usage statistics and crash reports are never turned on for anyone under 18. Your answer is what you tell us; we do not check it against an ID. You can skip the question and answer it later in the Privacy centre. If you answer "Under 18", or a parent or guardian set up the profile, a later answer on its own does not change the profile to adult. To decide whether ads, usage statistics and crash reports may be turned on, the app sends our server a random install ID made by the app, whether the profile is adult or child, how that was stated, the platform and the app version. Our server keeps a record of this and sends back a signed note, which the app checks on your phone. Ads, usage statistics and crash reports can be on only if the note says adult and is still valid, and only if you have also agreed to them. If the note is missing, has expired, says child, or you did not answer "18 or older", they stay off. The note is valid for 72 hours, and the app checks again about once a day when online. If the phone is offline for more than 72 hours, they stay off until the app can check again. This record holds no name, phone number, ledger data or message text. We use the same random install ID for this record and for your consent record, so that we can respect your choices, keep a child's profile treated as a child, and answer a request about your data. We do not send this ID to the ad network or the analytics or crash services. We keep the adult or child record until 13 months after this install last contacted our server, and then delete it. The record of your age answer is kept with your consent record, for the life of the account plus 3 years. Questions or complaints: Nirav Dholiya, support@mulyak.com.
 
 ## 11. How long we keep data, and how to delete it
 
@@ -146,6 +156,7 @@ This table shows each type of data and how long we keep it.
 | Google Drive backup (newest 2) | Your own Google Drive | Until you delete backups |
 | Usage statistics | PostHog Cloud (EU, Frankfurt) | 12 months |
 | Crash reports | Google Firebase Crashlytics | 90 days |
+| Banner ads (set by Google Mobile Ads SDK, only if you agree) | Held by Google | Under Google's own policies |
 | Consent record, including age answer and guardian declaration | Mulyak server | Life of the account plus 3 years |
 | Adult or child record | Mulyak server | 13 months after the install last contacts our server |
 | Support messages | Mulyak | 12 months, then deleted |
@@ -176,11 +187,11 @@ Your ledger and auto-capture data stay on your phone and are not sent to us. The
 
 | Recipient | What | Where | Why |
 |---|---|---|---|
-| Mulyak server | Consent record (section 9) and adult or child request (section 10). No name, phone number, ledger data or message text. | AWS Asia Pacific (Mumbai) region, ap-south-1, India | To respect your choices, treat child profiles as child, answer data requests |
+| Mulyak server (Gidam Technologies Private Limited) | Consent record (section 9) and adult or child request (section 10). No name, phone number, ledger data or message text. | AWS Asia Pacific (Mumbai) region, ap-south-1, India | To respect your choices, treat child profiles as child, answer data requests |
 | Google Drive (your own) | Encrypted backup file (`drive.appdata` scope only) | Your Google Drive | Optional backup |
 | PostHog Cloud | Usage statistics, if you turn them on (section 8) | EU region, Frankfurt | Optional usage statistics |
-| Google Firebase Crashlytics | Crash reports, if you turn them on (section 8) | Off at launch; nothing is sent to it | Optional crash reports |
-| Google AdMob | Off at launch; nothing is sent to it. If ads are turned on later, ad requests only (non-personalised) | Off at launch; nothing is sent to it | Ads, only if turned on later |
+| Google Firebase Crashlytics | Crash reports, if you turn them on (section 8). Off for everyone at launch. | Google (Crashlytics) | Optional crash reports |
+| Google AdMob (Google Mobile Ads SDK) | Ad requests only (strictly non-personalised), and the data listed in section 8 (IP address, device and advertising identifiers, advertising data, product interactions, diagnostics). Only after you agree as a verified adult on a free plan; nothing is sent before that. | Google (AdMob) | Optional banner ads |
 | WhatsApp | Support messages you send us | WhatsApp | Support |
 | Google Sheets (private) | Waitlist details | Private Google Sheet | Waitlist only (section 1) |
 
@@ -211,19 +222,21 @@ India's Digital Personal Data Protection Act, 2023 gives you these rights. Most 
 
 ## 17. Children
 
-Under-18s can use Mulyak. At launch, ads, usage statistics and crash reports are off for everyone, including under-18s. A profile is a child profile if you answer "Under 18" or a parent or guardian set it up. For a child profile:
+Under-18s can use Mulyak. A profile is a child profile if you answer "Under 18" or a parent or guardian set it up. For a child or under-18 profile:
 
-- ads, usage statistics and crash reports are never turned on;
+- ads, usage statistics and crash reports are never turned on, whatever the age check says;
 - a Google Drive backup cannot be set up, started or restored by hand (the nightly schedule still runs);
 - it becomes adult only by passing the verification check (section 10).
 
-You can skip the age question and answer later in the Privacy centre. Your answer is what you tell us; we do not check it against an ID. It is stored with your consent record, which holds no name, phone number, ledger data or message text. There is no minimum age to use Mulyak. For anyone under 18, ads, usage statistics and crash reports stay off.
+You can skip the age question and answer later in the Privacy centre. Your answer is what you tell us; we do not check it against an ID. It is stored with your consent record, which holds no name, phone number, ledger data or message text. There is no minimum age to use Mulyak. For anyone under 18, ads, usage statistics and crash reports stay off. Usage statistics and crash reports also stay off for everyone at launch.
 
 ## 18. Grievance officer
 
 Our Grievance Officer is:
 
 **Nirav Dholiya, Grievance Officer**
+**Gidam Technologies Private Limited** (CIN U62011GJ2026PTC187884)
+47, Hariram Bapa Nagar Soc, Beside Surat Super Store, Varachha Road, Surat City, Surat - 395006, Gujarat, India
 
 Email: support@mulyak.com
 
@@ -237,4 +250,4 @@ If you are not satisfied with our reply, you can complain to the **Data Protecti
 
 ## 19. Changes to this policy
 
-We may update this policy. When we do, we update the date at the top of this page and, for app users, show a notice in the app. If we turn ads, usage statistics or crash reports on in a later version, we will tell you and ask first (section 10).
+This policy is issued by Gidam Technologies Private Limited. We may update this policy. When we do, we update the date at the top of this page and, for app users, show a notice in the app. If we turn usage statistics or crash reports on for you in a later version, or change how ads work, we will tell you and ask first (section 10).

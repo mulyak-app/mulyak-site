@@ -1,5 +1,5 @@
 {{/*
-  Shared legal document layout for the pre-incorporation beta pages:
+  Shared legal document layout for the two legal pages:
   content/en/privacy.md (full Privacy Policy, /privacy.html) and content/en/terms.md (Terms of Use, /terms.html).
   Both keep a file URL in front matter (url: "/privacy.html", url: "/terms.html") rather than a
   directory URL, so Cloudflare Pages serves /privacy and /terms directly (200) instead of a redirect.
@@ -14,9 +14,9 @@
       <p class="eyebrow">{{ . }}</p>
       {{- end }}
       <h1>{{ .Title }}</h1>
-      {{/* Approved pre-incorporation beta notice (Nirav, 19 Dec 2026): shown at the top of both legal pages. */}}
-      <p class="lede">Pre-incorporation beta: Mulyak is currently operated by Nirav Dholiya, Surat, Gujarat, India. Incorporation of a private limited company is in progress; these documents will be updated with the company's details after incorporation.</p>
-      {{/* Date and lastmod come from front matter (2026-12-19), formatted as "19 December 2026". */}}
+      {{/* Incorporated company notice shown at the top of both legal pages. Mulyak is the product and brand name of Gidam Technologies Private Limited. */}}
+      <p class="lede">Mulyak is the product and brand name of Gidam Technologies Private Limited (CIN U62011GJ2026PTC187884), 47, Hariram Bapa Nagar Soc, Beside Surat Super Store, Varachha Road, Surat City, Surat - 395006, Gujarat, India.</p>
+      {{/* Date and lastmod come from front matter (2026-12-29), formatted as "29 December 2026". */}}
       <p class="checked">Effective date: <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time> · Last updated: <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2 January 2006" }}</time></p>
       <div class="prose">
         {{ .Content }}
