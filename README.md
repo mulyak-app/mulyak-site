@@ -38,6 +38,18 @@ Hugo site for the Mulyak waitlist, published on Cloudflare Pages. English (`en-I
 - `/?lang=hi` redirects to `/hi/` and keeps UTM parameters. The redirect is `static/lang-redirect.js` (the Content-Security-Policy does not allow inline scripts).
 - The consent banner writes its height to `--banner-height` so the footer can scroll clear of it.
 
+## Website messages (B3)
+
+`params.messagesApiBase` in `hugo.toml` is empty by default. The default `hugo --minify` build does not load the messages client, does not change the Content-Security-Policy, and does not request `/v1`.
+
+To turn the client on, set a bare `https` origin (no path, query, or trailing slash), for example:
+
+```sh
+HUGO_PARAMS_MESSAGESAPIBASE=https://api.example.mulyak.com hugo --minify
+```
+
+That build appends only that origin to `connect-src`, emits `<meta name="mulyak-messages-api">`, and loads `/messages.js` plus `/messages.css`. Invalid values are ignored and treated as off.
+
 Local check:
 
 ```sh

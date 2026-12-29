@@ -17,5 +17,11 @@
     {{- partial "consent-banner.html" . -}}
     <script src="/app.js" defer></script>
   {{- end -}}
+  {{- /* Messages client loads after app.js so the consent banner can settle first. Tags emit only when messagesApiBase is a bare https origin. */ -}}
+  {{- if partial "messages-api-base.html" . -}}
+    {{- with resources.Get "messages.js" -}}
+    <script src="{{ .RelPermalink }}" defer></script>
+    {{- end -}}
+  {{- end -}}
 </body>
 </html>
