@@ -2,6 +2,12 @@
   Shared <head>. Root-absolute asset URLs so /hi/ and unknown nested paths still load CSS and the logo.
   apple-touch-icon is omitted on purpose: Design has not supplied img/apple-touch-icon.png yet. Do not generate one.
 */}}
+{{- $messagesApi := partial "messages-api-base.html" . -}}
+{{- $csp := site.Params.csp -}}
+{{- if $messagesApi -}}
+  {{- /* Append only this origin to connect-src. script-src stays 'self' with no unsafe-inline. */ -}}
+  {{- $csp = replace $csp "; img-src" (printf " %s; img-src" $messagesApi) -}}
+{{- end -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{- $desc := "" -}}
@@ -44,6 +50,12 @@
 <link rel="preload" href="/fonts/Mukta-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/Mukta-Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/styles.css">
+{{- if $messagesApi -}}
+  {{- with resources.Get "messages.css" -}}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{- end -}}
+<meta name="mulyak-messages-api" content="{{ $messagesApi }}">
+{{- end -}}
 {{/* Redirects /?lang=hi before the English body is parsed. See static/lang-redirect.js. */}}
 <script src="/lang-redirect.js"></script>
 {{- if ne .Kind "404" }}
@@ -69,7 +81,7 @@
     {{- end }}
   {{- end }}
 {{- end }}
-<meta http-equiv="Content-Security-Policy" content="{{ site.Params.csp }}">
+<meta http-equiv="Content-Security-Policy" content="{{ $csp }}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 {{- $ogType := "website" -}}
 {{- if and (eq .Section "blog") (eq .Kind "page") -}}
@@ -104,6 +116,6 @@
 {{- partial "jsonld.html" . -}}
 {{- else }}
 {{/* 404: same CSP as the rest of the site, no canonical and no social tags. */}}
-<meta http-equiv="Content-Security-Policy" content="{{ site.Params.csp }}">
+<meta http-equiv="Content-Security-Policy" content="{{ $csp }}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 {{- end }}

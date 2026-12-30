@@ -43,6 +43,9 @@ uglyURLs = false
   # Adds the Cloudflare Web Analytics hosts on top of the Batch 1 Meta Pixel and Apps Script rules.
   # No unsafe-inline: the language redirect is an external script, not an inline one.
   csp = "default-src 'self'; script-src 'self' https://connect.facebook.net https://static.cloudflareinsights.com https://cloudflareinsights.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.facebook.com https://connect.facebook.net https://static.cloudflareinsights.com https://cloudflareinsights.com; img-src 'self' data: https://www.facebook.com; style-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'"
+  # Website messages client (B3). Empty keeps the default build unchanged: no extra tags, no CSP edit, no feed request.
+  # Set to a bare https origin (for example https://api.example.mulyak.com) to load /messages.js and append that origin to connect-src.
+  messagesApiBase = ""
 
 [markup.goldmark.extensions]
   # Leave punctuation alone so article text is not rewritten into smart quotes.

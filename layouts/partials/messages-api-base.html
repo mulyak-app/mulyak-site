@@ -1,0 +1,16 @@
+{{/*
+  Bare https origin for the website messages API, or empty when the client is off.
+  Accepts only https:// plus a hostname of [a-z0-9.-] and an optional port.
+  Wildcards, quotes, paths, and unparsable values are treated as off and never fail the build.
+*/}}
+{{- $raw := "" -}}
+{{- with site.Params.messagesApiBase -}}
+  {{- $raw = strings.TrimSpace (printf "%s" .) -}}
+{{- end -}}
+{{- $ok := false -}}
+{{- if $raw -}}
+  {{- if findRE `^https://[a-z0-9.-]+(:[0-9]+)?$` $raw -}}
+    {{- $ok = true -}}
+  {{- end -}}
+{{- end -}}
+{{- if $ok -}}{{ $raw }}{{- end -}}

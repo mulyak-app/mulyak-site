@@ -5,3 +5,5 @@
 .hugo_build.lock
 # Local draft preview (`hugo -D -d` somewhere else). Never commit a draft build.
 /tmp-drafts/
+# Local test installs. Tests live in /tests and are not part of the published site.
+/node_modules/
