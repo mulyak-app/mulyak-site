@@ -1,0 +1,9 @@
+{{/*
+  Google Identity Services Web client id for the deletion page, or empty.
+  Empty hides only the Google option. Quotes and spaces are rejected so the value is safe in HTML.
+*/}}
+{{- $raw := "" -}}
+{{- with site.Params.googleClientId -}}
+  {{- $raw = strings.TrimSpace (printf "%s" .) -}}
+{{- end -}}
+{{- if and $raw (findRE `^[A-Za-z0-9._-]+$` $raw) -}}{{ $raw }}{{- end -}}

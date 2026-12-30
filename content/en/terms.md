@@ -4,7 +4,7 @@
 # /terms (200), and /terms.html 308-redirects there. canonical is the extensionless 200 URL used
 # in <link rel="canonical">, og:url and /sitemap.xml.
 title: "Mulyak Terms of Use"
-description: "The terms for using the Mulyak Android app: no account, data on your phone, auto-capture, voice entry, optional Google Drive backup, price, liability and governing law."
+description: "The terms for using the Mulyak Android app: optional sign-in, data on your phone, auto-capture, voice entry, optional Google Drive backup, price, liability and governing law."
 og_title: "Mulyak Terms of Use"
 layout: "privacy"
 url: "/terms.html"
@@ -34,13 +34,13 @@ A profile is a child profile only if you answer "Under 18", or a parent or guard
 
 Usage statistics and crash reports are off for every user at launch. Banner ads are optional, off by default, and shown only to a verified adult profile (18+) on a free plan that has explicitly agreed to ads; they are never shown in a child or under-18 profile. Ads, usage statistics and crash reports stay off for a child profile unless the age-check note says adult, the note is valid, and you have agreed. A child profile cannot set up or restore a backup by hand (the nightly backup still runs). Parents and guardians may contact our Grievance Officer.
 
-## 4. No account. Your data is on your phone
+## 4. Optional sign-in. Your money data is on your phone
 
-Mulyak has no user accounts and no sign-in for the app itself. Google sign-in is used only for Google Drive backup (section 7). What you record (entries, accounts, budgets, bills, split groups, group photos and more) is stored in an encrypted database on your phone, keyed in the Android Keystore; we cannot see your ledger. Android Auto Backup and phone-to-phone transfer exclude it, so without backup it will not move to a new phone.
+You can use Mulyak without signing in. Signing in to a Mulyak account is optional, and every feature works without it. You can sign in with an SMS code sent to an Indian mobile number, or with Google. A Mulyak account is only for people aged 18 or older. Keep access to your mobile number and Google account safe; anyone who can receive your SMS codes or use your Google account could sign in as you. Google sign-in for Google Drive backup is separate and does not create a Mulyak account (section 7). News and offers by WhatsApp or email are optional and start off. You can sign out at any time. You can delete your account in the app (Profile > Your account > Delete account) or at https://www.mulyak.com/delete-account. What you record (entries, accounts, budgets, bills, split groups, group photos and more) is stored in an encrypted database on your phone, keyed in the Android Keystore; we cannot see your ledger. Android Auto Backup and phone-to-phone transfer exclude it, so without backup it will not move to a new phone.
 
 Your data is on your phone, so keep it safe and locked; keep your PIN and fingerprint secret; use the app lock (it locks every time you leave); and keep copies, using backup (section 7) or export (CSV or PDF). If you lose your phone with no backup or export, your ledger is gone; we cannot recover it. If you forget your PIN, you can verify with your phone's screen lock and then set a new PIN. Your data stays on the phone while you do this.
 
-The "Delete my data · Everything on this phone" option in the Privacy centre shows "Coming soon". Until it works, uninstall the app, clear its data in Android settings, or ask us by email. Uninstalling does not delete Google Drive backups (section 7).
+The "Delete my data · Everything on this phone" option in the Privacy centre shows "Coming soon". Until it works, uninstall the app, clear its data in Android settings, or ask us by email. Uninstalling does not delete Google Drive backups (section 7). Deleting your Mulyak account does not delete the data on your phone or your Google Drive backups.
 
 ## 5. Auto-capture suggestions
 
@@ -56,7 +56,7 @@ With the microphone permission, you can speak an entry instead of typing it. Mul
 
 ## 7. Optional backup to Google Drive, and your backup password
 
-Backup stays off until you tap "Turn on backup" and create a backup password of at least 10 characters. Google sign-in only lets the app reach your Google Drive; it does not create a Mulyak account. Your backup is encrypted on your phone before upload, and your backup password never leaves your phone. It goes in the hidden app-data folder of your own Google Drive. Mulyak keeps the newest 2 backups. There is no Mulyak backup server. Backups run nightly on Wi-Fi, or on "Wi-Fi or mobile data" if you allow it.
+Backup stays off until you tap "Turn on backup" and create a backup password of at least 10 characters. Google sign-in for backup only lets the app reach your Google Drive; it does not create a Mulyak account. Signing in to an optional Mulyak account with Google is separate (section 4). Your backup is encrypted on your phone before upload, and your backup password never leaves your phone. It goes in the hidden app-data folder of your own Google Drive. Mulyak keeps the newest 2 backups. There is no Mulyak backup server. Backups run nightly on Wi-Fi, or on "Wi-Fi or mobile data" if you allow it.
 
 **If you forget your backup password, the backup cannot be recovered.** Nobody, including Mulyak, can recover it: "If you forget this password, your backup is gone for good. Mulyak can't recover it, reset it, or open your backup for you." "If you lose both this password and this phone, no one can recover your backups. Not even Mulyak." Keep your password safe, somewhere other than the phone.
 
@@ -89,7 +89,7 @@ You agree to use Mulyak lawfully, and not to:
 - copy, sell, rent, decompile or modify the app, or try to get its source code, except where the law allows;
 - send viruses, spam or abusive or harassing messages on our support channels, or send us someone else's personal data without their permission.
 
-We have no accounts and hold no ledger, so we cannot block you from the app itself. We may, as the law allows, stop giving support, tell Google Play if you break its rules, or report unlawful activity.
+We hold no ledger, so we cannot see or change your records. If you have a Mulyak account, we may block that account if you misuse it, for example to break these terms or the law. Blocking an account does not delete the data on your phone. We may, as the law allows, stop giving support, tell Google Play if you break its rules, or report unlawful activity.
 
 ## 11. Ads, usage statistics and crash reports
 
@@ -112,7 +112,9 @@ The Mulyak name, logo, app, design, graphics and software belong to Gidam Techno
 ## 14. Third-party services
 
 Some parts use services run by others, under their own terms:
-- **Google:** Google Drive (optional backup), Google sign-in (Drive only), Google AdMob (banner ads, only if you agree as a verified adult on a free plan) and Google Firebase Crashlytics (crash reports, if turned on). Google Play and your phone have their own terms too.
+- **Google:** Google Drive (optional backup), Google sign-in (for Drive backup, and for optional Mulyak accounts), Google AdMob (banner ads, only if you agree as a verified adult on a free plan) and Google Firebase Crashlytics (crash reports, if turned on). Google Play and your phone have their own terms too.
+- **MSG91:** SMS codes for optional sign-in and account deletion.
+- **Zoho Bigin:** our contact list for news and offers, only if you turn them on.
 - **WhatsApp:** if you contact support on WhatsApp, that conversation is governed by WhatsApp's terms.
 - **PostHog:** usage statistics, if turned on, go to PostHog Cloud in the EU.
 

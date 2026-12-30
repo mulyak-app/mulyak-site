@@ -1,0 +1,137 @@
+{{/*
+  Web account deletion page. Copy is the approved Product strings in i18n (da_*).
+  The working form stays hidden until delete-account.js loads config. Support fallback stays visible.
+  No inline script or style: the site CSP forbids both.
+*/}}
+{{- define "main" -}}
+{{- $api := partial "account-api-base.html" . -}}
+{{- $googleId := partial "google-client-id.html" . -}}
+<div class="section">
+  <div class="wrap wrap-narrow da-page" id="da-root"
+       data-api="{{ $api }}"
+       data-google-client-id="{{ $googleId }}"
+       data-code-sent="{{ i18n "da_code_sent" }}"
+       data-resend-in="{{ i18n "da_resend_in" }}"
+       data-resend="{{ i18n "da_resend" }}"
+       data-request-id="{{ i18n "da_request_id" }}"
+       data-rate-limited="{{ i18n "da_error_rate_limited" }}"
+       data-error-phone-invalid="{{ i18n "da_error_phone_invalid" }}"
+       data-error-code-invalid="{{ i18n "da_error_code_invalid" }}"
+       data-error-google-failed="{{ i18n "da_error_google_failed" }}"
+       data-error-flow-expired="{{ i18n "da_error_flow_expired" }}"
+       data-error-no-account="{{ i18n "da_error_no_account" }}"
+       data-error-deletion-pending="{{ i18n "da_error_deletion_pending" }}"
+       data-error-sms-unavailable="{{ i18n "da_error_sms_unavailable" }}"
+       data-error-sms-cap="{{ i18n "da_error_sms_cap" }}"
+       data-error-page-unavailable="{{ i18n "da_error_page_unavailable" }}"
+       data-error-network="{{ i18n "da_error_network" }}"
+       data-error-generic="{{ i18n "da_error_generic" }}"
+       data-confirm-needed="{{ i18n "da_confirm_needed" }}"
+       data-google-label="{{ i18n "da_google_button" }}">
+    <h1>{{ i18n "da_heading" }}</h1>
+    <p class="lede">{{ i18n "da_intro" }}</p>
+    <p>{{ i18n "da_intro_app" }}</p>
+
+    <h2>{{ i18n "da_in_app_heading" }}</h2>
+    <p>{{ i18n "da_in_app_steps" | safeHTML }}</p>
+
+    <h2>{{ i18n "da_deleted_heading" }}</h2>
+    <p>{{ i18n "da_deleted_intro" }}</p>
+    {{ i18n "da_deleted_list" | safeHTML }}
+    <p>{{ i18n "da_deleted_timing" }}</p>
+
+    <h2>{{ i18n "da_kept_heading" }}</h2>
+    {{ i18n "da_kept_list" | safeHTML }}
+    <p>{{ i18n "da_kept_bigin" }}</p>
+
+    <h2>{{ i18n "da_local_data_heading" }}</h2>
+    <p>{{ i18n "da_local_data_body" | safeHTML }}</p>
+    <p>{{ i18n "da_no_account_note" }}</p>
+
+    <div id="da-unavailable" class="da-panel" hidden>
+      <p class="error show" id="da-unavailable-text" role="alert">{{ i18n "da_error_page_unavailable" }}</p>
+    </div>
+
+    <div id="da-flow" hidden>
+      <h2>{{ i18n "da_method_heading" }}</h2>
+      <p>{{ i18n "da_method_intro" }}</p>
+
+      <p class="error" id="da-form-error" role="alert"></p>
+
+      <section id="da-phone" class="da-panel" hidden>
+        <h3>{{ i18n "da_phone_heading" }}</h3>
+        <form id="da-phone-form" novalidate>
+          <div class="field">
+            <label for="da-phone-input">{{ i18n "da_phone_label" }}</label>
+            <span class="hint" id="da-phone-hint">{{ i18n "da_phone_hint" }}</span>
+            <div class="phone-line">
+              <span class="pref" aria-hidden="true">{{ i18n "da_phone_prefix" }}</span>
+              <input id="da-phone-input" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" aria-describedby="da-phone-hint da-phone-error">
+            </div>
+            <p class="error" id="da-phone-error" role="alert"></p>
+          </div>
+          <button class="btn" type="submit" id="da-send-code">{{ i18n "da_send_code" }}</button>
+        </form>
+      </section>
+
+      <p class="da-or" id="da-or" hidden>{{ i18n "da_or" }}</p>
+
+      <section id="da-google" class="da-panel" hidden>
+        <h3>{{ i18n "da_google_heading" }}</h3>
+        <p class="hint" id="da-google-hint">{{ i18n "da_google_hint" }}</p>
+        <div id="da-google-button" aria-describedby="da-google-hint da-google-error" data-google-label="{{ i18n "da_google_button" }}"></div>
+        <p class="error" id="da-google-error" role="alert"></p>
+      </section>
+
+      <section id="da-confirm" class="da-panel">
+        <h3>{{ i18n "da_confirm_heading" }}</h3>
+        <p>{{ i18n "da_confirm_warning" }}</p>
+        <div class="optin">
+          <label for="da-confirm-box">
+            <input id="da-confirm-box" type="checkbox" aria-describedby="da-confirm-error">
+            <span>{{ i18n "da_confirm_checkbox" }}</span>
+          </label>
+        </div>
+        <p class="error" id="da-confirm-error" role="alert"></p>
+      </section>
+
+      <section id="da-code" class="da-panel" hidden>
+        <h3>{{ i18n "da_code_heading" }}</h3>
+        <p id="da-code-sent"></p>
+        <form id="da-code-form" novalidate>
+          <div class="field">
+            <label for="da-code-input">{{ i18n "da_code_label" }}</label>
+            <input id="da-code-input" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="da-code-error">
+            <p class="error" id="da-code-error" role="alert"></p>
+          </div>
+          <button class="btn" type="submit" id="da-delete">{{ i18n "da_delete_button" }}</button>
+        </form>
+        <p class="da-actions">
+          <button class="btn btn-ghost" type="button" id="da-resend" disabled>{{ i18n "da_resend" }}</button>
+          <button class="btn btn-ghost" type="button" id="da-change-number">{{ i18n "da_change_number" }}</button>
+          <button class="btn btn-ghost" type="button" id="da-cancel">{{ i18n "da_cancel" }}</button>
+        </p>
+      </section>
+    </div>
+
+    <div id="da-result" class="da-panel" hidden
+         data-done-title="{{ i18n "da_done_title" }}"
+         data-done-body="{{ i18n "da_done_body" }}"
+         data-queued-title="{{ i18n "da_queued_title" }}"
+         data-queued-body="{{ i18n "da_queued_body" }}">
+      <h2 id="da-result-title"></h2>
+      <p id="da-result-body"></p>
+      <p id="da-result-checking" hidden>{{ i18n "da_queued_checking" }}</p>
+      <p id="da-result-id"></p>
+      <p>{{ i18n "da_receipt_note" }}</p>
+      <p class="error" id="da-result-error" role="alert"></p>
+      <button class="btn" type="button" id="da-done" hidden>{{ i18n "da_done_button" }}</button>
+    </div>
+
+    <h2>{{ i18n "da_fallback_heading" }}</h2>
+    <p>{{ i18n "da_fallback_body" }}</p>
+    <p>{{ i18n "da_support_line" }}</p>
+    <p><a href="{{ i18n "da_privacy_link_url" }}">{{ i18n "da_privacy_link" }}</a></p>
+  </div>
+</div>
+{{- end -}}

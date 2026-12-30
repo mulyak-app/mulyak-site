@@ -16,6 +16,7 @@ Hugo site for the Mulyak waitlist, published on Cloudflare Pages. English (`en-I
 
 - `/` and `/hi/` — waitlist. Hindi text is in the HTML, not injected by JavaScript.
 - `/privacy.html` — the full Privacy Policy, at that exact URL. Cloudflare Pages serves it extensionless at `/privacy`; front matter `url` keeps it a file, not `/privacy/`.
+- `/delete-account.html` and `/hi/delete-account.html` — web account deletion, `noindex`. The form talks to `params.accountApiBase`. An empty Google client id hides only the Google option.
 - `/terms.html` — the Terms of Use, at that exact URL. Served extensionless at `/terms`. Both legal pages share `layouts/privacy.html` and render their Markdown body into `.prose`.
 - `/blog/` and `/hi/blog/` — article templates. Empty sections are `noindex` and omitted from the sitemap until a non-draft article exists.
 - `/compare/` and `/compare/mulyak-vs-<app>/` — comparison templates. Same noindex rule while every comparison is a draft.
@@ -41,6 +42,10 @@ Hugo site for the Mulyak waitlist, published on Cloudflare Pages. English (`en-I
 ## Website messages (B3)
 
 `params.messagesApiBase` in `hugo.toml` is empty by default. The default `hugo --minify` build does not load the messages client, does not change the Content-Security-Policy, and does not request `/v1`.
+
+## Web account deletion
+
+`params.accountApiBase` defaults to `https://api.mulyak.com`. `params.googleClientId` is empty until the Web client id is issued; the page then offers SMS only. If the API URL is empty, config cannot be loaded, or no method is usable, the page shows the unavailable message and keeps the support fallback.
 
 To turn the client on, set a bare `https` origin (no path, query, or trailing slash), for example:
 
