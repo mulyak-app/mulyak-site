@@ -11,8 +11,8 @@ layout: "privacy"
 url: "/privacy.html"
 canonical: "https://www.mulyak.com/privacy"
 eyebrow: "Privacy Policy · Mulyak"
-date: "2026-12-29"
-lastmod: "2026-12-29"
+date: "2026-12-30"
+lastmod: "2026-12-30"
 ---
 
 ## 1. Who we are and what this policy covers
@@ -61,7 +61,7 @@ Auto-capture is optional and suggests entries for you to review. You turn it on 
 
 **On-device parsing and your confirmation.** Every suggestion is parsed on your phone and shown in a tray. You confirm every entry; nothing is added without you. The heads-up says only "New payment to review" or "New credit to review", never an amount or merchant.
 
-**Retention.** Raw alert text is removed when you accept or dismiss the suggestion, and the queue file is deleted once the suggestion is saved. To avoid suggesting the same payment twice, the app keeps a coded fingerprint of it for 72 hours. The fingerprint holds no amount and no merchant name. An unreviewed suggestion is deleted after 7 days.
+**Retention.** On Android, the raw alert text waits in an encrypted queue on your phone until Mulyak processes it, usually the next time you open the app or return to it. It is deleted as soon as Mulyak saves a suggestion from it or rejects the alert. If processing fails, the text stays in the encrypted queue until Mulyak tries again. The suggestion keeps only the extracted payment details and related metadata, not the raw alert text. Those details are removed from the suggestion when you accept or dismiss it; if you accept, the entry stays in your ledger. To avoid suggesting the same payment twice, the app keeps a coded fingerprint of it for 72 hours. The fingerprint holds no amount and no merchant name. An unreviewed suggestion is deleted after 7 days.
 
 **Email capture.** Connecting Gmail or Outlook is off until you turn it on, and needs Google or Microsoft verification. Pasted or shared emails are parsed on the phone. Nothing in email capture is sent to a Mulyak server.
 
@@ -150,7 +150,7 @@ This table shows each type of data and how long we keep it.
 | Data | Where | How long it is kept |
 |---|---|---|
 | Ledger, settings, split groups, group photos | On your phone, encrypted | Until you uninstall or clear app data |
-| Raw alert text and capture queue | On your phone | Until you accept or dismiss; queue deleted when saved |
+| Raw alert text and capture queue | On your phone, encrypted | On Android, until Mulyak processes the alert, usually the next time you open the app or return to it; deleted as soon as a suggestion is saved or the alert is rejected |
 | De-duplication fingerprint | On your phone | 72 hours |
 | Unreviewed pending suggestion | On your phone | 7 days |
 | Google Drive backup (newest 2) | Your own Google Drive | Until you delete backups |

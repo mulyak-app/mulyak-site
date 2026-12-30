@@ -10,8 +10,8 @@ layout: "privacy"
 url: "/terms.html"
 canonical: "https://www.mulyak.com/terms"
 eyebrow: "Terms of Use · Mulyak"
-date: "2026-12-29"
-lastmod: "2026-12-29"
+date: "2026-12-30"
+lastmod: "2026-12-30"
 ---
 
 ## 1. Who we are, and your agreement
@@ -46,7 +46,7 @@ The "Delete my data · Everything on this phone" option in the Privacy centre sh
 
 Auto-capture is optional, off unless you turn it on at setup, and every item it produces is only a suggestion. Entries are added to your ledger only when you confirm them. Notification access reads only the nine payment apps you switch on (Google Pay, PhonePe, Paytm, BHIM, HDFC, ICICI, SBI, Axis, Kotak). Ongoing alerts, group summaries and Mulyak's own notifications are skipped; anything else is dropped before storage or logging. SMS is a separate request; Mulyak keeps an incoming SMS only if it is a completed bank or UPI debit or credit alert, from a known bank or UPI sender or naming a bank or UPI app, and any later inbox read is limited to that same sender.
 
-Everything is parsed on your phone; nothing captured is sent to a Mulyak server. A heads-up says only "New payment to review" or "New credit to review", with no amount or merchant. Raw alert text is deleted when you accept or dismiss; unreviewed suggestions after 7 days.
+Everything is parsed on your phone; nothing captured is sent to a Mulyak server. A heads-up says only "New payment to review" or "New credit to review", with no amount or merchant. On Android, raw alert text waits in an encrypted queue on your phone until Mulyak processes it, usually the next time you open the app or return to it, and is deleted as soon as a suggestion is saved or the alert is rejected. The suggestion keeps only the extracted payment details and related metadata, which are removed from the suggestion when you accept or dismiss it; an accepted entry stays in your ledger. Unreviewed suggestions are deleted after 7 days.
 
 Auto-capture can read things wrongly, miss a payment, or suggest one that is not yours, or twice. Suggestions may not be complete, correct or timely. Please check your entries, and do not rely on auto-capture as your only record of a payment. "Not now" leaves capture off; manual entry, voice and share-to-Mulyak still work. You can change your choice in the Privacy centre.
 
