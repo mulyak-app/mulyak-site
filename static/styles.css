@@ -159,12 +159,12 @@ html:has(body.has-banner){scroll-padding-bottom:calc(var(--banner-height, 180px)
   .lang button{padding:6px 8px}
   .nav .btn{padding:0 10px;font-size:13px;min-height:48px}
 }
-/* Deletion page must stay usable at 320px. Tighten the header so the Hindi waitlist label is not clipped. */
+/* Deletion page only: keep the header usable at 320px. Other pages keep the 360px header unchanged. */
 @media(max-width:360px){
-  .nav .wrap{width:calc(100% - 12px)}
-  .brand span{font-size:14px}
-  .nav .btn{padding:0 8px;font-size:12px}
-  .lang a{padding:6px 6px}
+  body:has(.da-page) .nav .wrap{width:calc(100% - 12px)}
+  body:has(.da-page) .brand span{font-size:14px}
+  body:has(.da-page) .nav .btn{padding:0 8px;font-size:12px}
+  body:has(.da-page) .lang a{padding:6px 6px}
 }
 
 @media(min-width:880px){

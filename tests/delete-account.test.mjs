@@ -73,4 +73,15 @@ describe("delete-account pages", () => {
     const del = page(dest, "delete-account.html");
     assert.match(del, /api\.mulyak\.com/);
   });
+
+  it("scopes the 320px header tweak to the deletion page", () => {
+    const css = readFileSync(join(repo, "static/styles.css"), "utf8");
+    assert.match(css, /body:has\(\.da-page\) \.nav \.wrap/);
+    assert.equal(/@media\(max-width:360px\)\{\s*\.nav \.wrap\{width:calc\(100% - 12px\)/.test(css), false);
+    const dest = mkdtempSync(join(tmpdir(), "mulyak-da-scope-"));
+    hugo(dest);
+    assert.equal(page(dest, "index.html").includes("da-page"), false);
+    assert.equal(page(dest, "privacy.html").includes("da-page"), false);
+    assert.match(page(dest, "delete-account.html"), /da-page/);
+  });
 });

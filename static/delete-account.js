@@ -6,6 +6,8 @@
 
   var RECEIPT_KEY = "mulyak_web_deletion";
   var POLL_MS = 3000;
+  var POLL_MAX_MS = 30000;
+  var POLL_LIMIT_MS = 300000;
   var FETCH_MS = 15000;
   var RESEND_S = 30;
 
@@ -486,32 +488,80 @@
     }
   }
 
-  /** Poll deletion-status with the receipt until the job is done. */
+  /** Stop polling without done: hide Checking… and leave the queued title and body. */
+  function stopPollWithoutDone() {
+    stopPoll();
+    setHidden($("da-result-checking"), true);
+  }
+
+  /**
+   * Poll deletion-status with the receipt until done, a hard stop, or about 5 minutes.
+   * Delay starts at 3 s and doubles up to 30 s. 404 and 410 drop the receipt at once.
+   * 429 waits retry_after seconds before the next try.
+   */
   function startPoll(receipt) {
     stopPoll();
+    var started = Date.now();
+    var delay = POLL_MS;
+
+    function schedule(waitMs) {
+      var elapsed = Date.now() - started;
+      var remaining = POLL_LIMIT_MS - elapsed;
+      if (remaining <= 0) {
+        stopPollWithoutDone();
+        return;
+      }
+      if (waitMs >= remaining) {
+        state.pollTimer = setTimeout(stopPollWithoutDone, remaining);
+        return;
+      }
+      state.pollTimer = setTimeout(tick, waitMs);
+    }
+
+    function nextBackoff() {
+      var wait = delay;
+      delay = Math.min(delay * 2, POLL_MAX_MS);
+      schedule(wait);
+    }
+
     function tick() {
+      if (Date.now() - started >= POLL_LIMIT_MS) {
+        stopPollWithoutDone();
+        return;
+      }
       apiFetch("/v1/account/deletion-status", {
         method: "GET",
         headers: { "x-deletion-receipt": receipt }
       }).then(function (result) {
+        if (result.status === 404 || result.status === 410) {
+          clearReceipt();
+          stopPollWithoutDone();
+          return;
+        }
+        if (result.status === 200 && result.body && result.body.status === "done") {
+          showResult({
+            status: "done",
+            request_id: result.body.request_id,
+            deletion_receipt: receipt
+          });
+          return;
+        }
         if (result.status === 200 && result.body) {
-          if (result.body.status === "done") {
-            showResult({
-              status: "done",
-              request_id: result.body.request_id,
-              deletion_receipt: receipt
-            });
-            return;
-          }
           setHidden($("da-result-checking"), false);
         }
-        state.pollTimer = setTimeout(tick, POLL_MS);
+        if (result.status === 429) {
+          var retryMs = Math.max(0, Number(retryAfter(result)) || 0) * 1000;
+          schedule(retryMs || delay);
+          return;
+        }
+        nextBackoff();
       }).catch(function () {
         showError($("da-result-error"), copy.network);
-        state.pollTimer = setTimeout(tick, POLL_MS);
+        nextBackoff();
       });
     }
-    state.pollTimer = setTimeout(tick, POLL_MS);
+
+    nextBackoff();
   }
 
   function resumeReceipt() {
