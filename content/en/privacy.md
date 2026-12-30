@@ -5,7 +5,7 @@
 # /privacy (200), and /privacy.html 308-redirects there. canonical is the extensionless 200 URL used
 # in <link rel="canonical">, og:url and /sitemap.xml.
 title: "Mulyak Privacy Policy"
-description: "How Mulyak handles personal data in the Android app and on the waitlist: data on your phone, optional Google Drive backup, retention and your rights under the DPDP Act, 2023."
+description: "How Mulyak handles personal data in the Android app and on the waitlist: data on your phone, optional sign-in, optional Google Drive backup, retention and your rights under the DPDP Act, 2023."
 og_title: "Mulyak Privacy Policy"
 layout: "privacy"
 url: "/privacy.html"
@@ -21,7 +21,7 @@ Mulyak is an offline-first personal finance app made for India. An iPhone versio
 
 **Who is responsible.** Mulyak is the product and brand name of Gidam Technologies Private Limited, a private limited company incorporated in India (CIN U62011GJ2026PTC187884). Its registered office is 47, Hariram Bapa Nagar Soc, Beside Surat Super Store, Varachha Road, Surat City, Surat - 395006, Gujarat, India. "Mulyak", "we", "us" and "our" mean Gidam Technologies Private Limited. The Grievance Officer is Nirav Dholiya (section 18).
 
-**What this covers.** The Mulyak Android app (package `com.mulyak.app`) and the few things that leave your phone: our servers, your own Google Drive, and the services in section 14. Mulyak has no user accounts and no sign-in for the app itself. Google sign-in is used only for Google Drive backup (section 6).
+**What this covers.** The Mulyak Android app (package `com.mulyak.app`) and the few things that leave your phone: our servers, your own Google Drive, and the services in section 14. You can use Mulyak without signing in. Signing in to a Mulyak account is optional (section 6A). Google sign-in for Google Drive backup is separate and does not create a Mulyak account (section 6).
 
 **It replaces the waitlist notice for app users.** Our website showed a waitlist-only notice (version 1, 30 Nov 2026). It covered only the waitlist and did not describe anything the app does. Once you use the app, this policy replaces that notice for you.
 
@@ -33,7 +33,7 @@ Mulyak is an offline-first personal finance app made for India. An iPhone versio
 - **Auto-capture is optional and on-device.** We read payment notifications from nine payment apps you pick, and bank SMS only where you allow it, and parse them on your phone. Our servers never receive that text.
 - **Google Drive backup is optional** and encrypted on your phone with your backup password before upload. If you forget the password, we cannot recover it.
 - **Ads, usage statistics and crash reports are off unless you agree.** All three are optional and off by default. Usage statistics and crash reports are off for everyone at launch. Banner ads are shown only to verified adult profiles (18+) who explicitly agree to them.
-- **We keep very little on our servers:** your consent record and an adult or child record (deleted 13 months after the install last contacts our server), both linked to a random install ID. We also receive the support messages you choose to send us.
+- **We keep very little on our servers:** your consent record and an adult or child record (deleted 13 months after the install last contacts our server), both linked to a random install ID. If you choose to sign in, we also keep your account: your mobile number or Google email, your account ID, your signed-in devices and your news and offers choices (section 6A). We also receive the support messages you choose to send us.
 - **You are in control.** Change any choice in the Privacy centre, ask to see, correct or erase your data, or complain to our Grievance Officer or the Data Protection Board of India.
 - **Children are protected.** Ads, usage statistics and crash reports are never turned on for a child or under-18 profile.
 
@@ -49,7 +49,7 @@ Most of Mulyak lives on your phone and nowhere else.
 
 **Export.** In the Privacy centre you can export your data as a CSV or PDF file.
 
-**Delete my data.** The "Delete my data · Everything on this phone" option in the Privacy centre shows a "Coming soon" badge. See section 11 for what you can do until then.
+**Delete my data.** The "Delete my data · Everything on this phone" option in the Privacy centre shows a "Coming soon" badge. See section 11 for what you can do until then. If you signed in, you can delete your Mulyak account separately, in the app or on the web (section 6A). Deleting your account does not delete the data on your phone or your Google Drive backups.
 
 ## 4. Auto-capture from notifications and SMS
 
@@ -81,6 +81,8 @@ Backup is optional and off until you tap "Turn on backup" and create a backup pa
 
 **Your own Google Drive.** The backup goes into the hidden app-data folder of your Google Drive. We ask only for the `drive.appdata` scope. Mulyak keeps the newest 2 backups.
 
+Signing in to Google for backup only lets the app reach your Google Drive's hidden app-data folder. It does not create a Mulyak account.
+
 **Forgotten password.** "If you forget this password, your backup is gone for good. Mulyak can't recover it, reset it, or open your backup for you." If you lose both the password and this phone, no one can recover your backups — not even Mulyak.
 
 **Restore.** You can restore on a new phone. After a restore you set a new PIN (PIN and fingerprint are not restored), and your privacy choices are asked again.
@@ -90,6 +92,26 @@ Backup is optional and off until you tap "Turn on backup" and create a backup pa
 **Delete backups.** "Delete backups" deletes all cloud backups for this phone from your Google Drive hidden app data. The ledger on your phone stays.
 
 **When it runs.** Back up every night on Wi-Fi, or on "Wi-Fi or mobile data" if you enable mobile data. A child profile cannot set up, start or restore a backup by hand; the nightly schedule still runs. iPhone (iCloud private database) is planned for later.
+
+## 6A. Optional sign-in and your Mulyak account
+
+**Optional.** You can use every Mulyak feature without signing in. Sign-in is never part of setup. You can sign in from Profile, the Privacy centre, or a card we may show once on Home.
+
+**How you sign in.** With a 6-digit code sent by SMS to an Indian mobile number (+91), or with Google. There is no password. A new account must confirm "I am 18 or older" before it is created. Sign-in is not offered unless the profile on your phone is confirmed as an adult.
+
+**Separate from Google Drive backup.** Signing in with Google for your Mulyak account is separate from Google sign-in for Drive backup (section 6). Backup sign-in does not create an account.
+
+**What we store for an account.** On our server: your mobile number or your Google email, your account ID, the date you signed up, your language, your plan, when you last used the app, your confirmation that you are 18 or older, and a record for each signed-in device (a random device ID, its public keys, platform and app version) with its sign-in sessions. Your entries, budgets, balances and other money data stay on your phone and are not stored with your account.
+
+**News and offers (optional).** After you sign in, you can turn on news and offers on WhatsApp (needs a verified mobile number) or by email (needs a verified email). Both start off. For email, we send a link to confirm first. Each choice is separate, and you can turn either off at any time in Profile > Your account or in the Privacy centre.
+
+**What we use for news and offers.** Only while at least one of these choices is on, we send a short list with Zoho Bigin, our contact list for news and offers: your mobile number (only if the WhatsApp choice is on), your verified email (only if the email choice is on), a fixed placeholder name "Mulyak app user", your WhatsApp and email choices, the source "App sign-in", your language (Hindi or English), your plan, the week you last used the app, and your sign-up date. We never share amounts, balances, budgets, entries, categories, account or bank names, SMS or notification text, contacts, backup data, device model, IP address, install ID or age answers. If you turn both choices off, we remove what the app added to Bigin. If that contact also came from somewhere else, such as our waitlist, we remove only what the app added. Email news is sent through Listmonk on our own server and Amazon SES.
+
+**Sign out.** "Sign out of account" signs that phone out. Your entries, settings and backups stay on the phone, and your news and offers choices stay as they are.
+
+**Delete your account.** In the app, go to Profile > Your account > Delete account and confirm it's you with the SMS code or Google. Without the app, use https://www.mulyak.com/delete-account. Deletion usually finishes straight away. If a step fails, we retry it and finish within 7 days. We delete your mobile number, Google email, signed-in devices and sessions, and remove what the app added to Bigin. For 3 years after deletion we keep records of your privacy choices and a record that the account was deleted, without your phone number or email (section 11). Deleting your account does not delete the data on your phone or your Google Drive backups (section 11).
+
+**If you can't verify.** If you can't receive the SMS code and can't use Google, email support@mulyak.com. We will need to check that it's you before we delete the account.
 
 ## 7. Contacts and camera
 
@@ -129,7 +151,7 @@ When you make a privacy choice, or say "No thanks", the app records: the purpose
 
 We use the same random install ID for this record and for the adult or child record (section 10). That lets us respect your choices, keep a child profile treated as a child, and answer a data request. We do not send this ID to the ad network, the analytics or crash service.
 
-**Retention.** The consent record, including your age answer and any guardian declaration, is kept for the life of the account plus 3 years. There are no accounts, so "life of the account" is measured from the install's last contact with our server.
+**Retention.** The consent record, including your age answer and any guardian declaration, is kept for the life of the account plus 3 years. If you signed in, "life of the account" ends when your Mulyak account is deleted. If you never signed in, it is measured from the install's last contact with our server.
 
 ## 10. Age confirmation and the adult or child check
 
@@ -158,12 +180,23 @@ This table shows each type of data and how long we keep it.
 | Crash reports | Google Firebase Crashlytics | 90 days |
 | Banner ads (set by Google Mobile Ads SDK, only if you agree) | Held by Google | Under Google's own policies |
 | Consent record, including age answer and guardian declaration | Mulyak server | Life of the account plus 3 years |
+| Mulyak account (optional sign-in): account ID, language, plan, sign-up date, last active time, 18-or-older confirmation | Mulyak server | While the account exists. After deletion, only the account ID marked as deleted remains, for 3 years |
+| Mobile number or Google email linked to the account | Mulyak server, encrypted | While the account exists. Deleted when account deletion runs, usually straight away and within 7 days |
+| Signed-in devices and sessions | Mulyak server | While the account exists. Deleted when account deletion runs, usually straight away and within 7 days |
+| SMS code records | Mulyak server | Up to 24 hours |
+| WhatsApp and email news and offers choices | Mulyak server | While the account exists. After deletion, kept without your phone number or email for 3 years |
+| Link between your account and Zoho Bigin | Mulyak server | While at least one news and offers choice is on. Removed once the Bigin clean-up succeeds |
+| Contact details used for news and offers | Zoho Bigin | While at least one news and offers choice is on. What the app added is removed when both are off or the account is deleted |
+| Deletion request record | Mulyak server | 3 years after deletion |
+| Server backups | AWS S3, encrypted | Up to 30 days |
 | Adult or child record | Mulyak server | 13 months after the install last contacts our server |
 | Support messages | Mulyak | 12 months, then deleted |
 
 **Daily deletion job.** A job runs daily at 08:45 IST to delete the adult or child record 13 months after that install last contacted our server. It never touches the consent record, and logs only the count deleted.
 
 **Delete my data is coming soon.** "Delete my data · Everything on this phone" in the Privacy centre is disabled and shows "Coming soon". Until it works, you can ask us by email to delete your data, or uninstall the app or clear its data in Android settings.
+
+**Delete your Mulyak account.** If you signed in, you can delete your account in the app (Profile > Your account > Delete account) or at https://www.mulyak.com/delete-account. Deletion usually finishes straight away, and within 7 days if a step has to be retried. This deletes your account data on our server, but not the data on your phone or your Google Drive backups.
 
 **Uninstalling does not delete Drive backups.** Uninstalling or clearing app data removes what is on that phone, but not backups in your Google Drive. To delete those, use "Delete backups" in the app before uninstalling.
 
@@ -187,13 +220,17 @@ Your ledger and auto-capture data stay on your phone and are not sent to us. The
 
 | Recipient | What | Where | Why |
 |---|---|---|---|
-| Mulyak server (Gidam Technologies Private Limited) | Consent record (section 9) and adult or child request (section 10). No name, phone number, ledger data or message text. | AWS Asia Pacific (Mumbai) region, ap-south-1, India | To respect your choices, treat child profiles as child, answer data requests |
+| Mulyak server (Gidam Technologies Private Limited) | Consent record (section 9), adult or child request (section 10), and, if you sign in, your account (section 6A). No ledger data or message text. | AWS Asia Pacific (Mumbai) region, ap-south-1, India | To respect your choices, treat child profiles as child, run optional accounts, answer data requests |
 | Google Drive (your own) | Encrypted backup file (`drive.appdata` scope only) | Your Google Drive | Optional backup |
 | PostHog Cloud | Usage statistics, if you turn them on (section 8) | EU region, Frankfurt | Optional usage statistics |
 | Google Firebase Crashlytics | Crash reports, if you turn them on (section 8). Off for everyone at launch. | Google (Crashlytics) | Optional crash reports |
 | Google AdMob (Google Mobile Ads SDK) | Ad requests only (strictly non-personalised), and the data listed in section 8 (IP address, device and advertising identifiers, advertising data, product interactions, diagnostics). Only after you agree as a verified adult on a free plan; nothing is sent before that. | Google (AdMob) | Optional banner ads |
 | WhatsApp | Support messages you send us | WhatsApp | Support |
 | Google Sheets (private) | Waitlist details | Private Google Sheet | Waitlist only (section 1) |
+| MSG91 | Your mobile number and the SMS code, only if you sign in or confirm with an SMS code | MSG91 | SMS codes for optional sign-in and account deletion |
+| Google sign-in | Your Google account ID and email, only if you sign in with Google or confirm deletion with Google | Google | Optional sign-in and account deletion |
+| Zoho Bigin | Only if you turn on WhatsApp or email news and offers: the list in section 6A. Never money data. | Zoho India data centre | News and offers you chose |
+| Amazon SES | Your email address and the emails we send, only if you turn on email news and offers | AWS Asia Pacific (Mumbai) region, ap-south-1, India | Delivering email news and offers |
 
 **Never shared.** We do not sell your data or send your ledger, captured text, voice text, backup password or backup contents to anyone. The random install ID is never sent to the ad, analytics or crash services.
 
@@ -202,7 +239,7 @@ Your ledger and auto-capture data stay on your phone and are not sent to us. The
 - **On your phone.** The ledger is in a SQLCipher-encrypted database whose key is protected by the Android Keystore. The database and its keys are excluded from Android Auto Backup and device-to-device transfer.
 - **App lock.** A PIN or fingerprint lock; the app locks every time you leave it.
 - **Backup.** Encrypted on your phone before upload (Argon2id-wrapped key, AES-256-GCM ledger). The password never leaves your phone; Mulyak cannot open your backup.
-- **No accounts.** No Mulyak account or password. Google sign-in is used only for Drive backup.
+- **Optional accounts.** You don't need an account. If you sign in, you use an SMS code or Google, and there is no password. Your sign-in tokens and device key are stored in the secure storage on your phone. Google sign-in for Drive backup is separate and does not create an account.
 
 No system is perfectly secure. If a personal data breach affecting data we hold occurs, we will notify affected users and the authorities as required by Indian law, including the Digital Personal Data Protection Act, 2023 and its rules.
 
@@ -211,12 +248,12 @@ No system is perfectly secure. If a personal data breach affecting data we hold 
 India's Digital Personal Data Protection Act, 2023 gives you these rights. Most of your data is on your phone, so you can act on much of it yourself.
 
 - **Access.** Ask what personal data we hold and get a copy. You can also export as CSV or PDF in the Privacy centre.
-- **Correction and erasure.** Ask us to correct or delete your personal data. You can edit entries in the app; deleting all phone data in-app is "coming soon" (section 11).
+- **Correction and erasure.** Ask us to correct or delete your personal data. You can edit entries in the app; deleting all phone data in-app is "coming soon" (section 11). If you signed in, you can delete your Mulyak account in the app or at https://www.mulyak.com/delete-account (section 6A).
 - **Grievance.** Complain to our Grievance Officer (section 18), and to the Data Protection Board of India if unsatisfied.
 - **Nomination.** Nominate a person to exercise your rights if you die or cannot act. To nominate someone, write to the Grievance Officer with the nominee's name and contact details.
 - **Withdraw consent.** Withdraw any consent with one tap in Settings > Privacy centre. Refusing an optional feature does not cost you the rest of the app.
 
-**How to ask.** Write to the Grievance Officer (section 18) and tell us what you want and how to reach you. We do not hold your ledger, so we cannot look it up for you. For data we hold on our servers, we can find your records only if we can link them to you, for example through the install ID or through a support message you sent us. We verify a request by matching the random install ID (for example, the install ID shown in the app) or a support message you sent us.
+**How to ask.** Write to the Grievance Officer (section 18) and tell us what you want and how to reach you. We do not hold your ledger, so we cannot look it up for you. For data we hold on our servers, we can find your records only if we can link them to you, for example through the install ID, through a support message you sent us, or through the mobile number or Google email on your Mulyak account. We verify a request by matching the random install ID (for example, the install ID shown in the app), a support message you sent us, or by confirming you control the mobile number or Google account on your Mulyak account.
 
 **Parents and guardians.** A parent or guardian can use these rights for a child, and a lawful guardian can use them for a person with a disability.
 
@@ -228,7 +265,7 @@ Under-18s can use Mulyak. A profile is a child profile if you answer "Under 18" 
 - a Google Drive backup cannot be set up, started or restored by hand (the nightly schedule still runs);
 - it becomes adult only by passing the verification check (section 10).
 
-You can skip the age question and answer later in the Privacy centre. Your answer is what you tell us; we do not check it against an ID. It is stored with your consent record, which holds no name, phone number, ledger data or message text. There is no minimum age to use Mulyak. For anyone under 18, ads, usage statistics and crash reports stay off. Usage statistics and crash reports also stay off for everyone at launch.
+You can skip the age question and answer later in the Privacy centre. Your answer is what you tell us; we do not check it against an ID. It is stored with your consent record, which holds no name, phone number, ledger data or message text. There is no minimum age to use Mulyak. A Mulyak account is only for adults: sign-in asks you to confirm you are 18 or older, and is not offered for a child or under-18 profile. For anyone under 18, ads, usage statistics and crash reports stay off. Usage statistics and crash reports also stay off for everyone at launch.
 
 ## 18. Grievance officer
 

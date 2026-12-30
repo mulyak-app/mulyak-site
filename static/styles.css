@@ -159,6 +159,13 @@ html:has(body.has-banner){scroll-padding-bottom:calc(var(--banner-height, 180px)
   .lang button{padding:6px 8px}
   .nav .btn{padding:0 10px;font-size:13px;min-height:48px}
 }
+/* Deletion page only: keep the header usable at 320px. Other pages keep the 360px header unchanged. */
+@media(max-width:360px){
+  body:has(.da-page) .nav .wrap{width:calc(100% - 12px)}
+  body:has(.da-page) .brand span{font-size:14px}
+  body:has(.da-page) .nav .btn{padding:0 8px;font-size:12px}
+  body:has(.da-page) .lang a{padding:6px 6px}
+}
 
 @media(min-width:880px){
   .hero{padding:72px 0 80px}
@@ -358,4 +365,24 @@ html:has(body.has-banner){scroll-padding-bottom:calc(var(--banner-height, 180px)
 /* Forced colors: keep the badge and the Mulyak column visible when the palette is replaced. */
 @media(forced-colors:active){
   .cmp-badge,.matrix-card.is-mulyak,.glance-card.is-mulyak,.vs td.is-mulyak{border:1px solid CanvasText;forced-color-adjust:auto}
+}
+
+/* Web account deletion. Uses the same tokens as the waitlist form. 320px must not overflow.
+   .btn sets display:inline-flex, which would otherwise override the hidden attribute. */
+.da-page [hidden]{display:none !important}
+.da-page h2{margin-top:28px}
+.da-page h3{font-size:18px;margin:0 0 8px}
+.da-page ul{margin:0 0 16px;padding-left:1.2em;color:var(--ink-600)}
+.da-page p{color:var(--ink-600)}
+.da-panel{background:#fff;border:1px solid var(--ink-100);border-radius:var(--radius-lg);padding:16px;margin:0 0 16px}
+.da-or{text-align:center;font-weight:700;color:var(--ink-500);margin:8px 0}
+.da-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.da-page .btn{width:100%}
+.da-actions .btn{width:auto;flex:1 1 140px}
+.da-page input[type=text]{width:100%;height:48px;border:1px solid var(--ink-100);border-radius:var(--radius-md);padding:0 14px;background:#fff;color:var(--ink-900)}
+.da-page .optin input{margin-top:3px;width:18px;height:18px;accent-color:var(--indigo-600);flex:0 0 18px}
+#da-google-button{min-height:48px}
+@media(max-width:360px){
+  .da-page .wrap,.da-page.wrap{width:calc(100% - 24px)}
+  .da-panel{padding:12px}
 }

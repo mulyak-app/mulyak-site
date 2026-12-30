@@ -46,6 +46,10 @@ uglyURLs = false
   # Website messages client (B3). Empty keeps the default build unchanged: no extra tags, no CSP edit, no feed request.
   # Set to a bare https origin (for example https://api.example.mulyak.com) to load /messages.js and append that origin to connect-src.
   messagesApiBase = ""
+  # Web account deletion (W). Bare https origin of the account API. Empty hides the working form.
+  accountApiBase = "https://api.mulyak.com"
+  # Google Identity Services Web client id. Empty hides only the Google option.
+  googleClientId = ""
 
 [markup.goldmark.extensions]
   # Leave punctuation alone so article text is not rewritten into smart quotes.

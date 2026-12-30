@@ -3,10 +3,23 @@
   apple-touch-icon is omitted on purpose: Design has not supplied img/apple-touch-icon.png yet. Do not generate one.
 */}}
 {{- $messagesApi := partial "messages-api-base.html" . -}}
+{{- $accountApi := partial "account-api-base.html" . -}}
+{{- $googleClientId := partial "google-client-id.html" . -}}
 {{- $csp := site.Params.csp -}}
 {{- if $messagesApi -}}
   {{- /* Append only this origin to connect-src. script-src stays 'self' with no unsafe-inline. */ -}}
   {{- $csp = replace $csp "; img-src" (printf " %s; img-src" $messagesApi) -}}
+{{- end -}}
+{{- if and (eq .Layout "delete-account") $accountApi -}}
+  {{- /* Deletion page talks to the account API. Other pages keep the site CSP unchanged. */ -}}
+  {{- $csp = replace $csp "; img-src" (printf " %s; img-src" $accountApi) -}}
+{{- end -}}
+{{- if and (eq .Layout "delete-account") $googleClientId -}}
+  {{- /* GIS origins from Google's Sign in with Google CSP guide. Loaded only when a client id is set. */ -}}
+  {{- $csp = replace $csp "script-src 'self'" "script-src 'self' https://accounts.google.com/gsi/client" -}}
+  {{- $csp = replace $csp "; img-src" " https://accounts.google.com/gsi/; img-src" -}}
+  {{- $csp = replace $csp "style-src 'self'" "style-src 'self' https://accounts.google.com/gsi/style" -}}
+  {{- $csp = printf "%s; frame-src 'self' https://accounts.google.com/gsi/" $csp -}}
 {{- end -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
