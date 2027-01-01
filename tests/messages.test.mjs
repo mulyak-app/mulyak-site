@@ -204,7 +204,15 @@ describe("messages client", () => {
   });
 
   it("holds quiet_hours messages during 21:30-08:30 IST and uses the fallback window", async () => {
-    const quiet = baseMessage({ quiet_hours: true, id: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeee3" });
+    // Pin the live window to the frozen clock below. baseMessage() uses Date.now(),
+    // so after 31 Dec 2026 the daytime assertion failed: the fake 30 Dec clock was
+    // before starts_at, and inWindow() hid the banner for the wrong reason.
+    const quiet = baseMessage({
+      quiet_hours: true,
+      id: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeee3",
+      starts_at: "2026-12-29T00:00:00Z",
+      ends_at: "2026-12-31T23:59:59Z"
+    });
     const RealDate = Date;
     const night = RealDate.parse("2026-12-30T17:00:00Z"); // 22:30 IST
     class FakeDate extends RealDate {

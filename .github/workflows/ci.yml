@@ -1,0 +1,189 @@
+# QUAL-6: mulyak-site had no GitHub Actions workflow, so Hugo and the Node tests
+# never ran on pull requests. main auto-publishes on Cloudflare Pages, so this
+# workflow only builds and tests. It does not deploy.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Least privilege: this job only needs to read the repo. It must not publish,
+# comment, or change checks beyond the default Actions token read.
+permissions:
+  contents: read
+
+# One in-flight run per workflow + ref. A newer push cancels the previous run
+# so PR updates stay fast. This workflow does not deploy, so cancel is safe.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Job id and name are both `site`. Branch protection (S7) should require `site`.
+  site:
+    name: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        # Pin to the full commit for v7.0.1 so a moved tag cannot change the action.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        # Tests use node:test. Pin to the full commit for v7.2.0.
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Install Hugo Extended 0.172.1
+        # Match Cloudflare Pages HUGO_VERSION. Verify the release checksum so a
+        # swapped tarball cannot enter the build.
+        env:
+          HUGO_VERSION: 0.172.1
+          HUGO_SHA256: 13d36715c8ec7a9996fa7a7e37cc16e21d7199f044aabb4a8a3cc139d860f37f
+        run: |
+          set -euo pipefail
+          archive="hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          curl -fsSL -o "/tmp/${archive}" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/${archive}"
+          echo "${HUGO_SHA256}  /tmp/${archive}" | sha256sum -c -
+          tar -xzf "/tmp/${archive}" -C /tmp hugo
+          sudo install -m 0755 /tmp/hugo /usr/local/bin/hugo
+          hugo version | grep -F "v${HUGO_VERSION}"
+
+      - name: Build the site
+        # Same command Cloudflare Pages uses. Fail here if templates or content break.
+        run: hugo --minify
+
+      - name: Check internal links and HTML basics
+        # Cheap, offline check of the publish output. External URLs are not fetched
+        # (those would be slow and flaky). /privacy and /terms map to the .html files
+        # Cloudflare Pages serves extensionless.
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import unquote, urljoin, urlparse
+          import re
+          import sys
+
+          root = Path("public").resolve()
+          site_hosts = {"www.mulyak.com", "mulyak.com"}
+
+          class Collector(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.refs = []
+                  self.ids = set()
+                  self.has_html = False
+                  self.lang = None
+              def handle_starttag(self, tag, attrs):
+                  ad = dict(attrs)
+                  if tag == "html":
+                      self.has_html = True
+                      self.lang = ad.get("lang")
+                  if ad.get("id"):
+                      self.ids.add(ad["id"])
+                  for attr in ("href", "src"):
+                      if ad.get(attr) is not None:
+                          self.refs.append((attr, ad[attr]))
+
+          def page_url(path):
+              rel = path.relative_to(root).as_posix()
+              if rel == "index.html":
+                  return "/"
+              if rel.endswith("/index.html"):
+                  return "/" + rel[: -len("index.html")]
+              return "/" + rel
+
+          def resolve_internal(url):
+              parsed = urlparse(url)
+              path = unquote(parsed.path or "/")
+              if path.endswith("/"):
+                  return root / path.lstrip("/") / "index.html", parsed.fragment
+              fs = root / path.lstrip("/")
+              if fs.is_file():
+                  return fs, parsed.fragment
+              html = root / (path.lstrip("/") + ".html")
+              if html.is_file():
+                  return html, parsed.fragment
+              if fs.is_dir() and (fs / "index.html").is_file():
+                  return fs / "index.html", parsed.fragment
+              return None, parsed.fragment
+
+          errors = []
+          pages = {}
+          html_files = sorted(p for p in root.rglob("*.html") if p.is_file())
+          if not html_files:
+              errors.append("public/ has no HTML files")
+
+          for html_path in html_files:
+              text = html_path.read_text(encoding="utf-8")
+              if not text.lower().startswith("<!doctype html>"):
+                  errors.append(f"{html_path.relative_to(root)}: missing <!doctype html>")
+              parser = Collector()
+              parser.feed(text)
+              pages[html_path] = parser
+              if not parser.has_html or not parser.lang:
+                  errors.append(f"{html_path.relative_to(root)}: missing <html lang>")
+
+          for html_path, parser in pages.items():
+              base = "https://www.mulyak.com" + page_url(html_path)
+              for attr, raw in parser.refs:
+                  raw = (raw or "").strip()
+                  if not raw or raw.startswith(("mailto:", "tel:", "javascript:", "data:")):
+                      continue
+                  abs_url = urljoin(base, raw)
+                  parsed = urlparse(abs_url)
+                  if parsed.scheme in ("http", "https") and parsed.hostname not in site_hosts:
+                      continue
+                  if parsed.scheme not in ("http", "https", ""):
+                      continue
+                  if raw.startswith("#"):
+                      frag = raw[1:]
+                      if frag and frag not in parser.ids:
+                          errors.append(f"{html_path.relative_to(root)}: missing id #{frag}")
+                      continue
+                  target, frag = resolve_internal(abs_url)
+                  if target is None or not target.exists():
+                      errors.append(f"{html_path.relative_to(root)}: broken {attr}={raw}")
+                      continue
+                  if frag and target.suffix == ".html":
+                      if target not in pages:
+                          extra = Collector()
+                          extra.feed(target.read_text(encoding="utf-8"))
+                          pages[target] = extra
+                      if frag not in pages[target].ids:
+                          errors.append(f"{html_path.relative_to(root)}: {raw} missing id #{frag}")
+
+          for css in root.rglob("*.css"):
+              text = css.read_text(encoding="utf-8")
+              for match in re.finditer(r"url\(([^)]+)\)", text):
+                  raw = match.group(1).strip(" \"'")
+                  if raw.startswith(("data:", "http://", "https://")):
+                      continue
+                  target = (css.parent / raw).resolve()
+                  if not str(target).startswith(str(root)) or not target.is_file():
+                      errors.append(f"{css.relative_to(root)}: broken url({raw})")
+
+          if errors:
+              print("internal link/HTML check failed:")
+              for item in errors:
+                  print(" ", item)
+              sys.exit(1)
+          print(f"checked {len(html_files)} HTML files")
+          PY
+
+      - name: Install jsdom for the messages tests
+        # tests/README.md: messages.test.mjs needs jsdom. There is no package.json
+        # in this repo; install into a scratch prefix so the site tree stays unchanged.
+        run: npm install --prefix "$RUNNER_TEMP/mulyak-jsdom" jsdom@31.3.0
+
+      - name: Run existing Node tests
+        # hugo-build.test.mjs covers allowed and rejected messagesApiBase values.
+        # messages.test.mjs covers allowed client behaviour and rejected origins/URLs.
+        env:
+          NODE_PATH: ${{ runner.temp }}/mulyak-jsdom/node_modules
+        run: node --test tests/*.test.mjs
